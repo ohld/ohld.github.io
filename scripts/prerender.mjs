@@ -16,6 +16,7 @@ import { articleEndingHtml, articleEndingMarkdown } from '../src/articleEnding.m
 import { withSectionLinks } from '../src/articleSections.mts'
 import { articleHeroSource } from '../src/imageMetadata.ts'
 import { htmlToMarkdown } from './html-to-markdown.mjs'
+import { chatPages } from './chat/pages.mjs'
 
 const dist = 'dist'
 const DEFAULT_SITE_URL = 'https://okhlopkov.com'
@@ -1844,12 +1845,17 @@ function articleMarkdown(article, body) {
 ${markdown}`
 }
 
+const staticChatPages = chatPages()
+for (const page of staticChatPages) {
+  if (!fs.existsSync(path.join(dist, page.path, 'index.html'))) throw new Error(`${page.path}: missing static page; run python3 scripts/chat/build.py`)
+}
+
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapRoutes.map(sitemapUrlXml).join('\n')}
+${[...sitemapRoutes, ...staticChatPages].map(sitemapUrlXml).join('\n')}
 </urlset>
 `
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap)
-console.log(`✓ Sitemap: generated ${sitemapRoutes.length} canonical URLs`)
+console.log(`✓ Sitemap: generated ${sitemapRoutes.length + staticChatPages.length} canonical URLs`)
 
 console.log(`✓ Prerendered ${htmlCount} HTML routes + ${mdCount} Markdown files + ${redirectCount} redirects + ${IMPORTED_ARTICLES.length} imported articles + llms-full.txt`)

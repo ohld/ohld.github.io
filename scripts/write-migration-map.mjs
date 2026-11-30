@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs'
 import path from 'node:path'
+import { chatPages } from './chat/pages.mjs'
 
 const SITE_URL = (process.env.SITE_URL || 'https://okhlopkov.com').replace(/\/+$/, '')
 const importedArticlesPath = path.join('content', 'articles', 'imported-index.json')
@@ -282,6 +283,7 @@ const newStaticPages = [
   ['/karta-postov-telegram/', 'new_static_page', 'ru', 'Interactive semantic map of Dan’s public Telegram posts'],
   ['/privacy/', 'new_static_page', 'en', 'Privacy policy for site analytics and external links'],
   ...topicStaticPages,
+  ...chatPages().map((page) => [page.path, 'new_static_page', 'ru', page.note]),
 ]
 
 function parseFrontmatter(raw, filename = 'markdown file') {
