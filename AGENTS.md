@@ -5,7 +5,7 @@
 - Query the `default` GBrain source for `okhlopkov.com` / Personal Brand SEO context before planning site or publishing work. The canonical workflow page is `projects/personal-brand-seo/workflows/agent-operating-memory`.
 - The source repository is public. Never commit credentials, private messages, analytics dumps, raw private assets, or internal strategy.
 - Keep unrelated dirty-worktree changes out of the task. Prefer a clean worktree and a `codex/*` branch.
-- Publishing runs are manual. Open a PR with check results and wait for Dan to merge it. Scheduling, self-merge, autonomous noindex and rollback actions remain disabled. Future activation is one separate, explicit Dan-approved mode change after he accepts the reviewed output; this tooling does not implement or enable that switch.
+- Agents (Claude Code, Orca bots) open a PR and merge it themselves once the CI preflight is green and the content has had an independent review (facts checked against the linked sources). Push and merge only as Dan's GitHub account `ohld`; never use a bot account from another project. Merging to `main` deploys the site.
 
 ## Prepare a RU or EN blog post for review
 
@@ -35,7 +35,7 @@ test -f dist/ru/blog/<slug>/index.html
 rg -n "/ru/blog/<slug>/" dist/sitemap.xml dist/ru/blog/<slug>/index.html
 ```
 
-Also verify the homepage, language-specific blog index and post locally on mobile and desktop, plus any old URL redirect. Finish with a PR and check results for Dan's review. After Dan merges, the existing deployment workflow releases the site; production verification is a separate follow-up.
+Also verify the homepage, language-specific blog index and post locally on mobile and desktop, plus any old URL redirect. Finish with a PR and check results, then merge it once CI is green. The deployment workflow releases the site; check the live URL afterwards.
 
 ## Updating an existing page
 
