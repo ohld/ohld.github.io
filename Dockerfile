@@ -1,5 +1,8 @@
 FROM node:20-alpine AS build
 
+# scripts/chat/build.py (stdlib) runs inside npm run build.
+RUN apk add --no-cache python3
+
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci

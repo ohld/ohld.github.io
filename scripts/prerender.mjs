@@ -1847,7 +1847,7 @@ ${markdown}`
 
 const staticChatPages = chatPages()
 for (const page of staticChatPages) {
-  if (!fs.existsSync(path.join(dist, page.path, 'index.html'))) throw new Error(`${page.path}: missing static page; run python3 scripts/chat/build.py`)
+  if (!fs.existsSync(path.join(dist, page.path, 'index.html'))) throw new Error(`${page.path}: missing static page (scripts/chat/build.py runs at the start of npm run build)`)
 }
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

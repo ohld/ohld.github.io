@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""content/chat/questions.json + mcp.html -> public/ru/chat/ (index, q/<slug>/, llms.txt) and public/mcp/.
+"""content/chat/questions.json + mcp.html -> public/ru/chat/ (index, q/<slug>/, llms.txt), public/mcp/ and the README chat block.
 
-Stdlib only. Output is committed (CI and Docker need no Python to build); `--check` fails when it is stale.
-Sitemap entries come from scripts/prerender.mjs, which reads the same questions.json.
+Stdlib only; runs first in `npm run build`. The HTML output is gitignored; og.png cards are committed assets
+(render them with scripts/chat/og.py). Fails on bad data, a missing og.png or a stale README block
+(`--readme` rewrites the block). Sitemap entries come from scripts/chat/pages.mjs.
 """
 import html, json, pathlib, re, sys
 
@@ -198,9 +199,22 @@ def page(title, desc, url, css, body, extra_head="", og_type="website", og_image
 """
 
 
+REQUIRED = ("slug", "question", "h1", "short_answer", "body_md", "published", "updated", "discussed", "sources", "official", "related")
+
+
 def build():
     files = {}
     qs = json.loads((SRC / "questions.json").read_text())
+    for q in qs:
+        missing = [k for k in REQUIRED if not q.get(k) and k not in ("official", "related")]
+        assert not missing, f"{q.get('slug')}: missing {missing}"
+        assert re.fullmatch(r"[a-z0-9-]+", q["slug"]), f"bad slug {q['slug']}"
+        for k in ("published", "updated", "discussed"):
+            assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", q[k]), f"{q['slug']}: {k} must be YYYY-MM-DD"
+        assert q["published"] <= q["updated"], f"{q['slug']}: updated before published"
+    assert len({q["slug"] for q in qs}) == len(qs), "duplicate slug"
+    no_og = [p for p in [OUT, PUBLIC / "mcp"] + [OUT / "q" / q["slug"] for q in qs] if not (p / "og.png").exists()]
+    assert not no_og, "missing og.png (run python3 scripts/chat/og.py after build.py and commit the PNGs): " + ", ".join(str(p.relative_to(REPO)) for p in no_og)
     by = {q["slug"]: q for q in qs}
     for q in qs:
         assert all(r in by for r in q["related"]), q["slug"]
@@ -307,16 +321,34 @@ def build():
     return files
 
 
+
+def readme_block(qs):
+    rows = "".join(f"- [{q['h1']}](https://okhlopkov.com/ru/chat/q/{q['slug']}/)\n" for q in qs)
+    return f"<!-- chat:start -->\n<!-- Генерирует scripts/chat/build.py --readme из content/chat/questions.json -->\n{rows}<!-- chat:end -->"
+
+
+def check_readme(write):
+    path = REPO / "README.md"
+    text = path.read_text()
+    block = readme_block(json.loads((SRC / "questions.json").read_text()))
+    m = re.search(r"<!-- chat:start -->[\s\S]*?<!-- chat:end -->", text)
+    assert m, "README.md: missing <!-- chat:start --> / <!-- chat:end --> markers"
+    if m[0] == block:
+        return
+    if not write:
+        sys.exit("README.md chat block is stale; run python3 scripts/chat/build.py --readme and commit README.md")
+    path.write_text(text[:m.start()] + block + text[m.end():])
+    print("updated README.md chat block")
+
+
 if __name__ == "__main__":
     ANALYTICS = site_analytics()
-    files = build()
-    if "--check" in sys.argv:
-        stale = [str(p.relative_to(REPO)) for p, text in files.items() if not p.exists() or p.read_text() != text]
-        if stale:
-            sys.exit("Chat pages are stale; run python3 scripts/chat/build.py (then scripts/chat/og.py if titles changed):\n  " + "\n  ".join(stale))
-        print(f"✓ chat pages up to date ({len(files)} files)")
-    else:
-        for p, text in files.items():
-            p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(text)
-        print(f"wrote {len(files)} files")
+    try:
+        files = build()
+    except (AssertionError, KeyError, ValueError) as err:
+        sys.exit(f"scripts/chat/build.py: {err!r}")
+    check_readme("--readme" in sys.argv)
+    for p, text in files.items():
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text)
+    print(f"✓ chat pages: wrote {len(files)} files")

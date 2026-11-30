@@ -11,6 +11,10 @@ node_modules
 dist
 dist-ssr
 public/generated/
+# Built by scripts/chat/build.py during npm run build; og.png cards stay committed.
+public/ru/chat/**/*.html
+public/ru/chat/llms.txt
+public/mcp/index.html
 *.local
 
 # Local secrets and raw exports for migration work. The repo is public.

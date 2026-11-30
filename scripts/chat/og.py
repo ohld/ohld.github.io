@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Render og.png (1200x630) for /ru/chat/, every /ru/chat/q/<slug>/ and /mcp/ from the built public/ pages.
 
-Run after build.py when titles or answers change, and commit the PNGs (CI does not need Playwright).
+Run after build.py (needs the built HTML in public/) for a new question or when titles/answers change,
+then commit the PNGs: CI does not install Playwright.
 Needs `pip install playwright && playwright install chromium`.
 """
 import functools, http.server, json, pathlib, threading
