@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs'
+import { chatPages } from './chat/pages.mjs'
 import { verifyInternalLinkGraph } from './verify-internal-link-graph.mjs'
 
 const baseUrl = (process.env.VERIFY_BASE_URL || 'http://127.0.0.1:4174').replace(/\/$/, '')
@@ -1030,6 +1031,7 @@ async function verifySitemap(migrationRows) {
       ...generatedSeoArticles.map((article) => [canonicalUrl(generatedArticlePath(article)), article.updatedAt || article.publishedAt || expectedSitemapLastmod]),
       ...loadImportedArticles().map((article) => [canonicalUrl(article.path), article.updatedAt || article.publishedAt || expectedSitemapLastmod]),
       ...staticPages.filter((page) => page.updatedAt).map((page) => [canonicalUrl(page.path), page.updatedAt]),
+      ...chatPages().map((page) => [canonicalUrl(page.path), page.updatedAt]),
     ]
   )
   const expectedLocs = new Set(

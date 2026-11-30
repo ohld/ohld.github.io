@@ -37,6 +37,8 @@ export function Footer() {
           </Link>
         ))}
         <Link to="/archive/">{isEnglish ? 'Archive' : 'Архив'}</Link>
+        {/* Static page outside the SPA: a plain link forces a full load. */}
+        <a href="/ru/chat/">{isEnglish ? 'Chat' : 'Чат'}</a>
         <Link to="/privacy/">Privacy</Link>
       </nav>
       <div className="footer-socials">

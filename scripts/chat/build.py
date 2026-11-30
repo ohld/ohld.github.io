@@ -1,0 +1,354 @@
+#!/usr/bin/env python3
+"""content/chat/questions.json + mcp.html -> public/ru/chat/ (index, q/<slug>/, llms.txt), public/mcp/ and the README chat block.
+
+Stdlib only; runs first in `npm run build`. The HTML output is gitignored; og.png cards are committed assets
+(render them with scripts/chat/og.py). Fails on bad data, a missing og.png or a stale README block
+(`--readme` rewrites the block). Sitemap entries come from scripts/chat/pages.mjs.
+"""
+import html, json, pathlib, re, sys
+
+BASE = "https://okhlopkov.com/ru/chat/"
+CHAT, MCP, CHAN = "https://t.me/ohld_chat", "https://mcp.okhlopkov.com", "https://t.me/danokhlopkov"
+ABOUT = "https://okhlopkov.com/about/"
+DAN = {"@type": "Person", "@id": ABOUT + "#person", "name": "Даниил Охлопков", "alternateName": "Дэн Охлопков", "url": ABOUT, "sameAs": [CHAN]}
+CHANNEL = "https://t.me/+klIZiMe4w30zZTgy"  # ref invite from okhlopkov.com src/site.ts TELEGRAM_CHANNEL_URL
+MCP_URL = MCP + "/mcp"
+MCP_PROMPT = f"""Подключи MCP-сервер ohld: поиск по опыту русскоязычного Telegram-чата практиков AI-агентов @ohld_chat. Адрес: {MCP_URL}
+Claude Code: claude mcp add --transport http --scope user ohld {MCP_URL}
+Codex: codex mcp add ohld --url {MCP_URL}
+Cursor: добавь в раздел mcpServers файла ~/.cursor/mcp.json запись "ohld": {{"url": "{MCP_URL}"}}, остальные записи не трогай.
+Claude.ai или ChatGPT: подскажи, как добавить этот адрес как свой коннектор.
+После подключения проверь его одним поиском, например «как растянуть лимиты Codex»."""
+REPO = pathlib.Path(__file__).resolve().parents[2]
+SRC, PUBLIC = REPO / "content" / "chat", REPO / "public"
+OUT = PUBLIC / "ru" / "chat"
+PHOTO_JS = "/assets/chat/photo.js"
+
+
+def site_analytics():
+    """Same CSP + Ahrefs/GA4/Metrika bootstrap the SPA shell (index.html) uses, so numbers stay comparable."""
+    shell = (REPO / "index.html").read_text()
+    csp = re.search(r'<meta http-equiv="Content-Security-Policy"[^>]*>', shell)
+    ahrefs = re.search(r'<script src="https://analytics\.ahrefs\.com[^>]*></script>', shell)
+    blocks = re.findall(r"<script>[\s\S]*?</script>", shell)
+    init = [b for b in blocks if 'ym(46266270, "init"' in b]
+    hit = [b for b in blocks if "__INITIAL_GA_PAGE_VIEW_SENT__" in b]
+    assert csp and ahrefs and len(init) == 1 and len(hit) == 1, "index.html analytics snippet changed; update site_analytics()"
+    return "\n".join([csp[0], ahrefs[0], init[0], hit[0], GOALS])
+
+
+# Click goals for Metrika (reachGoal) and GA4 (event). Elements opt in with data-goal; params: page_path, slug, label.
+GOALS = """<script>document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-goal]');if(!t)return;
+var p={page_path:location.pathname,slug:t.dataset.slug||document.body.dataset.slug||'',label:t.dataset.label||''};
+window.ym&&ym(46266270,'reachGoal',t.dataset.goal,p);window.gtag&&gtag('event',t.dataset.goal,p)},true)</script>"""
+MONTHS = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
+e = html.escape
+
+
+def ru_date(iso):
+    y, m, d = map(int, iso.split("-"))
+    return f"{d} {MONTHS[m - 1]} {y}"
+
+
+def inline(s):
+    s = e(s, quote=False)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+    return re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', s)
+
+
+def md(text):  # ponytail: only ## headings, "- " lists and paragraphs; swap for a real parser if body_md grows
+    out, ul = [], False
+    for line in text.strip().splitlines() + [""]:
+        if line.startswith("- "):
+            out.append(("" if ul else "<ul>") + f"<li>{inline(line[2:])}</li>")
+            ul = True
+            continue
+        if ul:
+            out.append("</ul>")
+            ul = False
+        if line.startswith("## "):
+            out.append(f"<h2>{inline(line[3:])}</h2>")
+        elif line.strip():
+            out.append(f"<p>{inline(line)}</p>")
+    return "\n".join(out)
+
+
+def ld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
+def ctas():
+    return (f'<div class="ctas"><a class="btn" href="{CHAT}" data-goal="chat_join">Вступить в чат →</a>'
+            f'<a class="btn ghost" href="{CHANNEL}" data-goal="channel_subscribe">Подписаться на канал</a></div>')
+
+
+def mcp_box(title):
+    return f"""<section class="box"><h2>{title}</h2>
+  <p>Подключи MCP чата к своему агенту и спрашивай своими словами: ответ соберётся из свежих обсуждений.</p>
+  <div class="ctas"><button class="btn ghost" type="button" data-copy data-goal="mcp_prompt_copy">Подключить MCP</button><a class="small mono" href="{MCP}">mcp.okhlopkov.com ↗</a></div>
+  <textarea id="mcp-prompt" class="sr" readonly tabindex="-1" aria-hidden="true">{e(MCP_PROMPT)}</textarea>
+ </section>
+<script>document.querySelector('[data-copy]').onclick=function(){{var b=this,t=document.getElementById('mcp-prompt'),ok=function(){{b.textContent='Скопировано — вставь агенту';setTimeout(function(){{b.textContent='Подключить MCP'}},2500)}},fb=function(){{t.removeAttribute('aria-hidden');t.focus();t.select();t.setSelectionRange(0,t.value.length);try{{document.execCommand('copy')&&ok()}}catch(x){{}}t.blur()}};navigator.clipboard&&isSecureContext?navigator.clipboard.writeText(t.value).then(ok,fb):fb()}}</script>"""
+
+
+CSS = """:root{--k:#02060f;--d:#0a2350;--m:#1d57b8;--l:#58a8f5;--w:#d9f1ff;--ink:#e6f3ff;--ice:#9fdcff;--dim:#8ea6bf;--line:rgba(170,215,255,.16);--red:#ff1f2d;--stamp:#ff9a2e;--r:14px;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}html{background:var(--k);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}::selection{background:var(--ice);color:var(--k)}
+.photo{position:relative;overflow:hidden;touch-action:manipulation;cursor:crosshair}
+.photo canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}
+.photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(2,6,15,.26) 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 50% 60%,transparent 55%,rgba(2,6,15,.7))}
+.osd{position:absolute;z-index:2;margin:0;font:12px/1.2 var(--mono);letter-spacing:.08em;pointer-events:none;text-shadow:1px 0 0 rgba(255,40,120,.55),-1px 0 0 rgba(60,220,255,.55)}
+.osd.tl{left:16px;top:calc(12px + env(safe-area-inset-top))}
+.osd.br{right:16px;bottom:12px;color:var(--stamp);font-size:14px;text-shadow:0 0 2px #000,1px 1px 0 #000,0 0 8px rgba(255,120,20,.6)}
+.you{position:absolute;z-index:3;left:0;top:0;display:block;-webkit-tap-highlight-color:transparent}
+.you svg{position:absolute;left:0;top:0;width:10px;height:10px;overflow:visible;filter:drop-shadow(0 2px 0 rgba(2,6,15,.55))}
+.you:focus-visible{outline:2px dashed var(--w);outline-offset:6px}
+.ring{fill:none;stroke:var(--red);stroke-linecap:round}.arrow{fill:var(--red)}
+.say{position:absolute;z-index:4;max-width:min(270px,calc(100% - 16px));background:var(--w);color:var(--k);font:600 14px/1.3 var(--sans);padding:9px 11px 8px;border-radius:10px;text-decoration:none;box-shadow:3px 3px 0 var(--k);animation:pop .16s ease-out;-webkit-tap-highlight-color:transparent}
+.say i{font:600 13px/1 var(--mono);font-style:normal;color:var(--m);margin-left:5px}
+.say:hover span,.say:active span{text-decoration:underline;text-decoration-color:var(--m);text-underline-offset:3px}
+.say::after{content:"";position:absolute;left:var(--tx,50%);top:100%;margin-left:-5px;border:6px solid transparent;border-top-color:var(--w);border-bottom:0}
+.say.dn::after{top:auto;bottom:100%;border:6px solid transparent;border-bottom-color:var(--w);border-top:0}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.flash{position:absolute;inset:0;z-index:5;background:#fff;pointer-events:none;animation:fl .7s ease-out forwards}@keyframes fl{to{opacity:0}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:var(--r);text-decoration:none;font:600 16px/1 var(--sans);color:#03101f;background:linear-gradient(180deg,#eef9ff,#a9dcff);box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 8px 30px rgba(120,200,255,.3);-webkit-tap-highlight-color:transparent}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none;cursor:pointer}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.small{color:var(--ice);text-underline-offset:4px;padding:8px 4px}
+.sr{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;border:0;padding:0;font-size:16px}
+.box{margin-top:44px;padding:22px 20px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(180deg,rgba(150,200,255,.07),rgba(150,200,255,.02))}
+.box h2{margin:0 0 8px;font:650 21px/1.2 var(--sans);letter-spacing:-.02em}.box p{margin:0 0 18px;color:#c8d9ea}
+@media(max-width:759px){.ctas .btn{width:100%}}
+a:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.02em;color:var(--dim)}
+.list{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.list li{border-top:1px solid var(--line)}
+.list a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:15px 0;text-decoration:none;font-weight:600;font-size:17px;line-height:1.35}
+.list a:hover{color:var(--ice)}.list time{flex:none;font:12px/1 var(--mono);color:var(--dim)}
+.links{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px}.links a{color:var(--ice);text-underline-offset:4px;text-decoration-color:var(--m)}
+@media(prefers-reduced-motion:reduce){.flash{display:none}.say{animation:none}}
+"""
+
+HOME_CSS = """.hero{height:100vh;height:100svh;display:grid;grid-template-rows:1fr auto}
+.cap{padding:18px 20px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--d);display:grid;gap:16px}
+h1{margin:0;font:700 30px/1.02 var(--sans);letter-spacing:-.035em;color:#f4faff;text-shadow:-1px 0 rgba(255,60,140,.42),1px 0 rgba(60,220,255,.5)}
+
+main{padding:56px 20px 0;max-width:760px;margin:0 auto}
+h2{margin:0 0 18px;font:680 26px/1.1 var(--sans);letter-spacing:-.03em}
+.about{margin:36px 0 0;color:#c8d9ea;max-width:620px}.about p{margin:0 0 12px}
+footer{max-width:760px;margin:56px auto 0;padding:22px 20px 40px;border-top:1px solid var(--line)}
+@media(min-width:760px){
+.cap{padding:26px 40px 30px;gap:20px}
+h1{font-size:44px}
+.osd.tl{left:40px;top:22px}.osd.br{right:40px;bottom:20px;font-size:16px}
+main{padding-top:88px}h2{font-size:34px}.list a{font-size:19px;padding:18px 0}
+}"""
+
+Q_CSS = """.photo.strip{height:132px;border-bottom:1px solid var(--d)}.strip .arrow{display:none}
+article,nav.crumbs,footer{max-width:700px;margin:0 auto;padding:0 20px}
+nav.crumbs{padding-top:18px}nav.crumbs a{color:var(--dim);text-decoration:none}nav.crumbs a:hover{color:var(--ice)}
+.asked{margin:0 0 18px;color:var(--l)}
+h1{margin:18px 0 10px;font:700 32px/1.08 var(--sans);letter-spacing:-.035em;color:#f4faff;text-shadow:-1px 0 rgba(255,60,140,.3),1px 0 rgba(60,220,255,.35)}
+.answer{margin:0;font-size:20px;line-height:1.5;color:#f0f7ff}
+.fresh{margin:16px 0 0}.fresh b{color:var(--ink);font-weight:500}
+.body{margin-top:34px;color:#cfdeec}
+.body h2,.more h2{margin:34px 0 10px;font:650 22px/1.2 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.body p{margin:0 0 14px}.body ul{margin:0;padding:0;list-style:none}
+.body li{position:relative;padding:0 0 12px 20px}.body li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;background:var(--l)}
+.body b{color:var(--ink)}.body a{color:var(--ice);text-underline-offset:3px}
+code{font:.86em var(--mono);background:rgba(150,200,255,.1);padding:1px 5px;border-radius:5px;word-break:break-all}
+.more{margin-top:44px}.by{margin:6px 0 0}.by a,.asked a{color:inherit;text-underline-offset:3px}
+.srcs{margin:0;padding:0;list-style:none;font-size:14px}.srcs li{padding:6px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.srcs a{color:var(--ice);text-underline-offset:3px;word-break:break-all}.srcs time{flex:none;font:12px/1.6 var(--mono);color:var(--dim)}
+
+footer{margin-top:48px;padding-top:22px;padding-bottom:40px;border-top:1px solid var(--line)}
+@media(min-width:760px){.photo.strip{height:168px}h1{font-size:46px;margin-top:26px}.answer{font-size:22px}.box{padding:30px}}"""
+
+
+def mark(label):
+    return (f'<a class="you" href="{CHAT}" data-goal="chat_join" data-label="photo" aria-label="{e(label)}"><svg aria-hidden="true">'
+            '<path class="ring"/><path class="arrow"/></svg></a>')
+
+
+def page(title, desc, url, css, body, extra_head="", og_type="website", og_image="", slug=""):
+    return f"""<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="ru" href="{url}"><link rel="alternate" hreflang="x-default" href="{url}">
+<meta property="og:type" content="{og_type}"><meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">{f'<meta property="og:image" content="{og_image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">' if og_image else ""}
+<meta name="theme-color" content="#02060f">
+<style>{CSS}{css}</style>
+{extra_head}
+{ANALYTICS}
+</head>
+<body data-slug="{slug}">
+{body}
+</body>
+</html>
+"""
+
+
+REQUIRED = ("slug", "question", "h1", "short_answer", "body_md", "published", "updated", "discussed", "sources", "official", "related")
+
+
+def build():
+    files = {}
+    qs = json.loads((SRC / "questions.json").read_text())
+    for q in qs:
+        missing = [k for k in REQUIRED if not q.get(k) and k not in ("official", "related")]
+        assert not missing, f"{q.get('slug')}: missing {missing}"
+        assert re.fullmatch(r"[a-z0-9-]+", q["slug"]), f"bad slug {q['slug']}"
+        for k in ("published", "updated", "discussed"):
+            assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", q[k]), f"{q['slug']}: {k} must be YYYY-MM-DD"
+        assert q["published"] <= q["updated"], f"{q['slug']}: updated before published"
+    assert len({q["slug"] for q in qs}) == len(qs), "duplicate slug"
+    no_og = [p for p in [OUT, PUBLIC / "mcp"] + [OUT / "q" / q["slug"] for q in qs] if not (p / "og.png").exists()]
+    assert not no_og, "missing og.png (run python3 scripts/chat/og.py after build.py and commit the PNGs): " + ", ".join(str(p.relative_to(REPO)) for p in no_og)
+    by = {q["slug"]: q for q in qs}
+    for q in qs:
+        assert all(r in by for r in q["related"]), q["slug"]
+    # home order = file order
+    url = lambda q: f"{BASE}q/{q['slug']}/"
+    latest = max(q["updated"] for q in qs)
+
+    org = {"@type": "Organization", "@id": BASE + "#org", "name": "@ohld_chat", "alternateName": "Чат практиков AI-агентов",
+           "url": BASE, "description": "Русскоязычный чат практиков AI-агентов: Claude Code, Codex, Cursor, MCP.",
+           "founder": {"@id": DAN["@id"]}, "sameAs": [CHAT, CHAN]}
+
+    # home
+    bubbles = json.dumps([[q["question"], f"q/{q['slug']}/"] for q in qs], ensure_ascii=False).replace("</", "<\\/")
+    items = "\n".join(f'<li><a href="q/{q["slug"]}/"><span>{e(q["h1"])}</span><time datetime="{q["updated"]}">{q["updated"][8:]}.{q["updated"][5:7]}</time></a></li>' for q in qs)
+    home_ld = ld({"@context": "https://schema.org", "@graph": [org, DAN,
+        {"@type": "WebSite", "@id": BASE + "#site", "url": BASE, "name": "@ohld_chat", "inLanguage": "ru", "publisher": {"@id": BASE + "#org"}},
+        {"@type": "ItemList", "name": "Что спрашивают в чате", "dateModified": latest, "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "url": url(q), "name": q["h1"]} for i, q in enumerate(qs)]}]})
+    home = f"""<section class="hero">
+ <div class="photo" id="photo">
+  <canvas role="img" aria-label="Пиксельное общее фото чата: 1499 человек и одно пустое место, обведённое красным"></canvas>
+  <p class="osd br"></p>
+  {mark("Пустое место на фото — вступить в чат")}
+ </div>
+ <div class="cap">
+  <h1>Чат практиков<br>AI-агентов</h1>
+  {ctas()}
+ </div>
+</section>
+<main>
+ <h2 id="questions">Что спрашивают в чате</h2>
+ <ol class="list">
+{items}
+ </ol>
+ <div class="about">
+  <p>@ohld_chat — Telegram-чат 1500 практиков AI-агентов. Каждый день: Claude Code, Codex, Cursor, MCP — что работает, что сломалось, на что уходят лимиты. Ведёт Дэн Охлопков.</p>
+  {ctas()}
+ </div>
+ {mcp_box("Спроси чат через своего агента")}
+</main>
+<footer class="links mono"><a href="/">okhlopkov.com</a><a href="{CHAT}" data-goal="chat_join" data-label="footer">@ohld_chat</a><a href="{CHANNEL}" data-goal="channel_subscribe" data-label="footer">канал @danokhlopkov</a><a href="/mcp/">MCP чата</a></footer>
+<script>window.QS={bubbles}</script><script src="{PHOTO_JS}" defer></script>"""
+    files[OUT / "index.html"] = (page("@ohld_chat — чат практиков AI-агентов: Claude Code, Codex, MCP",
+        "Telegram-чат 1500 практиков AI-агентов: Claude Code, Codex, Cursor, MCP. Вопросы участников и короткие ответы по их опыту.",
+        BASE, HOME_CSS, home, home_ld, og_image=BASE + "og.png", slug="chat"))
+
+    # question pages
+    for q in qs:
+        rel = [by[s] for s in q["related"]]
+        qld = ld({"@context": "https://schema.org", "@graph": [
+            {"@type": "Article", "headline": q["h1"], "description": q["short_answer"], "inLanguage": "ru",
+             "datePublished": q["published"], "dateModified": q["updated"], "author": DAN, "publisher": {"@id": BASE + "#org"},
+             "image": url(q) + "og.png", "mainEntityOfPage": url(q), "isPartOf": {"@id": BASE + "#site"},
+             "citation": [s["url"] for s in q["sources"]] + [o["url"] for o in q["official"]]},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Чат @ohld_chat", "item": BASE},
+                {"@type": "ListItem", "position": 2, "name": q["h1"], "item": url(q)}]}]})
+        asked = e(q["question"])
+        if q.get("question_url"):
+            asked = f'<a href="{q["question_url"]}">{asked}</a>'
+        srcs = "\n".join(f'<li><a href="{s["url"]}">{s["url"][8:]}</a> <time datetime="{s["date"]}">{ru_date(s["date"])}</time></li>' for s in q["sources"])
+        offs = "\n".join(f'<li><a href="{o["url"]}">{e(o["label"])}</a></li>' for o in q["official"])
+        offs = f'<h2>Официальные источники</h2><ul class="srcs">{offs}</ul>' if offs else ""
+        related = "\n".join(f'<li><a href="../{r["slug"]}/"><span>{e(r["h1"])}</span></a></li>' for r in rel)
+        body = f"""<header class="photo strip">
+ <canvas role="img" aria-label="Фрагмент пиксельного общего фото чата"></canvas>
+ <p class="osd tl">@ohld_chat · спросили в чате</p>
+ {mark("Пустое место — вступить в чат")}
+</header>
+<nav class="crumbs mono" aria-label="Хлебные крошки"><a href="../../">@ohld_chat</a> / <a href="../../#questions">вопросы</a></nav>
+<article>
+ <h1>{e(q["h1"])}</h1>
+ <p class="asked mono">Спросили в чате: «{asked}»</p>
+ <p class="answer">{e(q["short_answer"])}</p>
+ <p class="fresh mono">Опубликовано <time datetime="{q["published"]}">{ru_date(q["published"])}</time> · Обновлено <b><time datetime="{q["updated"]}">{ru_date(q["updated"])}</time></b> · свежее обсуждение — <time datetime="{q["discussed"]}">{ru_date(q["discussed"])}</time></p>
+ <p class="by mono">Собрал и проверил <a href="{ABOUT}">Дэн Охлопков</a> · ответ подготовлен с помощью ИИ по сообщениям чата</p>
+ <div class="body">
+{md(q["body_md"])}
+ </div>
+ <section class="more src"><h2>Источники в чате ({len(q["sources"])})</h2><ul class="srcs">
+{srcs}
+ </ul>{offs}</section>
+ <section class="more"><h2>Похожие вопросы</h2><ul class="list">
+{related}
+ </ul></section>
+ {mcp_box("Спроси свой вопрос")}
+ <section class="box"><h2>Обсудить с людьми</h2>
+  <p>@ohld_chat — Telegram-чат 1500 практиков AI-агентов.</p>
+  {ctas()}
+ </section>
+</article>
+<footer class="links mono"><a href="../../">Все вопросы</a><a href="/mcp/">MCP чата</a><a href="{CHANNEL}" data-goal="channel_subscribe" data-label="footer">канал @danokhlopkov</a></footer>
+<script src="{PHOTO_JS}" defer></script>"""
+        files[OUT / "q" / q["slug"] / "index.html"] = (page(f"{q['h1']} — опыт практиков @ohld_chat", q["short_answer"][:155].rsplit(" ", 1)[0] + "…",
+                            url(q), Q_CSS, body, qld, "article", url(q) + "og.png", q["slug"]))
+
+    files[OUT / "llms.txt"] = (f"# @ohld_chat — чат практиков AI-агентов\n\n> Русскоязычный Telegram-чат 1500 практиков AI-агентов: Claude Code, Codex, Cursor, MCP. "
+        f"Ответы — опыт участников со ссылками на сообщения чата; собрал и проверил Дэн Охлопков, текст подготовлен с помощью ИИ. Чат: {CHAT}. MCP с опытом чата: {MCP_URL}. Автор: Дэн Охлопков, {CHAN}.\n\n## Вопросы\n\n"
+        + "".join(f"- [{q['h1']}]({url(q)}): {q['short_answer']} (обновлено {q['updated']})\n" for q in qs))
+
+    mcp = (SRC / "mcp.html").read_text()
+    assert mcp.count("<!--analytics-->") == 1, "mcp.html needs one <!--analytics--> placeholder"
+    files[PUBLIC / "mcp" / "index.html"] = mcp.replace("<!--analytics-->", ANALYTICS)
+    return files
+
+
+
+def readme_block(qs):
+    rows = "".join(f"- [{q['h1']}](https://okhlopkov.com/ru/chat/q/{q['slug']}/)\n" for q in qs)
+    return f"<!-- chat:start -->\n<!-- Генерирует scripts/chat/build.py --readme из content/chat/questions.json -->\n{rows}<!-- chat:end -->"
+
+
+def check_readme(write):
+    path = REPO / "README.md"
+    text = path.read_text()
+    block = readme_block(json.loads((SRC / "questions.json").read_text()))
+    m = re.search(r"<!-- chat:start -->[\s\S]*?<!-- chat:end -->", text)
+    assert m, "README.md: missing <!-- chat:start --> / <!-- chat:end --> markers"
+    if m[0] == block:
+        return
+    if not write:
+        sys.exit("README.md chat block is stale; run python3 scripts/chat/build.py --readme and commit README.md")
+    path.write_text(text[:m.start()] + block + text[m.end():])
+    print("updated README.md chat block")
+
+
+if __name__ == "__main__":
+    ANALYTICS = site_analytics()
+    try:
+        files = build()
+    except (AssertionError, KeyError, ValueError) as err:
+        sys.exit(f"scripts/chat/build.py: {err!r}")
+    check_readme("--readme" in sys.argv)
+    for p, text in files.items():
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text)
+    print(f"✓ chat pages: wrote {len(files)} files")

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/write-imported-article-body-files.mjs && tsc -b && vite build && node scripts/prerender.mjs",
+    "build": "python3 scripts/chat/build.py && node scripts/write-imported-article-body-files.mjs && tsc -b && vite build && node scripts/prerender.mjs",
     "build:okhlopkov": "SITE_URL=https://okhlopkov.com VITE_SITE_URL=https://okhlopkov.com npm run build",
     "build:pages": "SITE_URL=https://okhlopkov.com VITE_SITE_URL=https://okhlopkov.com npm run build",
     "preview": "vite preview",

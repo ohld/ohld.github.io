@@ -26,6 +26,8 @@
 - [Claude Code vs Codex](https://okhlopkov.com/ru/blog/claude-code-vs-codex-perehod/): личный snapshot перехода с Claude Code на Codex
 - [AI-трансформация в компании](https://okhlopkov.com/ru/blog/ai-transformaciya-kompanii-obshchiy-kontekst-skills-gbrain/): общий контекст, skills и GBrain/OpenBrain
 - [Статьи](https://okhlopkov.com/ru/articles/): гайды, сравнения, туториалы и материалы из собранных источников
+- [Чат @ohld_chat](https://okhlopkov.com/ru/chat/): вопросы практиков AI-агентов и ответы по опыту чата со ссылками на сообщения ([llms.txt раздела](https://okhlopkov.com/ru/chat/llms.txt))
+- [MCP чата](https://okhlopkov.com/mcp/): MCP-сервер, через который агент ищет опыт участников @ohld_chat
 
 ## Key AI / TON / Telegram Articles
 
