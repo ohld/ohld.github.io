@@ -316,7 +316,12 @@ def build():
         + "".join(f"- [{q['h1']}]({url(q)}): {q['short_answer']} (обновлено {q['updated']})\n" for q in qs))
 
     mcp = (SRC / "mcp.html").read_text()
-    assert mcp.count("<!--analytics-->") == 1, "mcp.html needs one <!--analytics--> placeholder"
+    upd = re.search(r'<time class="upd" datetime="(\d{4}-\d{2}-\d{2})"></time>', mcp)  # sitemap lastmod reads the same date (pages.mjs)
+    assert mcp.count("<!--analytics-->") == mcp.count("<!--questions-->") == 1 and upd, \
+        "mcp.html needs one <!--analytics-->, one <!--questions--> and an empty <time class=\"upd\" datetime=\"YYYY-MM-DD\">"
+    links = "".join(f'<li><a href="/ru/chat/q/{q["slug"]}/">{e(q["h1"])}</a></li>' for q in qs[:6])
+    mcp = mcp.replace(upd[0], f'<time class="upd" datetime="{upd[1]}">{ru_date(upd[1])}</time>')
+    mcp = mcp.replace("<!--questions-->", f'<ul class="tools">{links}<li><a href="/ru/chat/">Все вопросы чата →</a></li></ul>')
     files[PUBLIC / "mcp" / "index.html"] = mcp.replace("<!--analytics-->", ANALYTICS)
     return files
 

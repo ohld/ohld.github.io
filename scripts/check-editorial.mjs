@@ -8,6 +8,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { MARKDOWN_SECTIONS, changedMarkdownFiles, contentBase, git, inventory, parseMarkdown } from './content-loop/content.mjs'
 import { staticPrerenderRoutes } from './prerender-routes.mjs'
+import { chatPages } from './chat/pages.mjs'
 
 const MIN_WORDS = 600
 const SITE = /^(?:https?:)?\/\/(www\.)?okhlopkov\.com(?=\/|$)/i
@@ -27,6 +28,7 @@ export function routeInventory(root) {
   return new Set([
     ...staticPrerenderRoutes(root),
     ...read('content/topic-hubs.json').hubs.map((hub) => `/topics/${hub.slug}/`),
+    ...chatPages(root).map((page) => page.path),
     ...inventory(root).map((item) => item.canonical_path).filter((route) => !redirected.has(route)),
   ])
 }
