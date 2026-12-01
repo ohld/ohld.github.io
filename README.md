@@ -8,6 +8,7 @@
 
 <!-- chat:start -->
 <!-- Генерирует scripts/chat/build.py --readme из content/chat/questions.json -->
+- [Codex или Claude Code: что выбрать — опыт практиков из чата](https://okhlopkov.com/ru/chat/q/codex-vs-claude-code/)
 - [DeepSeek для кода: отзывы из чата, V4.1 Flash и OpenCode Go](https://okhlopkov.com/ru/chat/q/deepseek-v4-1-flash/)
 - [Kimi K3.1: отзывы о нейросети и в чём она сильна](https://okhlopkov.com/ru/chat/q/kimi-k3-1/)
 - [Google Antigravity: отзывы и ошибка «not available in your location»](https://okhlopkov.com/ru/chat/q/google-antigravity/)
