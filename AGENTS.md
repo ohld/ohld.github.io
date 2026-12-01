@@ -9,7 +9,7 @@
 
 ## Chat answer pages (/ru/chat/)
 
-Source: `content/chat/questions.json` and `content/chat/mcp.html`, built by `scripts/chat/build.py`. Before writing or editing an answer or the template, read [content/chat/STYLE.md](content/chat/STYLE.md); it is the canonical style and the build enforces its banned patterns.
+Source: `content/chat/questions.json` and `content/chat/mcp.html`, built by `scripts/chat/build.py`. Before writing or editing an answer or the template, read [content/chat/STYLE.md](content/chat/STYLE.md): it owns the page rules, mirrors the general answer rules from ohld/hermes-coolify, and the build enforces its banned patterns.
 
 ## Prepare a RU or EN blog post for review
 

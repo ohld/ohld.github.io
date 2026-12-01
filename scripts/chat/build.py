@@ -14,7 +14,7 @@ ABOUT = SITE + "/about/"
 DAN = {"@type": "Person", "@id": ABOUT + "#person", "name": "Даниил Охлопков", "alternateName": "Дэн Охлопков", "url": ABOUT, "sameAs": [CHAN]}
 CHANNEL = "https://t.me/+klIZiMe4w30zZTgy"  # ref invite from okhlopkov.com src/site.ts TELEGRAM_CHANNEL_URL
 MCP_URL = MCP + "/mcp"
-MCP_PROMPT = "Подключи мне этот MCP: https://okhlopkov.com/mcp/"  # the agent reads /mcp/ for the rest
+MCP_PROMPT = f"Подключи мне этот MCP: {SITE}/mcp/"  # the agent reads /mcp/ for the rest
 REPO = pathlib.Path(__file__).resolve().parents[2]
 SRC, PUBLIC = REPO / "content" / "chat", REPO / "public"
 OUT = PUBLIC / "ru" / "chat"
@@ -156,8 +156,8 @@ h1{margin:18px 0 10px;font:700 32px/1.08 var(--sans);letter-spacing:-.035em;colo
 .body li{position:relative;padding:0 0 12px 20px}.body li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;background:var(--l)}
 .body b{color:var(--ink)}.body a{color:var(--ice);text-underline-offset:3px}
 .more{margin-top:44px}
-.srcs{margin:0;padding:0;list-style:none;font-size:14px}.srcs li{padding:6px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
-.srcs a{color:var(--ice);text-underline-offset:3px;word-break:break-all}.srcs time{flex:none;font:12px/1.6 var(--mono);color:var(--dim)}
+.srcs{margin:0;padding:0;list-style:none;font-size:14px}.srcs li{padding:6px 0;border-top:1px solid var(--line)}
+.srcs a{color:var(--ice);text-underline-offset:3px;word-break:break-all}
 
 footer{margin-top:48px;padding-top:22px;padding-bottom:40px;border-top:1px solid var(--line)}
 @media(min-width:760px){.photo.strip{height:168px}h1{font-size:46px;margin-top:26px}.answer{font-size:22px}.box{padding:30px}}"""
@@ -195,11 +195,11 @@ def page(title, desc, url, css, body, extra_head="", og_type="website", og_image
 
 
 # Answer-page rules (content/chat/STYLE.md): banned page text and link labels that only hold a source link.
-BANNED = ("Спросили в чате", "Источники в чате", "Собрал и проверил", "Опубликовано", "свежее обсуждение", "по уточнению в чате", "— разбор", "— уточнение")
-LABEL_LINK = re.compile(r"\[(?:разбор|уточнение|ответ|мнение|отзывы?|реплика|сообщение|опыт|пост(?: OpenAI)?|ссылка(?: из чата)?|там же|пример|приём|описание(?: задачи)?|сомнение|новость|анонс|совет|скрин|ветка|тест|случай|находка|рецепт|сетап|наблюдение|подтверждение|сравнение|рассказ|детали|вопрос|возражение|инструкция|харнесс|источник|подробнее|тред|обсуждение)\]\(", re.I)
+BANNED = ("Спросили в чате", "Источники в чате", "Собрал и проверил", "Опубликовано", "свежее обсуждение")  # template text, body excluded
+LABEL_LINK = re.compile(r"— (?:разбор|уточнение)\b|по уточнению в чате|\[(?:разбор|уточнение|ответ|мнение|отзывы?|реплика|сообщение|опыт|пост(?: OpenAI)?|ссылка(?: из чата)?|там же|пример|приём|описание(?: задачи)?|сомнение|новость|анонс|совет|скрин|ветка|тест|случай|находка|рецепт|сетап|наблюдение|подтверждение|сравнение|рассказ|детали|вопрос|возражение|инструкция|харнесс|источник|подробнее|тред|обсуждение)\]\(", re.I)
 
 
-REQUIRED = ("slug", "question", "h1", "short_answer", "body_md", "published", "updated", "discussed", "sources", "official", "related")
+REQUIRED = ("slug", "question", "h1", "short_answer", "body_md", "published", "updated", "sources", "official", "related")
 
 
 def build():
@@ -209,11 +209,11 @@ def build():
         missing = [k for k in REQUIRED if not q.get(k) and k not in ("official", "related")]
         assert not missing, f"{q.get('slug')}: missing {missing}"
         assert re.fullmatch(r"[a-z0-9-]+", q["slug"]), f"bad slug {q['slug']}"
-        for k in ("published", "updated", "discussed"):
+        for k in ("published", "updated"):
             assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", q[k]), f"{q['slug']}: {k} must be YYYY-MM-DD"
         assert q["published"] <= q["updated"], f"{q['slug']}: updated before published"
         label = LABEL_LINK.search(q["body_md"])
-        assert not label, f"{q['slug']}: link text {label[0]!r} only holds a source; link 2-4 words of the fact instead (content/chat/STYLE.md)"
+        assert not label, f"{q['slug']}: {label[0]!r} only holds a source link; link 2-4 words of the fact instead (content/chat/STYLE.md)"
     assert len({q["slug"] for q in qs}) == len(qs), "duplicate slug"
     no_og = [p for p in [OUT, PUBLIC / "mcp"] + [OUT / "q" / q["slug"] for q in qs] if not (p / "og.png").exists()]
     assert not no_og, "missing og.png (run python3 scripts/chat/og.py after build.py and commit the PNGs): " + ", ".join(str(p.relative_to(REPO)) for p in no_og)
@@ -305,7 +305,8 @@ def build():
                             url(q), Q_CSS, body, qld, "article", url(q) + "og.png", q["slug"]))
 
     for p, text in files.items():
-        hit = [b for b in BANNED if b in text]
+        tpl = re.sub(r'<div class="body">[\s\S]*?\n </div>', "", text)
+        hit = [b for b in BANNED if b in tpl]
         assert not hit, f"{p.relative_to(REPO)}: banned answer-page text {hit} (content/chat/STYLE.md)"
 
     files[OUT / "llms.txt"] = (f"# @ohld_chat — чат практиков AI-агентов\n\n> Русскоязычный Telegram-чат 1500 практиков AI-агентов: Claude Code, Codex, Cursor, MCP. "
