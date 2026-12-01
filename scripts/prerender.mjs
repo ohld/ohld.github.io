@@ -1806,10 +1806,12 @@ function chatPageMarkdown(page) {
   const tabs = Object.fromEntries([...html.matchAll(/<button role="tab" id="([^"]+)"[^>]*>([^<]+)<\/button>/g)].map(([, id, label]) => [id, label]))
   const body = html.match(/<(article|main)>([\s\S]*?)<\/\1>/)[2]
     .replace(/<h1>[\s\S]*?<\/h1>/, '')
-    .replace(/<(button|textarea|script)\b[\s\S]*?<\/\1>/g, '')
+    .replace(/<textarea\b[^>]*>([\s\S]*?)<\/textarea>/g, '<pre>$1</pre>')
+    .replace(/<(button|script)\b[\s\S]*?<\/\1>/g, '')
     .replace(/<div class="tp" role="tabpanel"[^>]*aria-labelledby="([^"]+)"[^>]*>/g, (_m, id) => `<h3>${tabs[id]}</h3><div>`)
     .replace(/href="([^"]*)"/g, (_m, href) => `href="${new URL(href, `${SITE_URL}${page.path}`).href}"`) // the twin sits one level up
-    .replace(/<time/g, ' <time')
+    .replace(/(\S)<time/g, '$1 <time')
+    .replace(/<\/a><a /g, '</a> <a ')
   return `# ${htmlToMarkdown(h1)}\n\n> ${htmlToMarkdown(description)}\n\nSource: ${SITE_URL}${page.path}\n\n${htmlToMarkdown(body).trim()}\n`
 }
 for (const page of staticChatPages) {
