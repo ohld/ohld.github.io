@@ -167,6 +167,7 @@ const staticPages = [
     lang: 'en',
     ogLocale: 'en_US',
     hreflangs: ['en', 'x-default'],
+    updatedAt: '2026-12-01',
   },
   {
     path: '/archive/',

@@ -1,8 +1,8 @@
 # Privacy Policy
 
-Effective date: July 20, 2026
+Effective date: December 1, 2026
 
-okhlopkov.com is a personal publishing website. It does not offer user accounts or forms, and it does not ask visitors to submit personal information.
+okhlopkov.com is a personal publishing website. The website itself does not offer user accounts or forms, and it does not ask visitors to submit personal information. The OHLD MCP server at mcp.okhlopkov.com has its own Telegram sign-in; the MCP sections below describe what it stores.
 
 ## Analytics
 
@@ -15,6 +15,44 @@ Analytics data is used to understand site traffic, diagnose problems, and improv
 ## External Links
 
 This site links to other websites and services. Their own privacy policies apply when you visit them.
+
+## OHLD MCP Server
+
+The OHLD MCP server at [https://mcp.okhlopkov.com/mcp](https://mcp.okhlopkov.com/) lets AI assistants such as Claude, ChatGPT, Cursor and Codex search practitioner experience from Russian-speaking AI Telegram communities. It has three tools: `community.search`, `community.whats_new` and `community.feedback`.
+
+The searchable content is public: messages from the public Telegram chats [@ohld_chat](https://t.me/ohld_chat) and @eaccchat, posts from the public channel [@danokhlopkov](https://t.me/danokhlopkov), and posts from a reviewed list of public Telegram channels about AI. Results show the message text, its date and the author name or username as published in Telegram. Results from @ohld_chat and @danokhlopkov link to the original message; results from other sources have no link. Public message text from these sources is also sent to the AI model listed below to extract short insights; the prompts do not include author names.
+
+## MCP: Sign-in With Telegram
+
+To connect the server, you sign in with Telegram (Telegram’s OpenID Connect login at oauth.telegram.org). The server stores your Telegram user ID, username and display name, the login identifier Telegram returns, whether you allowed the bot to message you (stored, not currently used), and the times of your first and last sign-in. It does not receive your phone number. It also stores the registration data your app sends: its name, redirect addresses and other app metadata. After you connect, the owner gets a Telegram notification with your name, username, user ID, the app name, its redirect host and the time.
+
+Access tokens are valid for 1 hour and refresh tokens for 90 days; each refresh issues a new 90-day refresh token. Sign-in links expire after 10 minutes and authorization codes after 5 minutes. Tokens are stored as SHA-256 hashes, plus a short non-secret prefix of each access token. Expired sign-in, code and refresh-token records are deleted once they have been expired for more than a day (the cleanup runs when a new sign-in starts). Access-token records (your Telegram user ID, the app name, the token prefix, expiry and last use) are kept with the request logs. Revoking a token, from your app or through the OAuth revocation endpoint `https://mcp.okhlopkov.com/revoke`, ends the whole connection.
+
+## MCP: What Is Logged
+
+Each tool call and tool listing is recorded with its time, tool name, outcome, HTTP status, duration, response size, IP addresses (including forwarded-for addresses) and client user agent, linked to the access token and so to your Telegram account. The server’s own request log also records each request’s path, status and the proxy’s IP address.
+
+For `community.search` the server also stores the search queries, the question your assistant sends, the date filters, the IDs of the returned results, result counts and timing, the app name and your Telegram user ID. For `community.whats_new` it stores the product names and topics you asked about, the date window, the IDs of the returned items, the app name and your Telegram user ID. The owner reviews these logs to improve search quality, directly and through the owner’s own AI assistants. Do not put secrets or personal data into queries.
+
+`community.feedback` stores the rating (useful, partial, wrong or outdated), the optional note, the proposed better answer and source links, whether the feedback came from the assistant or a person, whether the result was used, and a copy of the original question, linked to that search. If a proposed better answer cites an indexed @ohld_chat or @danokhlopkov message, the original question, the proposed answer and that message are sent to an AI model for checking (the note is not sent). If the message supports the correction, a short claim written by the model and backed by a quote from that message can be added to the search knowledge base.
+
+The sign-in page sets a cookie that lasts 10 minutes. Opening mcp.okhlopkov.com in a browser sets a random analytics cookie that lasts 24 hours. Onboarding steps (page visit, install guide opened, install command copied, sign-in started or finished, tools listed, first search, feedback sent) are counted without query text and deleted after about 30 days. Page visits use a random ID; sign-in and usage steps use the connection ID, which is linked to your token.
+
+## MCP: Third Parties
+
+These services process MCP data for the owner:
+
+- [Telegram](https://telegram.org/privacy): sign-in, and the owner’s connection notifications.
+- [Hetzner Online GmbH](https://www.hetzner.com/legal/privacy-policy/) (Germany): servers and database.
+- [Cloudflare](https://www.cloudflare.com/privacypolicy/): the network in front of mcp.okhlopkov.com; it handles IP addresses and requests in transit.
+- CheapAIAPI (cheapaiapi.org), an API gateway run by the site owner, which passes requests to a Google Gemini model. For ranking, the model receives the question (or the search queries when no question is sent) and excerpts of up to 200 characters from candidate posts. It also receives X post excerpts with their authors’ handles for filtering, and the feedback checks described above.
+- When the community has little on a topic, short search terms built from your queries (product names and Latin-script words, never the full question) go through grok.cheapaiapi.org to xAI’s Grok to find public posts on X.
+
+Your Telegram user ID, name and username are not sent to these AI models; text you put in the question or queries is.
+
+## MCP: Retention and Deletion
+
+The service sets no fixed retention period for your account record, access-token records, request logs, search logs, feedback and app registrations: they are kept while the service runs, until you ask to delete them. To delete them, message the owner via Telegram at [@danokhlopkov](https://t.me/+klIZiMe4w30zZTgy) with your Telegram username; the owner deletes them manually. Use the same contact to ask for removal of your messages from the search index. MCP data is not sold or used for advertising.
 
 ## Contact
 

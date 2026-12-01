@@ -1892,9 +1892,18 @@ button:focus-visible,
   border-radius: 4px;
 }
 
-.info-card p {
+.info-card p,
+.privacy-page .info-card li {
   font-size: 14px;
   line-height: 1.8;
+}
+
+.privacy-page .info-card ul {
+  padding-left: 20px;
+}
+
+.privacy-page .info-card > * + * {
+  margin-top: 12px;
 }
 
 .info-card-price {

@@ -498,8 +498,9 @@ const ROUTES = [
     path: '/privacy',
     slug: 'privacy',
     title: 'Privacy Policy — okhlopkov.com',
-    description: 'Privacy policy for okhlopkov.com, including traffic analytics and external links.',
+    description: 'Privacy policy for okhlopkov.com and the OHLD MCP server: analytics, Telegram sign-in, MCP search logs and data deletion.',
     lang: 'en',
+    updatedAt: '2026-12-01',
     alternates: {
       en: `${SITE_URL}/privacy/`,
       'x-default': `${SITE_URL}/privacy/`,
