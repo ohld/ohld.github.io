@@ -21,7 +21,7 @@ srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet,
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{srv.server_port}/"
 qs = json.loads((REPO / "content" / "chat" / "questions.json").read_text())
-pages = ["ru/chat/"] + [f"ru/chat/q/{q['slug']}/" for q in qs] + ["mcp/"]
+pages = ["ru/chat/"] + [f"ru/chat/q/{q['slug']}/" for q in qs] + ["ru/chat/kto-v-chate/", "mcp/"]
 with sync_playwright() as p:
     b = p.chromium.launch()
     ctx = b.new_context(viewport={"width": 1200, "height": 630}, reduced_motion="reduce")

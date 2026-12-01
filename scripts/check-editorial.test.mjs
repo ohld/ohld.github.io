@@ -143,6 +143,7 @@ test('the route inventory follows static prerender declarations, including appen
   write('content/articles/legacy-redirects.json', '[]')
   write('content/topic-hubs.json', '{"hubs": []}')
   write('content/chat/questions.json', '[{"slug": "codex-limits", "updated": "2026-11-30"}]')
+  write('content/chat/kto-v-chate.json', '{"generatedAt": "2026-12-01"}')
   write('content/chat/mcp.html', '<time class="upd" datetime="2026-12-01"></time>')
   write('scripts/prerender.mjs', `
     const unrelated = { path: '/not-a-route' }
@@ -150,5 +151,5 @@ test('the route inventory follows static prerender declarations, including appen
     ROUTES.push({ path: '/appended-static-page/' })
     ROUTES.push({ path: dynamicPath })
   `)
-  assert.deepEqual([...routeInventory(root)], ['/', '/new-static-page/', '/appended-static-page/', '/ru/chat/', '/ru/chat/q/codex-limits/', '/mcp/'])
+  assert.deepEqual([...routeInventory(root)], ['/', '/new-static-page/', '/appended-static-page/', '/ru/chat/', '/ru/chat/q/codex-limits/', '/ru/chat/kto-v-chate/', '/mcp/'])
 })

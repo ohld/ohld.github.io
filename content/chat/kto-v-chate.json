@@ -1,0 +1,938 @@
+{
+ "respondents": 567,
+ "completed": 544,
+ "partial": 23,
+ "since": "2026-06-12",
+ "until": "2026-11-30",
+ "minCell": 5,
+ "questions": [
+  {
+   "id": "ai_models",
+   "title": "Какими LLM пользуешься?",
+   "respondents": 567,
+   "options": [
+    {
+     "value": "anthropic",
+     "label": "Anthropic (Claude)",
+     "count": 286,
+     "percent": 50
+    },
+    {
+     "value": "openai",
+     "label": "OpenAI (GPT)",
+     "count": 365,
+     "percent": 64
+    },
+    {
+     "value": "google",
+     "label": "Google (Gemini)",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "xai",
+     "label": "xAI (Grok)",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "deepseek",
+     "label": "DeepSeek",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "chinese",
+     "label": "Китайские (Qwen, Kimi, GLM)",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "local",
+     "label": "Self-host / локальные",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "newbie",
+     "label": "Пока никакими",
+     "count": 38,
+     "percent": 7
+    }
+   ]
+  },
+  {
+   "id": "ai_agents",
+   "title": "Через какую прогу прогаешь / работаешь с агентами?",
+   "respondents": 567,
+   "options": [
+    {
+     "value": "claude_code",
+     "label": "Claude Code",
+     "count": 286,
+     "percent": 50
+    },
+    {
+     "value": "codex",
+     "label": "Codex",
+     "count": 261,
+     "percent": 46
+    },
+    {
+     "value": "cursor",
+     "label": "Cursor",
+     "count": 70,
+     "percent": 12
+    },
+    {
+     "value": "hermes_agent",
+     "label": "Hermes Agent",
+     "count": 84,
+     "percent": 15
+    },
+    {
+     "value": "opencode",
+     "label": "OpenCode",
+     "count": 48,
+     "percent": 8
+    },
+    {
+     "value": "openclaw",
+     "label": "OpenClaw",
+     "count": 32,
+     "percent": 6
+    },
+    {
+     "value": "pi",
+     "label": "pi",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "antigravity",
+     "label": "Antigravity",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "gemini_cli",
+     "label": "Gemini CLI",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "gigacode",
+     "label": "GigaCode",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "zed",
+     "label": "Zed",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "orca",
+     "label": "Orca",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "t3code",
+     "label": "T3Code",
+     "count": 5,
+     "percent": 1
+    },
+    {
+     "value": "multica",
+     "label": "Multica",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "bb",
+     "label": "bb",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "mail_ru_agent",
+     "label": "Агент Mail.ru",
+     "count": 19,
+     "percent": 3
+    },
+    {
+     "value": "chatgpt",
+     "label": "ChatGPT (приложение)",
+     "count": 225,
+     "percent": 40
+    },
+    {
+     "value": "claude_app",
+     "label": "Claude (приложение)",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "perplexity",
+     "label": "Perplexity",
+     "count": 64,
+     "percent": 11
+    },
+    {
+     "value": "newbie",
+     "label": "Ничем, я новенький",
+     "count": 38,
+     "percent": 7
+    }
+   ]
+  },
+  {
+   "id": "intent",
+   "title": "Что хочешь?",
+   "respondents": 563,
+   "options": [
+    {
+     "value": "read",
+     "label": "Просто читать чат",
+     "count": 324,
+     "percent": 58
+    },
+    {
+     "value": "idea",
+     "label": "Ищу идею",
+     "count": 146,
+     "percent": 26
+    },
+    {
+     "value": "partners",
+     "label": "Ищу партнёров",
+     "count": 99,
+     "percent": 18
+    },
+    {
+     "value": "users_feedback",
+     "label": "Ищу юзеров / фидбэк",
+     "count": 58,
+     "percent": 10
+    },
+    {
+     "value": "learn_ai",
+     "label": "Научиться AI",
+     "count": 214,
+     "percent": 38
+    },
+    {
+     "value": "use_cases",
+     "label": "Юзкейсы AI",
+     "count": 241,
+     "percent": 43
+    },
+    {
+     "value": "jobs",
+     "label": "Найти работу / людей в команду",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "other",
+     "label": "Другое",
+     "count": 20,
+     "percent": 4
+    }
+   ]
+  },
+  {
+   "id": "found_via",
+   "title": "Откуда узнал про Дэна?",
+   "respondents": 554,
+   "options": [
+    {
+     "value": "telegram",
+     "label": "Telegram-канал / репост",
+     "count": 105,
+     "percent": 19
+    },
+    {
+     "value": "friend",
+     "label": "Друг посоветовал",
+     "count": 115,
+     "percent": 21
+    },
+    {
+     "value": "habr",
+     "label": "Хабр",
+     "count": 64,
+     "percent": 12
+    },
+    {
+     "value": "youtube",
+     "label": "YouTube",
+     "count": 8,
+     "percent": 1
+    },
+    {
+     "value": "search",
+     "label": "Поиск (Google, Яндекс)",
+     "count": 5,
+     "percent": 1
+    },
+    {
+     "value": "ai",
+     "label": "Нейросеть посоветовала",
+     "count": 12,
+     "percent": 2
+    },
+    {
+     "value": "x_github",
+     "label": "X / GitHub",
+     "count": 7,
+     "percent": 1
+    },
+    {
+     "value": "mipt",
+     "label": "МФТИ / Физтех",
+     "count": 15,
+     "percent": 3
+    },
+    {
+     "value": "course",
+     "label": "Курс / билдеры",
+     "count": 10,
+     "percent": 2
+    },
+    {
+     "value": "long_reader",
+     "label": "Давно читаю",
+     "count": 48,
+     "percent": 9
+    },
+    {
+     "value": "dont_remember",
+     "label": "Не помню",
+     "count": 72,
+     "percent": 13
+    }
+   ]
+  },
+  {
+   "id": "ai_agents_kinds",
+   "title": "Харнесс или приложение",
+   "respondents": 519,
+   "options": [
+    {
+     "value": "harness",
+     "label": "Харнесс (сам агент)",
+     "count": 432,
+     "percent": 83
+    },
+    {
+     "value": "app",
+     "label": "Приложение",
+     "count": 260,
+     "percent": 50
+    }
+   ]
+  }
+ ],
+ "months": [
+  {
+   "period": "2026-06",
+   "respondents": 124,
+   "partial": 4,
+   "questions": {
+    "ai_models": {
+     "anthropic": 69,
+     "openai": 64,
+     "google": null,
+     "xai": null,
+     "deepseek": null,
+     "chinese": null,
+     "local": null,
+     "newbie": 6
+    },
+    "ai_agents": {
+     "claude_code": 69,
+     "codex": 55,
+     "cursor": 18,
+     "hermes_agent": 16,
+     "opencode": 10,
+     "openclaw": 8,
+     "pi": null,
+     "antigravity": null,
+     "gemini_cli": null,
+     "gigacode": null,
+     "zed": null,
+     "orca": null,
+     "t3code": null,
+     "multica": null,
+     "bb": null,
+     "mail_ru_agent": 5,
+     "chatgpt": 40,
+     "claude_app": null,
+     "perplexity": 19,
+     "newbie": 6
+    },
+    "intent": {
+     "read": 59,
+     "idea": 28,
+     "partners": 20,
+     "users_feedback": 14,
+     "learn_ai": 37,
+     "use_cases": 54,
+     "jobs": null,
+     "other": 9
+    },
+    "found_via": {
+     "telegram": 28,
+     "friend": 11,
+     "habr": 8,
+     "youtube": null,
+     "search": null,
+     "ai": null,
+     "x_github": null,
+     "mipt": null,
+     "course": null,
+     "long_reader": 12,
+     "dont_remember": 19
+    },
+    "ai_agents_kinds": {
+     "harness": 95,
+     "app": 51
+    }
+   }
+  },
+  {
+   "period": "2026-07",
+   "respondents": 101,
+   "partial": 5,
+   "questions": {
+    "ai_models": {
+     "anthropic": 47,
+     "openai": 48,
+     "google": null,
+     "xai": null,
+     "deepseek": null,
+     "chinese": null,
+     "local": null,
+     "newbie": 9
+    },
+    "ai_agents": {
+     "claude_code": 47,
+     "codex": 36,
+     "cursor": 11,
+     "hermes_agent": 16,
+     "opencode": 7,
+     "openclaw": 7,
+     "pi": null,
+     "antigravity": null,
+     "gemini_cli": null,
+     "gigacode": null,
+     "zed": null,
+     "orca": null,
+     "t3code": null,
+     "multica": null,
+     "bb": null,
+     "mail_ru_agent": null,
+     "chatgpt": 28,
+     "claude_app": null,
+     "perplexity": 16,
+     "newbie": 9
+    },
+    "intent": {
+     "read": 56,
+     "idea": 31,
+     "partners": 17,
+     "users_feedback": 10,
+     "learn_ai": 35,
+     "use_cases": 37,
+     "jobs": null,
+     "other": null
+    },
+    "found_via": {
+     "telegram": 21,
+     "friend": 15,
+     "habr": 32,
+     "youtube": null,
+     "search": null,
+     "ai": null,
+     "x_github": null,
+     "mipt": null,
+     "course": null,
+     "long_reader": 6,
+     "dont_remember": 6
+    },
+    "ai_agents_kinds": {
+     "harness": 88,
+     "app": 41
+    }
+   }
+  },
+  {
+   "period": "2026-08",
+   "respondents": 113,
+   "partial": 2,
+   "questions": {
+    "ai_models": {
+     "anthropic": 48,
+     "openai": 69,
+     "google": null,
+     "xai": null,
+     "deepseek": null,
+     "chinese": null,
+     "local": null,
+     "newbie": 5
+    },
+    "ai_agents": {
+     "claude_code": 48,
+     "codex": 45,
+     "cursor": 12,
+     "hermes_agent": 14,
+     "opencode": 10,
+     "openclaw": 6,
+     "pi": null,
+     "antigravity": null,
+     "gemini_cli": null,
+     "gigacode": null,
+     "zed": null,
+     "orca": null,
+     "t3code": null,
+     "multica": null,
+     "bb": null,
+     "mail_ru_agent": 5,
+     "chatgpt": 42,
+     "claude_app": null,
+     "perplexity": 12,
+     "newbie": 5
+    },
+    "intent": {
+     "read": 61,
+     "idea": 27,
+     "partners": 19,
+     "users_feedback": 14,
+     "learn_ai": 30,
+     "use_cases": 47,
+     "jobs": null,
+     "other": null
+    },
+    "found_via": {
+     "telegram": 17,
+     "friend": 17,
+     "habr": 9,
+     "youtube": null,
+     "search": null,
+     "ai": null,
+     "x_github": null,
+     "mipt": 7,
+     "course": 8,
+     "long_reader": 4,
+     "dont_remember": 18
+    },
+    "ai_agents_kinds": {
+     "harness": 78,
+     "app": 54
+    }
+   }
+  },
+  {
+   "period": "2026-09",
+   "respondents": 91,
+   "partial": 7,
+   "questions": {
+    "ai_models": {
+     "anthropic": 47,
+     "openai": 73,
+     "google": null,
+     "xai": null,
+     "deepseek": null,
+     "chinese": null,
+     "local": null,
+     "newbie": null
+    },
+    "ai_agents": {
+     "claude_code": 47,
+     "codex": 52,
+     "cursor": 11,
+     "hermes_agent": 12,
+     "opencode": 8,
+     "openclaw": null,
+     "pi": null,
+     "antigravity": null,
+     "gemini_cli": null,
+     "gigacode": null,
+     "zed": null,
+     "orca": null,
+     "t3code": null,
+     "multica": null,
+     "bb": null,
+     "mail_ru_agent": null,
+     "chatgpt": 45,
+     "claude_app": null,
+     "perplexity": 9,
+     "newbie": null
+    },
+    "intent": {
+     "read": 56,
+     "idea": 27,
+     "partners": 18,
+     "users_feedback": 9,
+     "learn_ai": 48,
+     "use_cases": 47,
+     "jobs": null,
+     "other": null
+    },
+    "found_via": {
+     "telegram": 20,
+     "friend": 26,
+     "habr": 6,
+     "youtube": null,
+     "search": null,
+     "ai": null,
+     "x_github": null,
+     "mipt": null,
+     "course": null,
+     "long_reader": 12,
+     "dont_remember": 9
+    },
+    "ai_agents_kinds": {
+     "harness": 82,
+     "app": 51
+    }
+   }
+  },
+  {
+   "period": "2026-10",
+   "respondents": 79,
+   "partial": 2,
+   "questions": {
+    "ai_models": {
+     "anthropic": 33,
+     "openai": 67,
+     "google": null,
+     "xai": null,
+     "deepseek": null,
+     "chinese": null,
+     "local": null,
+     "newbie": 11
+    },
+    "ai_agents": {
+     "claude_code": 33,
+     "codex": 39,
+     "cursor": 11,
+     "hermes_agent": 11,
+     "opencode": 9,
+     "openclaw": null,
+     "pi": null,
+     "antigravity": null,
+     "gemini_cli": null,
+     "gigacode": null,
+     "zed": null,
+     "orca": null,
+     "t3code": null,
+     "multica": null,
+     "bb": null,
+     "mail_ru_agent": null,
+     "chatgpt": 39,
+     "claude_app": null,
+     "perplexity": null,
+     "newbie": 11
+    },
+    "intent": {
+     "read": 47,
+     "idea": 20,
+     "partners": 11,
+     "users_feedback": null,
+     "learn_ai": 43,
+     "use_cases": 29,
+     "jobs": null,
+     "other": null
+    },
+    "found_via": {
+     "telegram": 14,
+     "friend": 30,
+     "habr": 6,
+     "youtube": null,
+     "search": null,
+     "ai": null,
+     "x_github": null,
+     "mipt": null,
+     "course": null,
+     "long_reader": 6,
+     "dont_remember": 12
+    },
+    "ai_agents_kinds": {
+     "harness": 71,
+     "app": 49
+    }
+   }
+  },
+  {
+   "period": "2026-11",
+   "respondents": 61,
+   "partial": 3,
+   "questions": {
+    "ai_models": {
+     "anthropic": 52,
+     "openai": 67,
+     "google": null,
+     "xai": null,
+     "deepseek": null,
+     "chinese": null,
+     "local": null,
+     "newbie": null
+    },
+    "ai_agents": {
+     "claude_code": 52,
+     "codex": 46,
+     "cursor": null,
+     "hermes_agent": 20,
+     "opencode": null,
+     "openclaw": null,
+     "pi": null,
+     "antigravity": null,
+     "gemini_cli": null,
+     "gigacode": null,
+     "zed": null,
+     "orca": null,
+     "t3code": null,
+     "multica": null,
+     "bb": null,
+     "mail_ru_agent": null,
+     "chatgpt": 46,
+     "claude_app": null,
+     "perplexity": null,
+     "newbie": null
+    },
+    "intent": {
+     "read": 65,
+     "idea": 20,
+     "partners": 18,
+     "users_feedback": 8,
+     "learn_ai": 40,
+     "use_cases": 33,
+     "jobs": null,
+     "other": null
+    },
+    "found_via": {
+     "telegram": null,
+     "friend": 40,
+     "habr": null,
+     "youtube": null,
+     "search": null,
+     "ai": 9,
+     "x_github": null,
+     "mipt": null,
+     "course": null,
+     "long_reader": 10,
+     "dont_remember": 10
+    },
+    "ai_agents_kinds": {
+     "harness": 79,
+     "app": 55
+    }
+   }
+  }
+ ],
+ "quarters": [
+  {
+   "period": "2026-Q2",
+   "respondents": 124,
+   "partial": 4,
+   "questions": {
+    "ai_models": {
+     "anthropic": 69,
+     "openai": 64,
+     "google": null,
+     "xai": null,
+     "deepseek": null,
+     "chinese": null,
+     "local": null,
+     "newbie": 6
+    },
+    "ai_agents": {
+     "claude_code": 69,
+     "codex": 55,
+     "cursor": 18,
+     "hermes_agent": 16,
+     "opencode": 10,
+     "openclaw": 8,
+     "pi": null,
+     "antigravity": null,
+     "gemini_cli": null,
+     "gigacode": null,
+     "zed": null,
+     "orca": null,
+     "t3code": null,
+     "multica": null,
+     "bb": null,
+     "mail_ru_agent": 5,
+     "chatgpt": 40,
+     "claude_app": null,
+     "perplexity": 19,
+     "newbie": 6
+    },
+    "intent": {
+     "read": 59,
+     "idea": 28,
+     "partners": 20,
+     "users_feedback": 14,
+     "learn_ai": 37,
+     "use_cases": 54,
+     "jobs": null,
+     "other": 9
+    },
+    "found_via": {
+     "telegram": 28,
+     "friend": 11,
+     "habr": 8,
+     "youtube": null,
+     "search": null,
+     "ai": null,
+     "x_github": null,
+     "mipt": null,
+     "course": null,
+     "long_reader": 12,
+     "dont_remember": 19
+    },
+    "ai_agents_kinds": {
+     "harness": 95,
+     "app": 51
+    }
+   }
+  },
+  {
+   "period": "2026-Q3",
+   "respondents": 304,
+   "partial": 14,
+   "questions": {
+    "ai_models": {
+     "anthropic": 47,
+     "openai": 63,
+     "google": null,
+     "xai": null,
+     "deepseek": null,
+     "chinese": null,
+     "local": null,
+     "newbie": 6
+    },
+    "ai_agents": {
+     "claude_code": 47,
+     "codex": 44,
+     "cursor": 12,
+     "hermes_agent": 14,
+     "opencode": 8,
+     "openclaw": 5,
+     "pi": null,
+     "antigravity": null,
+     "gemini_cli": null,
+     "gigacode": null,
+     "zed": null,
+     "orca": null,
+     "t3code": null,
+     "multica": null,
+     "bb": null,
+     "mail_ru_agent": 3,
+     "chatgpt": 38,
+     "claude_app": null,
+     "perplexity": 12,
+     "newbie": 6
+    },
+    "intent": {
+     "read": 58,
+     "idea": 28,
+     "partners": 18,
+     "users_feedback": 11,
+     "learn_ai": 37,
+     "use_cases": 44,
+     "jobs": null,
+     "other": 2
+    },
+    "found_via": {
+     "telegram": 19,
+     "friend": 19,
+     "habr": 15,
+     "youtube": null,
+     "search": null,
+     "ai": 2,
+     "x_github": null,
+     "mipt": 4,
+     "course": 3,
+     "long_reader": 7,
+     "dont_remember": 11
+    },
+    "ai_agents_kinds": {
+     "harness": 82,
+     "app": 49
+    }
+   }
+  },
+  {
+   "period": "2026-Q4",
+   "respondents": 140,
+   "partial": 5,
+   "questions": {
+    "ai_models": {
+     "anthropic": 41,
+     "openai": 67,
+     "google": null,
+     "xai": null,
+     "deepseek": null,
+     "chinese": null,
+     "local": null,
+     "newbie": 9
+    },
+    "ai_agents": {
+     "claude_code": 41,
+     "codex": 42,
+     "cursor": 9,
+     "hermes_agent": 15,
+     "opencode": 7,
+     "openclaw": 5,
+     "pi": null,
+     "antigravity": null,
+     "gemini_cli": null,
+     "gigacode": null,
+     "zed": null,
+     "orca": null,
+     "t3code": null,
+     "multica": null,
+     "bb": null,
+     "mail_ru_agent": null,
+     "chatgpt": 42,
+     "claude_app": null,
+     "perplexity": 4,
+     "newbie": 9
+    },
+    "intent": {
+     "read": 55,
+     "idea": 20,
+     "partners": 14,
+     "users_feedback": 5,
+     "learn_ai": 42,
+     "use_cases": 31,
+     "jobs": null,
+     "other": null
+    },
+    "found_via": {
+     "telegram": 10,
+     "friend": 34,
+     "habr": 6,
+     "youtube": null,
+     "search": null,
+     "ai": 4,
+     "x_github": null,
+     "mipt": null,
+     "course": null,
+     "long_reader": 8,
+     "dont_remember": 11
+    },
+    "ai_agents_kinds": {
+     "harness": 75,
+     "app": 52
+    }
+   }
+  }
+ ],
+ "generatedAt": "2026-12-01"
+}
