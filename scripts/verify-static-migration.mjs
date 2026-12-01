@@ -1093,6 +1093,13 @@ async function verifyCrawlerFiles() {
   assert(bundle.includes('## Source: /ru-articles.md'), '/llms-full.txt: missing articles bundle source')
   assert(bundle.includes('## Source: /blog-ai-agents-s-chego-nachat.md'), '/llms-full.txt: missing generated blog bundle source')
   assert(bundle.includes('## Source: /privacy.md'), '/llms-full.txt: missing privacy bundle source')
+  for (const page of chatPages()) {
+    const mdPath = `${page.path.replace(/\/$/, '')}.md`
+    assert(bundle.includes(`## Source: ${mdPath}`), `/llms-full.txt: missing ${mdPath}`)
+    const mdRes = await fetchManual(mdPath)
+    assert(mdRes.status === 200 && (await mdRes.text()).startsWith('# '), `${mdPath}: expected a Markdown twin`)
+    assert((await (await fetchManual(page.path)).text()).includes(`<link rel="alternate" type="text/markdown" href="${mdPath}">`), `${page.path}: missing Markdown alternate link`)
+  }
   verifyPublicCopyBoundaries(bundle, '/llms-full.txt', { html: false })
 
   const indexNowRes = await fetchManual(`/${indexNowKey}.txt`)
