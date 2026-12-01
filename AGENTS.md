@@ -11,6 +11,11 @@
 
 Source: `content/chat/questions.json` and `content/chat/mcp.html`, built by `scripts/chat/build.py`. Before writing or editing an answer or the template, read [content/chat/STYLE.md](content/chat/STYLE.md): it owns the page rules, mirrors the general answer rules from ohld/hermes-coolify, and the build enforces its banned patterns.
 
+Update an existing page before creating a new one (Dan, 2026-12-01). An indexed page gains from fresh facts; a new page starts from zero and competes with its sibling.
+- Before adding a question, compare the topic with every page in `questions.json` (slug, question, h1) and with the GSC/Yandex queries that already land on `/ru/chat/q/*`. If a page covers the same tool, model family or problem, add the new facts there: a bullet or section in `body_md`, the new messages in `sources`, `updated` set to today, and the short answer rewritten if the facts changed. Keep the slug and URL.
+- Create a new page only for a topic no page covers. Give it an evergreen slug without a version (`kitayskie-modeli`, not `kimi-k3-1`), so the next version updates the same page.
+- Never rename or delete a published slug: the chat build has no redirects, so the old URL would return 404.
+
 ## Prepare a RU or EN blog post for review
 
 Use the canonical route `/ru/blog/<slug>/` or `/en/blog/<slug>/`. A React route by itself is not a published page on GitHub Pages: the build must emit `dist/<lang>/blog/<slug>/index.html`, otherwise a direct production visit can fall through to the homepage/404 shell.
