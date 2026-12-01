@@ -66,5 +66,55 @@
     },
     "review_after_14d": "2026-08-24",
     "review_after_28d": "2026-09-07"
+  },
+  "/en/articles/telegram-bot-api-vs-mtproto-methods/": {
+    "experiment_id": "seo_ctr_mtproto_question_title_2026_12_01",
+    "cluster_id": "telegram_bot_mtproto",
+    "language": "en",
+    "page_type": "seo_article",
+    "variant": "question_title_yes_answer_description_v1",
+    "started_at": "2026-12-01",
+    "hypothesis": "Google shows the page at ~pos 7 for 893 impressions with 1 click; a question title with the yes-answer and method names in the description should lift CTR without changing rank.",
+    "baseline": {
+      "window": "2026-09-01..2026-11-29",
+      "scope": "page, Google web",
+      "clicks": 1,
+      "impressions": 893,
+      "ctr": 0.00112,
+      "position": 7
+    },
+    "baseline_28d": {
+      "window": "2026-11-02..2026-11-29",
+      "clicks": 0,
+      "impressions": 307,
+      "ctr": 0,
+      "position": 9.2
+    },
+    "review_after_28d": "2026-12-31"
+  },
+  "/ru/blog/vibecoding-telegram-mini-app-claude-code/": {
+    "experiment_id": "seo_ctr_tma_claude_code_howto_title_2026_12_01",
+    "cluster_id": "telegram_mini_apps_ru",
+    "language": "ru",
+    "page_type": "blog_post",
+    "variant": "howto_seo_title_description_v1",
+    "started_at": "2026-12-01",
+    "hypothesis": "The 82-character H1 title is truncated in results and leads with the tic-tac-toe demo; a 62-character how-to seoTitle should lift CTR at the current ~pos 6.",
+    "baseline": {
+      "window": "2026-09-01..2026-11-29",
+      "scope": "page, Google web",
+      "clicks": 4,
+      "impressions": 314,
+      "ctr": 0.012739,
+      "position": 6.2
+    },
+    "baseline_28d": {
+      "window": "2026-11-02..2026-11-29",
+      "clicks": 0,
+      "impressions": 106,
+      "ctr": 0,
+      "position": 5.8
+    },
+    "review_after_28d": "2026-12-31"
   }
 }
