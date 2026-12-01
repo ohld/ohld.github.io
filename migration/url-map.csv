@@ -142,6 +142,7 @@
 "","","new_static_page","https://okhlopkov.com/topics/openclaw/","/topics/openclaw/","200","noindex, follow","ru","","static_app_route","Topic collection for OpenClaw"
 "","","new_static_page","https://okhlopkov.com/topics/hermes-agent/","/topics/hermes-agent/","200","index, follow","ru","","static_app_route","Topic collection for Hermes Agent"
 "","","new_static_page","https://okhlopkov.com/ru/chat/","/ru/chat/","200","index, follow","ru","","static_app_route","@ohld_chat landing: questions from the public chat"
+"","","new_static_page","https://okhlopkov.com/ru/chat/q/codex-vs-claude-code/","/ru/chat/q/codex-vs-claude-code/","200","index, follow","ru","","static_app_route","Answer page built from public @ohld_chat messages"
 "","","new_static_page","https://okhlopkov.com/ru/chat/q/deepseek-v4-1-flash/","/ru/chat/q/deepseek-v4-1-flash/","200","index, follow","ru","","static_app_route","Answer page built from public @ohld_chat messages"
 "","","new_static_page","https://okhlopkov.com/ru/chat/q/kimi-k3-1/","/ru/chat/q/kimi-k3-1/","200","index, follow","ru","","static_app_route","Answer page built from public @ohld_chat messages"
 "","","new_static_page","https://okhlopkov.com/ru/chat/q/google-antigravity/","/ru/chat/q/google-antigravity/","200","index, follow","ru","","static_app_route","Answer page built from public @ohld_chat messages"
