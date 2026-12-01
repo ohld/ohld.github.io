@@ -326,12 +326,12 @@ def build():
 
 
 KTO_NOTES = {  # extra context under a chart; key = question id in content/chat/kto-v-chate.json
-    "ai_models": "Отдельный вопрос про модели появился в декабре 2026. Для ответов до этого модель выведена из инструментов: Claude Code → Claude, Codex или ChatGPT → GPT.",
-    "ai_vendors": "Посчитано из вопроса про модели, поэтому до декабря 2026 тоже выведено из инструментов.",
+    "ai_models": "Отдельный вопрос про LLM появился в декабре 2026. Для ответов до этого провайдер выведен из инструментов (Claude Code → Anthropic, Codex или ChatGPT → OpenAI), так что это нижняя оценка.",
+    "ai_agents_kinds": "Харнесс — сам агент: Claude Code, Codex, Cursor, Hermes. Приложение — то, что запускает агентов или чат: Orca, T3Code, ChatGPT, Perplexity.",
     "found_via": "До декабря 2026 здесь был свободный ответ, его разложили по категориям по ключевым словам, так что цифры примерные.",
 }
-KTO_ORDER = ["ai_models", "ai_vendors"]  # shown first, then the rest in file order
-KTO_VENDORS = [("ai_vendors", ["anthropic", "openai", "google"])]
+KTO_ORDER = ["ai_models"]  # shown first, then the rest in file order
+KTO_VENDORS = [("ai_models", ["anthropic", "openai", "google"])]
 KTO_TRENDS = KTO_VENDORS + [("ai_agents", ["claude_code", "codex", "chatgpt", "cursor", "hermes_agent", "perplexity"]),
               ("intent", ["read", "use_cases", "learn_ai"]), ("found_via", ["friend", "habr"])]
 MON = "янв фев мар апр май июн июл авг сен окт ноя дек".split()
@@ -385,7 +385,7 @@ def kto():
     ordered = sorted(d["questions"], key=lambda q: KTO_ORDER.index(q["id"]) if q["id"] in KTO_ORDER else len(KTO_ORDER))
     charts = "\n".join(chart(q) for q in ordered if q["respondents"])
     pending = "" if all(q["respondents"] for q in d["questions"]) else \
-        '<p class="note" style="margin-top:32px">С декабря 2026 спрашиваем ещё, чья модель у тебя основная и насколько ты ей доволен, а также про траты, доступ, задачи и уровень — результаты появятся после следующего обновления.</p>'
+        '<p class="note" style="margin-top:32px">Часть вопросов появилась недавно — их результаты будут после следующего обновления.</p>'
 
     def table(periods, trends, name):
         head = "".join(f'<th>{name(p["period"])}<span>{p["respondents"]}</span></th>' for p in periods)
@@ -404,7 +404,7 @@ def kto():
 
     jld = ld({"@context": "https://schema.org", "@graph": [
         {"@type": "Dataset", "name": "Кто в чате @ohld_chat: анкета участников", "url": url, "inLanguage": "ru",
-         "description": f"Агрегированные ответы {n} участников Telegram-чата @ohld_chat на анкету при входе: модели и их вендоры, AI-агенты, цели, откуда узнали о чате, тренды по месяцам и кварталам.",
+         "description": f"Агрегированные ответы {n} участников Telegram-чата @ohld_chat на анкету при входе: провайдеры LLM, AI-агенты, цели, откуда узнали о чате, тренды по месяцам и кварталам.",
          "temporalCoverage": f"{d['since']}/{d['until']}", "dateModified": d["generatedAt"], "creator": DAN, "isAccessibleForFree": True,
          "isPartOf": {"@id": BASE + "#site"}, "variableMeasured": [q["title"] for q in d["questions"] if q["respondents"]]},
         {"@type": "BreadcrumbList", "itemListElement": [
@@ -425,7 +425,7 @@ def kto():
  <section class="q"><h2>По месяцам</h2><p class="mono">% от новых участников месяца — каждый месяц это разные люди</p>
  {monthly}
  <p class="note">Под месяцем — сколько человек заполнили анкету. «&lt;{d["minCell"]}» — меньше {d["minCell"]} человек, цифру не показываем.</p></section>
- <section class="q"><h2>Вендоры по кварталам</h2><p class="mono">% от новых участников квартала</p>
+ <section class="q"><h2>Провайдеры LLM по кварталам</h2><p class="mono">% от новых участников квартала</p>
  {quarterly}
  <p class="note">Квартал считается по дате анкеты: Q2 — только июнь, текущий квартал ещё не закончился.</p></section>
  <section class="box"><h2>Добавь свой ответ</h2>
