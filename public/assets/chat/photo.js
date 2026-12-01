@@ -78,6 +78,9 @@ photo.addEventListener('pointerdown',e=>{
  if(e.target.closest('a'))return;const r=photo.getBoundingClientRect(),x=(e.clientX-r.left)/PX,y=(e.clientY-r.top)/PX;
  let hit=null;for(const p of people)if(p!==gap&&Math.abs(x-p.x)<p.s*.9&&y>p.y-p.s*.8&&y<p.y+p.s*1.6)hit=p;
  if(hit)say(hit,1)});
+// touch browsers resize the viewport (URL bar, in-app WebViews) while scrolling; pin the 100svh hero in px, re-pin only on width change
+if(!STRIP&&matchMedia('(pointer:coarse)').matches){const hero=photo.parentElement;let lw=0;
+ const pin=()=>{if(innerWidth===lw)return;lw=innerWidth;hero.style.height='';hero.style.height=hero.offsetHeight+'px'};pin();addEventListener('resize',pin)}
 new ResizeObserver(size).observe(photo);size();
 if(!still){
  if(!STRIP){const f=document.createElement('i');f.className='flash';photo.appendChild(f)}
