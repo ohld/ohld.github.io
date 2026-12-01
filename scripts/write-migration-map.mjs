@@ -281,7 +281,7 @@ const newStaticPages = [
   ['/articles/markdown-vs-html/', 'new_static_page', 'ru', 'Existing static article route moved under Articles'],
   ['/archive/', 'new_static_page', 'ru', 'Full material archive grouped by language, topic and year'],
   ['/karta-postov-telegram/', 'new_static_page', 'ru', 'Interactive semantic map of Dan’s public Telegram posts'],
-  ['/privacy/', 'new_static_page', 'en', 'Privacy policy for site analytics and external links'],
+  ['/privacy/', 'new_static_page', 'en', 'Privacy policy for site analytics and the OHLD MCP server'],
   ...topicStaticPages,
   ...chatPages().map((page) => [page.path, 'new_static_page', 'ru', page.note]),
 ]
