@@ -9,7 +9,8 @@ import html, json, pathlib, re, sys
 
 BASE = "https://okhlopkov.com/ru/chat/"
 CHAT, MCP, CHAN = "https://t.me/ohld_chat", "https://mcp.okhlopkov.com", "https://t.me/danokhlopkov"
-ABOUT = "https://okhlopkov.com/about/"
+SITE = "https://okhlopkov.com"
+ABOUT = SITE + "/about/"
 DAN = {"@type": "Person", "@id": ABOUT + "#person", "name": "Даниил Охлопков", "alternateName": "Дэн Охлопков", "url": ABOUT, "sameAs": [CHAN]}
 CHANNEL = "https://t.me/+klIZiMe4w30zZTgy"  # ref invite from okhlopkov.com src/site.ts TELEGRAM_CHANNEL_URL
 MCP_URL = MCP + "/mcp"
@@ -185,6 +186,7 @@ def page(title, desc, url, css, body, extra_head="", og_type="website", og_image
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="ru" href="{url}"><link rel="alternate" hreflang="x-default" href="{url}">
+<link rel="alternate" type="text/markdown" href="{url.removeprefix(SITE).rstrip("/")}.md">
 <meta property="og:type" content="{og_type}"><meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">{f'<meta property="og:image" content="{og_image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">' if og_image else ""}
 <meta name="theme-color" content="#02060f">
@@ -255,7 +257,7 @@ def build():
  </div>
  {mcp_box("Спроси чат через своего агента")}
 </main>
-<footer class="links mono"><a href="/">okhlopkov.com</a><a href="{CHAT}" data-goal="chat_join" data-label="footer">@ohld_chat</a><a href="{CHANNEL}" data-goal="channel_subscribe" data-label="footer">канал @danokhlopkov</a><a href="/mcp/">MCP чата</a></footer>
+<footer class="links mono"><a href="/">okhlopkov.com</a><a href="{CHAT}" data-goal="chat_join" data-label="footer">@ohld_chat</a><a href="{CHANNEL}" data-goal="channel_subscribe" data-label="footer">канал @danokhlopkov</a><a href="/mcp/">MCP чата</a><a href="/ru/chat/llms.txt">llms.txt</a></footer>
 <script>window.QS={bubbles}</script><script src="{PHOTO_JS}" defer></script>"""
     files[OUT / "index.html"] = (page("@ohld_chat — чат практиков AI-агентов: Claude Code, Codex, MCP",
         "Telegram-чат 1500 практиков AI-агентов: Claude Code, Codex, Cursor, MCP. Вопросы участников и короткие ответы по их опыту.",
@@ -306,7 +308,7 @@ def build():
   {ctas()}
  </section>
 </article>
-<footer class="links mono"><a href="../../">Все вопросы</a><a href="/mcp/">MCP чата</a><a href="{CHANNEL}" data-goal="channel_subscribe" data-label="footer">канал @danokhlopkov</a></footer>
+<footer class="links mono"><a href="../../">Все вопросы</a><a href="/mcp/">MCP чата</a><a href="{CHANNEL}" data-goal="channel_subscribe" data-label="footer">канал @danokhlopkov</a><a href="/ru/chat/llms.txt">llms.txt</a></footer>
 <script src="{PHOTO_JS}" defer></script>"""
         files[OUT / "q" / q["slug"] / "index.html"] = (page(f"{q['h1']} — опыт практиков @ohld_chat", q["short_answer"][:155].rsplit(" ", 1)[0] + "…",
                             url(q), Q_CSS, body, qld, "article", url(q) + "og.png", q["slug"]))

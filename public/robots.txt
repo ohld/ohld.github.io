@@ -12,6 +12,7 @@ User-agent: Claude-User
 User-agent: ClaudeBot
 User-agent: anthropic-ai
 User-agent: PerplexityBot
+User-agent: Perplexity-User
 Allow: /
 Allow: /*.md$
 Allow: /*.md
@@ -24,7 +25,6 @@ Disallow: /*.md$
 Disallow: /*.md
 
 # Content usage policy for crawlers that honor Content-Signal.
-Content-Signal: ai-input=yes
-Content-Signal: ai-train=no
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 Sitemap: https://okhlopkov.com/sitemap.xml

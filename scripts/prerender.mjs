@@ -1661,7 +1661,8 @@ for (const route of ROUTES) {
   const src = path.join(templatesDir, `${route.slug}.md`)
   const dest = path.join(dist, `${route.slug}.md`)
   if (route.markdown) {
-    fs.writeFileSync(dest, `# ${route.title}\n\n${route.markdown}${articleEndingMarkdown(route.path)}\n`)
+    const heading = route.markdown.startsWith('# ') ? '' : `# ${route.title}\n\n`
+    fs.writeFileSync(dest, `${heading}${route.markdown}${articleEndingMarkdown(route.path)}\n`)
   } else {
     fs.copyFileSync(src, dest)
   }
@@ -1791,6 +1792,33 @@ ${alternateTags ? `${alternateTags}\n` : ''}  <meta name="robots" content="noind
   redirectCount++
 }
 
+const staticChatPages = chatPages()
+for (const page of staticChatPages) {
+  if (!fs.existsSync(path.join(dist, page.path, 'index.html'))) throw new Error(`${page.path}: missing static page (scripts/chat/build.py runs at the start of npm run build)`)
+}
+
+// Markdown twins of the static chat pages (/ru/chat/q/<slug>/ -> /ru/chat/q/<slug>.md), from their built HTML.
+const chatMarkdownPath = (page) => `${page.path.replace(/\/$/, '')}.md`
+function chatPageMarkdown(page) {
+  const html = fs.readFileSync(path.join(dist, page.path, 'index.html'), 'utf8')
+  const h1 = html.match(/<h1>([\s\S]*?)<\/h1>/)[1].replace(/<br>/g, ' ')
+  const description = html.match(/<meta name="description" content="([^"]*)">/)[1]
+  const tabs = Object.fromEntries([...html.matchAll(/<button role="tab" id="([^"]+)"[^>]*>([^<]+)<\/button>/g)].map(([, id, label]) => [id, label]))
+  const body = html.match(/<(article|main)>([\s\S]*?)<\/\1>/)[2]
+    .replace(/<h1>[\s\S]*?<\/h1>/, '')
+    .replace(/<textarea\b[^>]*>([\s\S]*?)<\/textarea>/g, '<pre>$1</pre>')
+    .replace(/<(button|script)\b[\s\S]*?<\/\1>/g, '')
+    .replace(/<div class="tp" role="tabpanel"[^>]*aria-labelledby="([^"]+)"[^>]*>/g, (_m, id) => `<h3>${tabs[id]}</h3><div>`)
+    .replace(/href="([^"]*)"/g, (_m, href) => `href="${new URL(href, `${SITE_URL}${page.path}`).href}"`) // the twin sits one level up
+    .replace(/(\S)<time/g, '$1 <time')
+    .replace(/<\/a><a /g, '</a> <a ')
+  return `# ${htmlToMarkdown(h1)}\n\n> ${htmlToMarkdown(description)}\n\nSource: ${SITE_URL}${page.path}\n\n${htmlToMarkdown(body).trim()}\n`
+}
+for (const page of staticChatPages) {
+  fs.writeFileSync(path.join(dist, chatMarkdownPath(page)), chatPageMarkdown(page))
+  mdCount++
+}
+
 // ---- llms-full.txt — concatenated bundle of all .md files ----
 const BUNDLE_SLUGS = [...new Set(
   ROUTES
@@ -1803,9 +1831,9 @@ const bundleHeader = `# Daniil Okhlopkov — Full Content Bundle
 > Combined Markdown of all pages on okhlopkov.com. For AI crawlers that prefer one-shot fetch.
 
 `
-const bundleParts = BUNDLE_SLUGS.map(slug => {
-  const content = fs.readFileSync(path.join(dist, `${slug}.md`), 'utf8')
-  return `## Source: /${slug}.md\n\n${content}`
+const bundleParts = [...BUNDLE_SLUGS.map((slug) => `/${slug}.md`), ...staticChatPages.map(chatMarkdownPath)].map((mdPath) => {
+  const content = fs.readFileSync(path.join(dist, mdPath), 'utf8')
+  return `## Source: ${mdPath}\n\n${content}`
 })
 fs.writeFileSync(path.join(dist, 'llms-full.txt'), bundleHeader + bundleParts.join('\n\n---\n\n'))
 
@@ -1845,10 +1873,6 @@ function articleMarkdown(article, body) {
 ${markdown}`
 }
 
-const staticChatPages = chatPages()
-for (const page of staticChatPages) {
-  if (!fs.existsSync(path.join(dist, page.path, 'index.html'))) throw new Error(`${page.path}: missing static page (scripts/chat/build.py runs at the start of npm run build)`)
-}
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
