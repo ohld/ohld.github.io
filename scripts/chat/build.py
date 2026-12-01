@@ -14,12 +14,7 @@ ABOUT = SITE + "/about/"
 DAN = {"@type": "Person", "@id": ABOUT + "#person", "name": "Даниил Охлопков", "alternateName": "Дэн Охлопков", "url": ABOUT, "sameAs": [CHAN]}
 CHANNEL = "https://t.me/+klIZiMe4w30zZTgy"  # ref invite from okhlopkov.com src/site.ts TELEGRAM_CHANNEL_URL
 MCP_URL = MCP + "/mcp"
-MCP_PROMPT = f"""Подключи MCP-сервер ohld: поиск по опыту русскоязычного Telegram-чата практиков AI-агентов @ohld_chat. Адрес: {MCP_URL}
-Claude Code: claude mcp add --transport http --scope user ohld {MCP_URL}
-Codex: codex mcp add ohld --url {MCP_URL}
-Cursor: добавь в раздел mcpServers файла ~/.cursor/mcp.json запись "ohld": {{"url": "{MCP_URL}"}}, остальные записи не трогай.
-Claude.ai или ChatGPT: подскажи, как добавить этот адрес как свой коннектор.
-После подключения проверь его одним поиском, например «как растянуть лимиты Codex»."""
+MCP_PROMPT = f"Подключи мне этот MCP: {SITE}/mcp/"  # the agent reads /mcp/ for the rest
 REPO = pathlib.Path(__file__).resolve().parents[2]
 SRC, PUBLIC = REPO / "content" / "chat", REPO / "public"
 OUT = PUBLIC / "ru" / "chat"
@@ -84,13 +79,13 @@ def ctas():
             f'<a class="btn ghost" href="{CHANNEL}" data-goal="channel_subscribe">Подписаться на канал</a></div>')
 
 
-def mcp_box(title):
-    return f"""<section class="box"><h2>{title}</h2>
-  <p>Подключи MCP чата к своему агенту и спрашивай своими словами: ответ соберётся из свежих обсуждений.</p>
-  <div class="ctas"><button class="btn ghost" type="button" data-copy data-goal="mcp_prompt_copy">Подключить MCP</button><a class="small mono" href="{MCP}">mcp.okhlopkov.com ↗</a></div>
-  <textarea id="mcp-prompt" class="sr" readonly tabindex="-1" aria-hidden="true">{e(MCP_PROMPT)}</textarea>
+def mcp_box():
+    return f"""<section class="box"><h2>Спроси у нашего AI</h2>
+  <p>Отправь эту строку своему агенту: он подключит MCP чата, и ответы соберутся из свежих обсуждений.</p>
+  <p><code id="mcp-prompt">{e(MCP_PROMPT)}</code></p>
+  <div class="ctas"><button class="btn ghost" type="button" data-copy data-goal="mcp_prompt_copy">Скопировать</button><a class="small mono" href="/mcp/">Как это работает ↗</a></div>
  </section>
-<script>document.querySelector('[data-copy]').onclick=function(){{var b=this,t=document.getElementById('mcp-prompt'),ok=function(){{b.textContent='Скопировано — вставь агенту';setTimeout(function(){{b.textContent='Подключить MCP'}},2500)}},fb=function(){{t.removeAttribute('aria-hidden');t.focus();t.select();t.setSelectionRange(0,t.value.length);try{{document.execCommand('copy')&&ok()}}catch(x){{}}t.blur()}};navigator.clipboard&&isSecureContext?navigator.clipboard.writeText(t.value).then(ok,fb):fb()}}</script>"""
+<script>document.querySelector('[data-copy]').onclick=function(){{var b=this,t=document.getElementById('mcp-prompt'),ok=function(){{b.textContent='Скопировано — вставь агенту';setTimeout(function(){{b.textContent='Скопировать'}},2500)}},fb=function(){{var r=document.createRange(),s=getSelection();r.selectNodeContents(t);s.removeAllRanges();s.addRange(r);try{{document.execCommand('copy')&&ok()}}catch(x){{}}}};navigator.clipboard&&isSecureContext?navigator.clipboard.writeText(t.textContent).then(ok,fb):fb()}}</script>"""
 
 
 CSS = """:root{--k:#02060f;--d:#0a2350;--m:#1d57b8;--l:#58a8f5;--w:#d9f1ff;--ink:#e6f3ff;--ice:#9fdcff;--dim:#8ea6bf;--line:rgba(170,215,255,.16);--red:#ff1f2d;--stamp:#ff9a2e;--r:14px;
@@ -120,7 +115,7 @@ a{color:inherit}::selection{background:var(--ice);color:var(--k)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none;cursor:pointer}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .small{color:var(--ice);text-underline-offset:4px;padding:8px 4px}
-.sr{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;border:0;padding:0;font-size:16px}
+code{font:.86em var(--mono);background:rgba(150,200,255,.1);padding:1px 5px;border-radius:5px;word-break:break-all}
 .box{margin-top:44px;padding:22px 20px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(180deg,rgba(150,200,255,.07),rgba(150,200,255,.02))}
 .box h2{margin:0 0 8px;font:650 21px/1.2 var(--sans);letter-spacing:-.02em}.box p{margin:0 0 18px;color:#c8d9ea}
 @media(max-width:759px){.ctas .btn{width:100%}}
@@ -150,21 +145,19 @@ main{padding-top:88px}h2{font-size:34px}.list a{font-size:19px;padding:18px 0}
 }"""
 
 Q_CSS = """.photo.strip{height:132px;border-bottom:1px solid var(--d)}.strip .arrow{display:none}
-article,nav.crumbs,footer{max-width:700px;margin:0 auto;padding:0 20px}
-nav.crumbs{padding-top:18px}nav.crumbs a{color:var(--dim);text-decoration:none}nav.crumbs a:hover{color:var(--ice)}
-.asked{margin:0 0 18px;color:var(--l)}
+article,footer{max-width:700px;margin:0 auto;padding:0 20px}
+a.osd.tl{pointer-events:auto;color:var(--ink);text-decoration:none}a.osd.tl:hover{color:var(--ice)}
 h1{margin:18px 0 10px;font:700 32px/1.08 var(--sans);letter-spacing:-.035em;color:#f4faff;text-shadow:-1px 0 rgba(255,60,140,.3),1px 0 rgba(60,220,255,.35)}
 .answer{margin:0;font-size:20px;line-height:1.5;color:#f0f7ff}
-.fresh{margin:16px 0 0}.fresh b{color:var(--ink);font-weight:500}
+.fresh{margin:16px 0 0}
 .body{margin-top:34px;color:#cfdeec}
 .body h2,.more h2{margin:34px 0 10px;font:650 22px/1.2 var(--sans);letter-spacing:-.02em;color:var(--ink)}
 .body p{margin:0 0 14px}.body ul{margin:0;padding:0;list-style:none}
 .body li{position:relative;padding:0 0 12px 20px}.body li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;background:var(--l)}
 .body b{color:var(--ink)}.body a{color:var(--ice);text-underline-offset:3px}
-code{font:.86em var(--mono);background:rgba(150,200,255,.1);padding:1px 5px;border-radius:5px;word-break:break-all}
-.more{margin-top:44px}.by{margin:6px 0 0}.by a,.asked a{color:inherit;text-underline-offset:3px}
-.srcs{margin:0;padding:0;list-style:none;font-size:14px}.srcs li{padding:6px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
-.srcs a{color:var(--ice);text-underline-offset:3px;word-break:break-all}.srcs time{flex:none;font:12px/1.6 var(--mono);color:var(--dim)}
+.more{margin-top:44px}
+.srcs{margin:0;padding:0;list-style:none;font-size:14px}.srcs li{padding:6px 0;border-top:1px solid var(--line)}
+.srcs a{color:var(--ice);text-underline-offset:3px;word-break:break-all}
 
 footer{margin-top:48px;padding-top:22px;padding-bottom:40px;border-top:1px solid var(--line)}
 @media(min-width:760px){.photo.strip{height:168px}h1{font-size:46px;margin-top:26px}.answer{font-size:22px}.box{padding:30px}}"""
@@ -201,7 +194,12 @@ def page(title, desc, url, css, body, extra_head="", og_type="website", og_image
 """
 
 
-REQUIRED = ("slug", "question", "h1", "short_answer", "body_md", "published", "updated", "discussed", "sources", "official", "related")
+# Answer-page rules (content/chat/STYLE.md): banned page text and link labels that only hold a source link.
+BANNED = ("Спросили в чате", "Источники в чате", "Собрал и проверил", "Опубликовано", "свежее обсуждение")  # template text, body excluded
+LABEL_LINK = re.compile(r"— (?:разбор|уточнение)\b|по уточнению в чате|\[(?:разбор|уточнение|ответ|мнение|отзывы?|реплика|сообщение|опыт|пост(?: OpenAI)?|ссылка(?: из чата)?|там же|пример|приём|описание(?: задачи)?|сомнение|новость|анонс|совет|скрин|ветка|тест|случай|находка|рецепт|сетап|наблюдение|подтверждение|сравнение|рассказ|детали|вопрос|возражение|инструкция|харнесс|источник|подробнее|тред|обсуждение)\]\(", re.I)
+
+
+REQUIRED = ("slug", "question", "h1", "short_answer", "body_md", "published", "updated", "sources", "official", "related")
 
 
 def build():
@@ -211,9 +209,11 @@ def build():
         missing = [k for k in REQUIRED if not q.get(k) and k not in ("official", "related")]
         assert not missing, f"{q.get('slug')}: missing {missing}"
         assert re.fullmatch(r"[a-z0-9-]+", q["slug"]), f"bad slug {q['slug']}"
-        for k in ("published", "updated", "discussed"):
+        for k in ("published", "updated"):
             assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", q[k]), f"{q['slug']}: {k} must be YYYY-MM-DD"
         assert q["published"] <= q["updated"], f"{q['slug']}: updated before published"
+        label = LABEL_LINK.search(q["body_md"])
+        assert not label, f"{q['slug']}: {label[0]!r} only holds a source link; link 2-4 words of the fact instead (content/chat/STYLE.md)"
     assert len({q["slug"] for q in qs}) == len(qs), "duplicate slug"
     no_og = [p for p in [OUT, PUBLIC / "mcp"] + [OUT / "q" / q["slug"] for q in qs] if not (p / "og.png").exists()]
     assert not no_og, "missing og.png (run python3 scripts/chat/og.py after build.py and commit the PNGs): " + ", ".join(str(p.relative_to(REPO)) for p in no_og)
@@ -255,7 +255,7 @@ def build():
   <p>@ohld_chat — Telegram-чат 1500 практиков AI-агентов. Каждый день: Claude Code, Codex, Cursor, MCP — что работает, что сломалось, на что уходят лимиты. Ведёт Дэн Охлопков.</p>
   {ctas()}
  </div>
- {mcp_box("Спроси чат через своего агента")}
+ {mcp_box()}
 </main>
 <footer class="links mono"><a href="/">okhlopkov.com</a><a href="{CHAT}" data-goal="chat_join" data-label="footer">@ohld_chat</a><a href="{CHANNEL}" data-goal="channel_subscribe" data-label="footer">канал @danokhlopkov</a><a href="/mcp/">MCP чата</a><a href="/ru/chat/llms.txt">llms.txt</a></footer>
 <script>window.QS={bubbles}</script><script src="{PHOTO_JS}" defer></script>"""
@@ -274,35 +274,26 @@ def build():
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Чат @ohld_chat", "item": BASE},
                 {"@type": "ListItem", "position": 2, "name": q["h1"], "item": url(q)}]}]})
-        asked = e(q["question"])
-        if q.get("question_url"):
-            asked = f'<a href="{q["question_url"]}">{asked}</a>'
-        srcs = "\n".join(f'<li><a href="{s["url"]}">{s["url"][8:]}</a> <time datetime="{s["date"]}">{ru_date(s["date"])}</time></li>' for s in q["sources"])
         offs = "\n".join(f'<li><a href="{o["url"]}">{e(o["label"])}</a></li>' for o in q["official"])
-        offs = f'<h2>Официальные источники</h2><ul class="srcs">{offs}</ul>' if offs else ""
+        offs = f'<section class="more"><h2>Официальные источники</h2><ul class="srcs">{offs}</ul></section>' if offs else ""
         related = "\n".join(f'<li><a href="../{r["slug"]}/"><span>{e(r["h1"])}</span></a></li>' for r in rel)
         body = f"""<header class="photo strip">
  <canvas role="img" aria-label="Фрагмент пиксельного общего фото чата"></canvas>
- <p class="osd tl">@ohld_chat · спросили в чате</p>
+ <a class="osd tl" href="../../">OHLD чат</a>
  {mark("Пустое место — вступить в чат")}
 </header>
-<nav class="crumbs mono" aria-label="Хлебные крошки"><a href="../../">@ohld_chat</a> / <a href="../../#questions">вопросы</a></nav>
 <article>
  <h1>{e(q["h1"])}</h1>
- <p class="asked mono">Спросили в чате: «{asked}»</p>
  <p class="answer">{e(q["short_answer"])}</p>
- <p class="fresh mono">Опубликовано <time datetime="{q["published"]}">{ru_date(q["published"])}</time> · Обновлено <b><time datetime="{q["updated"]}">{ru_date(q["updated"])}</time></b> · свежее обсуждение — <time datetime="{q["discussed"]}">{ru_date(q["discussed"])}</time></p>
- <p class="by mono">Собрал и проверил <a href="{ABOUT}">Дэн Охлопков</a> · ответ подготовлен с помощью ИИ по сообщениям чата</p>
+ <p class="fresh mono">Обновлено <time datetime="{q["updated"]}">{ru_date(q["updated"])}</time></p>
  <div class="body">
 {md(q["body_md"])}
  </div>
- <section class="more src"><h2>Источники в чате ({len(q["sources"])})</h2><ul class="srcs">
-{srcs}
- </ul>{offs}</section>
+{offs}
  <section class="more"><h2>Похожие вопросы</h2><ul class="list">
 {related}
  </ul></section>
- {mcp_box("Спроси свой вопрос")}
+ {mcp_box()}
  <section class="box"><h2>Обсудить с людьми</h2>
   <p>@ohld_chat — Telegram-чат 1500 практиков AI-агентов.</p>
   {ctas()}
@@ -312,6 +303,11 @@ def build():
 <script src="{PHOTO_JS}" defer></script>"""
         files[OUT / "q" / q["slug"] / "index.html"] = (page(f"{q['h1']} — опыт практиков @ohld_chat", q["short_answer"][:155].rsplit(" ", 1)[0] + "…",
                             url(q), Q_CSS, body, qld, "article", url(q) + "og.png", q["slug"]))
+
+    for p, text in files.items():
+        tpl = re.sub(r'<div class="body">[\s\S]*?\n </div>', "", text)
+        hit = [b for b in BANNED if b in tpl]
+        assert not hit, f"{p.relative_to(REPO)}: banned answer-page text {hit} (content/chat/STYLE.md)"
 
     files[OUT / "llms.txt"] = (f"# @ohld_chat — чат практиков AI-агентов\n\n> Русскоязычный Telegram-чат 1500 практиков AI-агентов: Claude Code, Codex, Cursor, MCP. "
         f"Ответы — опыт участников со ссылками на сообщения чата; собрал и проверил Дэн Охлопков, текст подготовлен с помощью ИИ. Чат: {CHAT}. MCP с опытом чата: {MCP_URL}. Автор: Дэн Охлопков, {CHAN}.\n\n## Вопросы\n\n"

@@ -29,7 +29,7 @@ with sync_playwright() as p:
     pg = ctx.new_page()
     for path in pages:
         pg.goto(base + path)
-        pg.add_style_tag(content=".asked,.fresh,.by,nav.crumbs,.you{display:none!important}")  # og card: strip + h1 + answer
+        pg.add_style_tag(content=".fresh,.you{display:none!important}")  # og card: strip + h1 + answer
         pg.wait_for_timeout(400)
         pg.screenshot(path=str(PUBLIC / path / "og.png"))
     b.close()
