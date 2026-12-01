@@ -124,8 +124,8 @@ export function Privacy() {
           <li><a href="https://telegram.org/privacy" target="_blank" rel="noopener noreferrer">Telegram</a>: sign-in, and the owner’s connection notifications.</li>
           <li><a href="https://www.hetzner.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Hetzner Online GmbH</a> (Germany): servers and database.</li>
           <li><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare</a>: the network in front of mcp.okhlopkov.com; it handles IP addresses and requests in transit.</li>
-          <li>CheapAIAPI (cheapaiapi.org), an API gateway run by the site owner, which passes requests to a Google Gemini model. For ranking, the model receives the question (or the search queries when no question is sent) and excerpts of up to 200 characters from candidate posts. It also receives X post excerpts with their authors’ handles for filtering, and the feedback checks described above.</li>
-          <li>When the community has little on a topic, short search terms built from your queries (product names and Latin-script words, never the full question) go through grok.cheapaiapi.org to xAI’s Grok to find public posts on X.</li>
+          <li>An LLM API gateway that passes requests to a Google Gemini model. For ranking, the model receives the question (or the search queries when no question is sent) and excerpts of up to 200 characters from candidate posts. It also receives X post excerpts with their authors’ handles for filtering, and the feedback checks described above.</li>
+          <li>When the community has little on a topic, short search terms built from your queries (product names and Latin-script words, never the full question) go through an API gateway to xAI’s Grok to find public posts on X.</li>
         </ul>
         <p>Your Telegram user ID, name and username are not sent to these AI models; text you put in the question or queries is.</p>
       </div>

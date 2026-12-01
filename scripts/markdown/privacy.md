@@ -45,8 +45,8 @@ These services process MCP data for the owner:
 - [Telegram](https://telegram.org/privacy): sign-in, and the owner’s connection notifications.
 - [Hetzner Online GmbH](https://www.hetzner.com/legal/privacy-policy/) (Germany): servers and database.
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/): the network in front of mcp.okhlopkov.com; it handles IP addresses and requests in transit.
-- CheapAIAPI (cheapaiapi.org), an API gateway run by the site owner, which passes requests to a Google Gemini model. For ranking, the model receives the question (or the search queries when no question is sent) and excerpts of up to 200 characters from candidate posts. It also receives X post excerpts with their authors’ handles for filtering, and the feedback checks described above.
-- When the community has little on a topic, short search terms built from your queries (product names and Latin-script words, never the full question) go through grok.cheapaiapi.org to xAI’s Grok to find public posts on X.
+- An LLM API gateway that passes requests to a Google Gemini model. For ranking, the model receives the question (or the search queries when no question is sent) and excerpts of up to 200 characters from candidate posts. It also receives X post excerpts with their authors’ handles for filtering, and the feedback checks described above.
+- When the community has little on a topic, short search terms built from your queries (product names and Latin-script words, never the full question) go through an API gateway to xAI’s Grok to find public posts on X.
 
 Your Telegram user ID, name and username are not sent to these AI models; text you put in the question or queries is.
 
