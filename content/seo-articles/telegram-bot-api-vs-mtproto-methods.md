@@ -3,6 +3,8 @@ slug: telegram-bot-api-vs-mtproto-methods
 lang: en
 title: Telegram Bot API vs MTProto: Methods Available to Bots
 description: Which MTProto methods can Telegram bots call? A production-tested Bot API comparison with bot-token methods, user-only limits, and Telethon examples.
+seoTitle: Can Telegram Bots Use MTProto? Bot API vs MTProto Methods
+seoDescription: Yes: a BotFather token plus api_id/api_hash opens an MTProto session. Which methods bots can call (getParticipants, getFullUser) and which stay user-only.
 publishedAt: 2026-07-19
 updatedAt: 2026-07-19
 readingTime: 8 min
