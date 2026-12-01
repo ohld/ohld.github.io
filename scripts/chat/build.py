@@ -220,6 +220,10 @@ def build():
     by = {q["slug"]: q for q in qs}
     for q in qs:
         assert all(r in by for r in q["related"]), q["slug"]
+    # A merged or renamed slug redirects via content/articles/legacy-redirects.json (stub written by scripts/prerender.mjs).
+    for r in json.loads((REPO / "content" / "articles" / "legacy-redirects.json").read_text()):
+        old, new = (re.fullmatch(r"/ru/chat/q/([a-z0-9-]+)/", r[k]) for k in ("from", "to"))
+        assert not old or (new and new[1] in by and old[1] not in by), f"redirect {r['from']} -> {r['to']}: target must be a live question, source a removed slug"
     # home order = file order
     url = lambda q: f"{BASE}q/{q['slug']}/"
     latest = max(q["updated"] for q in qs)
@@ -302,7 +306,9 @@ def build():
 </article>
 <footer class="links mono"><a href="../../">Все вопросы</a><a href="/mcp/">MCP чата</a><a href="{CHANNEL}" data-goal="channel_subscribe" data-label="footer">канал @danokhlopkov</a><a href="/ru/chat/llms.txt">llms.txt</a></footer>
 <script src="{PHOTO_JS}" defer></script>"""
-        files[OUT / "q" / q["slug"] / "index.html"] = (page(f"{q['h1']} — опыт практиков @ohld_chat", q["short_answer"][:155].rsplit(" ", 1)[0] + "…",
+        assert len(q["h1"]) <= 65, f"{q['slug']}: h1 is the title, keep it <= 65 chars"
+        title = q["h1"] if len(q["h1"]) > 52 else f"{q['h1']} — @ohld_chat"
+        files[OUT / "q" / q["slug"] / "index.html"] = (page(title, q["short_answer"][:155].rsplit(" ", 1)[0] + "…",
                             url(q), Q_CSS, body, qld, "article", url(q) + "og.png", q["slug"]))
 
     for p, text in files.items():

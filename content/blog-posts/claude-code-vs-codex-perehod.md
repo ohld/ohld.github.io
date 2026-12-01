@@ -236,5 +236,6 @@ Claude Code и Codex — инструменты для работы над за�
 - [AI-агент в Telegram: где заканчивается бот и начинается рабочий интерфейс](/ru/articles/ai-agent-v-telegram-rabochiy-interfeis/)
 - [GStack, /goal и office hours: рабочий цикл для AI-агента](/ru/blog/gstack-goal-office-hours-ai-workflow/)
 - [Claude Code + Codex: двойное ревью AI-агентов](/claude-codex-dual-review/)
+- [GPT-6.2 или Opus 5.5: отзывы практиков о Codex и Claude Code](/ru/chat/q/codex-vs-claude-code/)
 - [Мой сетап Claude Code после 4 месяцев ежедневной работы](/claude-code-nastrojka-mcp-hooks-skills-2026/)
 - [Мой AI-сетап 2026: Claude Code, Cursor, Ghostty и база всех чатов](/ru/blog/my-ai-setup-2026-claude-code-cursor-spokenly-ghostty/)

@@ -13,8 +13,8 @@ Source: `content/chat/questions.json` and `content/chat/mcp.html`, built by `scr
 
 Update an existing page before creating a new one (Dan, 2026-12-01). An indexed page gains from fresh facts; a new page starts from zero and competes with its sibling.
 - Before adding a question, compare the topic with every page in `questions.json` (slug, question, h1) and with the GSC/Yandex queries that already land on `/ru/chat/q/*`. If a page covers the same tool, model family or problem, add the new facts there: a bullet or section in `body_md`, the new messages in `sources`, `updated` set to today, and the short answer rewritten if the facts changed. Keep the slug and URL.
-- Create a new page only for a topic no page covers. Give it an evergreen slug without a version (`kitayskie-modeli`, not `kimi-k3-1`), so the next version updates the same page.
-- Never rename or delete a published slug: the chat build has no redirects, so the old URL would return 404.
+- Create a new page only for a topic no page covers. Give it an evergreen slug without a version (`kitayskie-nejroseti`, not `kimi-k3-1`), so the next version updates the same page.
+- Never rename or delete a published slug without a redirect. To merge or rename a page, add `{from: "/ru/chat/q/<old>/", to: "/ru/chat/q/<new>/"}` to `content/articles/legacy-redirects.json` (prerender writes the stub; `build.py` fails if the target is not a live question), then run `npm run migration:map` and fix every link to the old slug.
 
 ## Prepare a RU or EN blog post for review
 

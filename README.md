@@ -8,12 +8,9 @@
 
 <!-- chat:start -->
 <!-- Генерирует scripts/chat/build.py --readme из content/chat/questions.json -->
-- [Codex или Claude Code: что выбрать и как совмещать](https://okhlopkov.com/ru/chat/q/codex-vs-claude-code/)
-- [DeepSeek для кода: отзывы из чата, V4.1 Flash и OpenCode Go](https://okhlopkov.com/ru/chat/q/deepseek-v4-1-flash/)
-- [Kimi K3.1: отзывы о нейросети и в чём она сильна](https://okhlopkov.com/ru/chat/q/kimi-k3-1/)
-- [Google Antigravity: отзывы и ошибка «not available in your location»](https://okhlopkov.com/ru/chat/q/google-antigravity/)
-- [Gemini 4 Carbon, Neon и Hydrogen: какую модель для чего](https://okhlopkov.com/ru/chat/q/gemini-4/)
-- [GPT-6.2 Astra и Sol: отзывы практиков](https://okhlopkov.com/ru/chat/q/gpt-6-2-astra-sol/)
+- [GPT-6.2 Astra и Sol или Opus 5.5: Codex против Claude Code](https://okhlopkov.com/ru/chat/q/codex-vs-claude-code/)
+- [Китайские нейросети для кода: Kimi, DeepSeek и оплата из России](https://okhlopkov.com/ru/chat/q/kitayskie-nejroseti/)
+- [Google Antigravity и Gemini: отзывы, лимиты и ошибка доступа](https://okhlopkov.com/ru/chat/q/google-gemini/)
 - [Лимиты Codex: banked reset, сбросы и общий лимит с ChatGPT](https://okhlopkov.com/ru/chat/q/codex-limits/)
 - [Скиллы Claude Code: какие советуют практики](https://okhlopkov.com/ru/chat/q/claude-code-skills/)
 - [Бан в Claude: за что блокируют и помогает ли апелляция](https://okhlopkov.com/ru/chat/q/claude-ban/)

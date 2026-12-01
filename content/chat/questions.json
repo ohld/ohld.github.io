@@ -3,11 +3,11 @@
   "slug": "codex-vs-claude-code",
   "question": "Видел, ты писал, что OpenAI сдулись и ты перешёл на Anthropic. Что именно перестало нравиться — лимиты, тупость, оверинжиниринг?",
   "question_url": "https://t.me/ohld_chat/57899",
-  "published": "2026-12-01",
+  "published": "2026-11-30",
   "updated": "2026-12-01",
   "discussed": "2026-11-29",
-  "short_answer": "Claude Code в чате хвалят за то, что доводит код до конца, у Codex отмечают генерацию картинок и computer use. Одному участнику лимиты Claude на $100 показались примерно вдвое больше, чем в Codex. Несколько участников совмещают: Opus ставит задачи, Codex пишет код.",
-  "body_md": "## Почему переходят на Claude Code\n- **Доводит до конца.** Один участник пишет, что Codex [«просто недоделывает ничего»](https://t.me/ohld_chat/63472), а Astra и Sol не чувствуются умными.\n- **Большой проект.** На вопрос, чем ревьюить разросшийся в Codex проект на 1200 файлов, ответили: помог [переход на Claude Code](https://t.me/ohld_chat/57898). В том же разговоре пишут, что Sol-6.1 долго делает лишнее и за ней [приходится убирать Claude](https://t.me/ohld_chat/57901).\n- **Свежие отзывы.** 29 ноября один участник [не советовал GPT](https://t.me/ohld_chat/65678) даже для сабагентов на Astra.\n\n## Чем держит Codex\n- **Фичи.** Claude хорош в программировании, но у Codex есть [генерация изображений и computer use](https://t.me/ohld_chat/63475).\n- **Отказы.** Один участник, сравнивая с Google, пишет, что ChatGPT [«без зазрения совести берёт и делает»](https://t.me/ohld_chat/65657), бесят только лимиты. Другой в ответ заметил, что Claude тоже [триггерится на слова](https://t.me/ohld_chat/65692) вроде «капча» и «парсинг».\n- **Бан.** На реплику, что Claude за $100 сложно потратить, ответили коротко: [«Зато без бана»](https://t.me/ohld_chat/64662).\n\n## Лимиты\n- **Claude на $100.** По ощущениям одного участника, лимитов там [примерно вдвое больше](https://t.me/ohld_chat/64661), чем в Codex.\n- **Жалобы на урезание.** Другой пишет, что летом сидел на xhigh постоянно, а сейчас даже на тарифе $200 с Opus [ставит medium](https://t.me/ohld_chat/63815). В ответ предположили, что [разрослись память и скиллы](https://t.me/ohld_chat/63816).\n- **Codex Pro за $100.** Участник, который переносит память из Claude в Codex, пишет, что недельные лимиты подписки [«летят прилично»](https://t.me/ohld_chat/62099).\n- **Цифры.** В чате это субъективные ощущения, актуальные тарифы — в официальных документах ниже.\n\n## Переезд между ними\n- **Инструкции.** Участник, переехавший с Claude на Codex, называет переезд [ужасным](https://t.me/ohld_chat/63802): инструкции для Claude [не работали в Codex](https://t.me/ohld_chat/63803), их пришлось [переписать](https://t.me/ohld_chat/63805).\n- **Чередование.** Другой при упоре в недельный лимит просит Claude [найти прерванную сессию Codex](https://okhlopkov.com/ru/chat/q/agent-memory/) и продолжить с незакоммиченными наработками. В обратную сторону тоже работает.\n\n## Можно не выбирать\n- **Opus над Codex.** У одного участника Opus даёт задания Codex и следит за ним, а Claude при этом [почти не ест лимит](https://t.me/ohld_chat/64518).\n- **Роли.** Сетап из чата: [Opus нарезает задачи](https://t.me/ohld_chat/65703), Astra получает задачу и контекст, Sol кодит, оркестратор мержит. Вариант проще: в клиенте Claude [просить использовать GPT-Sol](https://t.me/ohld_chat/65680) с нужным effort.\n- **Скепсис.** Выигрыш [не гарантирован](https://t.me/ohld_chat/65681): время Opus уходит либо на детальный план для дешёвых агентов, либо на правки и ревью.\n- **Разбор.** Как делить роли, MCP, skills и ревью между агентами — в посте [Claude Code или Codex](https://okhlopkov.com/ru/blog/claude-code-vs-codex-perehod/).",
+  "short_answer": "Claude Code в чате хвалят за то, что доводит код до конца, у Codex отмечают генерацию картинок и computer use. GPT-6.2 Astra ругают за недоделанные задачи, Sol хвалят только на xhigh, а с 26 ноября обе тратят лимит быстрее. Несколько участников совмещают: Opus ставит задачи, Codex пишет код.",
+  "body_md": "## GPT-6.2 Astra и Sol против Opus 5.5\n- **Бенчмарк.** 17 ноября на FrontierCode 2.0: [Astra 44,2%, Sol 43,8%](https://t.me/ohld_chat/64055), Opus 5.5 — 45,5%. Задача на Sol обходится примерно впятеро дешевле.\n- **Sol — только с xhigh.** На высоком ризонинге её считают [нормальной рабочей моделью](https://t.me/ohld_chat/64432). Лимита она тратит меньше, чем 6.1, но на Plus её хватает [разве что на роль надзорщика](https://t.me/ohld_chat/64229).\n- **Обратный опыт.** Другой участник считает [Sol 6.2 хуже 6.1](https://t.me/ohld_chat/64516) даже на xhigh: быстрее, но делает строго по букве промпта и теряет контекст. А между Astra 6.2 и 6.1 один участник [не заметил разницы](https://t.me/ohld_chat/65206).\n- **Astra недоделывает.** В день релиза она [«попадала в лимб»](https://t.me/ohld_chat/64109). Из четырёх ночных задач [две сделала наполовину](https://t.me/ohld_chat/64150) и отчиталась о готовности. Через неделю вопрос [«как заставить Astra доделывать»](https://t.me/ohld_chat/65406) всё ещё актуален.\n\n## Почему переходят на Claude Code\n- **Доводит до конца.** Один участник пишет, что Codex [«просто недоделывает ничего»](https://t.me/ohld_chat/63472), а Astra и Sol не чувствуются умными.\n- **Большой проект.** На вопрос, чем ревьюить разросшийся в Codex проект на 1200 файлов, ответили: помог [переход на Claude Code](https://t.me/ohld_chat/57898). В том же разговоре пишут, что Sol-6.1 долго делает лишнее и за ней [приходится убирать Claude](https://t.me/ohld_chat/57901).\n- **Свежие отзывы.** 29 ноября один участник [не советовал GPT](https://t.me/ohld_chat/65678) даже для сабагентов на Astra.\n\n## Чем держит Codex\n- **Фичи.** Claude хорош в программировании, но у Codex есть [генерация изображений и computer use](https://t.me/ohld_chat/63475).\n- **Отказы.** Один участник, сравнивая с Google, пишет, что ChatGPT [«без зазрения совести берёт и делает»](https://t.me/ohld_chat/65657), бесят только лимиты. Другой в ответ заметил, что Claude тоже [триггерится на слова](https://t.me/ohld_chat/65692) вроде «капча» и «парсинг».\n- **Бан.** На реплику, что Claude за $100 сложно потратить, ответили коротко: [«Зато без бана»](https://t.me/ohld_chat/64662).\n\n## Лимиты\n- **Claude на $100.** По ощущениям одного участника, лимитов там [примерно вдвое больше](https://t.me/ohld_chat/64661), чем в Codex.\n- **Жалобы на урезание.** Другой пишет, что летом сидел на xhigh постоянно, а сейчас даже на тарифе $200 с Opus [ставит medium](https://t.me/ohld_chat/63815). В ответ предположили, что [разрослись память и скиллы](https://t.me/ohld_chat/63816).\n- **Codex Pro за $100.** Участник, который переносит память из Claude в Codex, пишет, что недельные лимиты подписки [«летят прилично»](https://t.me/ohld_chat/62099).\n- **GPT-6.2 дороже по лимиту.** 26 ноября OpenAI [признала ошибку](https://t.me/ohld_chat/65304) на запуске GPT-6.2: Astra и Sol считались со скидкой. После исправления лимит кончается на 40% быстрее на Astra и на 25% — на Sol. В компенсацию всем на Go, Plus, Pro и Business выдали [один banked reset](https://okhlopkov.com/ru/chat/q/codex-limits/).\n- **Цифры.** В чате это субъективные ощущения, актуальные тарифы — в официальных документах ниже.\n\n## Переезд между ними\n- **Инструкции.** Участник, переехавший с Claude на Codex, называет переезд [ужасным](https://t.me/ohld_chat/63802): инструкции для Claude [не работали в Codex](https://t.me/ohld_chat/63803), их пришлось [переписать](https://t.me/ohld_chat/63805).\n- **Чередование.** Другой при упоре в недельный лимит просит Claude [найти прерванную сессию Codex](https://okhlopkov.com/ru/chat/q/agent-memory/) и продолжить с незакоммиченными наработками. В обратную сторону тоже работает.\n\n## Можно не выбирать\n- **Opus над Codex.** У одного участника Opus даёт задания Codex и следит за ним, а Claude при этом [почти не ест лимит](https://t.me/ohld_chat/64518).\n- **Роли.** Сетап из чата: [Opus нарезает задачи](https://t.me/ohld_chat/65703), Astra получает задачу и контекст, Sol кодит, оркестратор мержит. Вариант проще: в клиенте Claude [просить использовать GPT-Sol](https://t.me/ohld_chat/65680) с нужным effort.\n- **Скепсис.** Выигрыш [не гарантирован](https://t.me/ohld_chat/65681): время Opus уходит либо на детальный план для дешёвых агентов, либо на правки и ревью.\n- **Перекрёстное ревью.** Claude Code и Codex могут [проверять код друг друга](https://okhlopkov.com/claude-codex-dual-review/) через MCP.\n- **Разбор.** Как делить роли, MCP, skills и ревью между агентами — в посте [Claude Code или Codex](https://okhlopkov.com/ru/blog/claude-code-vs-codex-perehod/).",
   "sources": [
    {
     "url": "https://t.me/ohld_chat/65703",
@@ -34,6 +34,22 @@
     "date": "2026-11-29"
    },
    {
+    "url": "https://t.me/ohld_chat/65305",
+    "date": "2026-11-26"
+   },
+   {
+    "url": "https://t.me/ohld_chat/65304",
+    "date": "2026-11-26"
+   },
+   {
+    "url": "https://t.me/ohld_chat/65406",
+    "date": "2026-11-26"
+   },
+   {
+    "url": "https://t.me/ohld_chat/65206",
+    "date": "2026-11-24"
+   },
+   {
     "url": "https://t.me/ohld_chat/64662",
     "date": "2026-11-21"
    },
@@ -44,6 +60,30 @@
    {
     "url": "https://t.me/ohld_chat/64518",
     "date": "2026-11-20"
+   },
+   {
+    "url": "https://t.me/ohld_chat/64516",
+    "date": "2026-11-20"
+   },
+   {
+    "url": "https://t.me/ohld_chat/64432",
+    "date": "2026-11-19"
+   },
+   {
+    "url": "https://t.me/ohld_chat/64150",
+    "date": "2026-11-18"
+   },
+   {
+    "url": "https://t.me/ohld_chat/64229",
+    "date": "2026-11-18"
+   },
+   {
+    "url": "https://t.me/ohld_chat/64109",
+    "date": "2026-11-17"
+   },
+   {
+    "url": "https://t.me/ohld_chat/64055",
+    "date": "2026-11-17"
    },
    {
     "url": "https://t.me/ohld_chat/63816",
@@ -104,19 +144,19 @@
    "codex-limits",
    "agent-orchestration",
    "agent-memory",
-   "claude-ban"
+   "kitayskie-nejroseti"
   ],
-  "h1": "Codex или Claude Code: что выбрать и как совмещать"
+  "h1": "GPT-6.2 Astra и Sol или Opus 5.5: Codex против Claude Code"
  },
  {
-  "slug": "deepseek-v4-1-flash",
+  "slug": "kitayskie-nejroseti",
   "question": "Какие подписки на китайские модели самые выгодные? OpenCode даёт +$5 месячного usage сверх цены — это у всех так?",
   "question_url": "https://t.me/ohld_chat/56773",
-  "published": "2026-12-01",
+  "published": "2026-11-30",
   "updated": "2026-12-01",
   "discussed": "2026-11-29",
-  "short_answer": "В чате DeepSeek берут как дешёвого исполнителя: рутина, субагенты, работа по плану от Claude или под контролем Codex. В одном сравнении он решил задачу верно, но «раздуто», лучшим был Opus 5.5. V4.1 Flash есть бесплатно в OpenCode, API оплачивают через приложение Сбера.",
-  "body_md": "## Что за модель\n- **Бесплатно в OpenCode.** 15 октября в чате написали, что V4.1 Flash можно [бесплатно использовать в OpenCode](https://t.me/ohld_chat/58133), но с контекстом 200 тысяч токенов. Там же дают [200 запросов в сутки](https://t.me/ohld_chat/58156), а на Terminal-Bench 4.0 у неё 26,8% против 63,6% у Sonnet 5.5.\n- **Версия 1017.** 17 октября вышла DeepSeek 4.1-1017 — в анонсе её называют [«значительным скачком»](https://t.me/ohld_chat/58471) относительно 4.1 Flash: Terminal-Bench 42,8, контекст 1 млн токенов, цены API прежние, веса опубликованы. В другом посте её зовут V4.1 Flash 1017 и пишут про [244 токена в секунду](https://t.me/ohld_chat/58474).\n\n## Как используют DeepSeek\n- **Субагент под Codex.** Codex планирует и проверяет дифф, а [рутину отдаёт DeepSeek](https://t.me/ohld_chat/55269) (модель deepseek-chat) через `opencode run`. Так 5-часовой лимит Codex уходит только на постановку задачи и чтение диффа.\n- **Связка с Claude.** Claude отдельной сессией пишет план, а [в omp работают Astra и DeepSeek](https://t.me/ohld_chat/65713). Один участник считает, что [DeepSeek сейчас лучше Astra](https://t.me/ohld_chat/65679).\n- **Кэш и рамки.** Через API выгодно держать [кэш-хит от 95%](https://t.me/ohld_chat/63996). Модели нужно [ставить рамки](https://t.me/ohld_chat/63998), иначе она начинает изучать код «попутно» и «заодно».\n\n## Качество\n- В сравнении нескольких моделей на одной задаче DeepSeek [решил её правильно](https://t.me/ohld_chat/62731), но выдал более «раздутое» решение. Лучшим оказался Opus 5.5.\n\n## OpenCode Go\n- **Сколько дают.** По словам одного участника, в ноябре [за $10 давали $200](https://t.me/ohld_chat/64373) использования. В октябре сверх цены добавляли [всего около $5](https://t.me/ohld_chat/56773), и [только на часть моделей](https://t.me/ohld_chat/56776).\n- **Как дополнение.** OpenCode за $10 советуют [добавить к основным подпискам](https://t.me/ohld_chat/64363), если есть сложности с их покупкой. Один участник [сидит на связке Astra + OpenCode](https://t.me/ohld_chat/64370) за $10.\n- **Счётчик.** Участник удивился, [сколько токенов выжег](https://t.me/ohld_chat/63880) за день на OpenCode Go, и [усомнился в счётчике](https://t.me/ohld_chat/63882). Ему ответили, что [в счётчик входят кэш-токены](https://t.me/ohld_chat/63884).\n\n## Как платить из России\n- Баланс DeepSeek API [пополняют в юанях](https://t.me/ohld_chat/63563) через приложение Сбербанка по QR-коду Alipay, без аккаунта Alipay; платёж идёт около пяти минут.",
+  "short_answer": "Из китайских моделей в чате чаще всего обсуждают Kimi K3.1 Pro и DeepSeek. Kimi держат ради дизайна по ТЗ, но ругают за скорость и быстро сгорающие лимиты. DeepSeek берут дешёвым исполнителем под Claude или Codex. Kimi оплачивают картой «Мир», DeepSeek API — юанями через приложение Сбера.",
+  "body_md": "## Kimi K3.1 Pro\n- Релиз 23 октября: в Terminal-Bench 4.0 [почти догнала Opus 5.5](https://t.me/ohld_chat/59675), контекст 1 млн токенов.\n- **За.** Подписку держат ради [продуктового дизайна по ТЗ](https://okhlopkov.com/ru/chat/q/ai-website-design/).\n- **Как Claude.** [«Полноценно заменяет Sonnet 5.5»](https://t.me/ohld_chat/61459); по манере работы [похожа на Claude](https://t.me/ohld_chat/61110).\n- **Скорость.** [«китайский забенчмаксенный оверпрайс на скорости 40 токенов/сек»](https://t.me/ohld_chat/62673).\n- **Лимиты.** Месячную подписку за $19 один участник [израсходовал за 5 дней](https://t.me/ohld_chat/62993), хотя Claude за $20 потратить не смог. Лимитов мало — [хватает только на дизайн](https://t.me/ohld_chat/62304).\n- **Цена.** [«Всё равно дорого»](https://t.me/ohld_chat/59689).\n\n## DeepSeek V4.1 Flash\n- **Бесплатно в OpenCode.** 15 октября в чате написали, что V4.1 Flash можно [бесплатно использовать в OpenCode](https://t.me/ohld_chat/58133), но с контекстом 200 тысяч токенов. Там же дают [200 запросов в сутки](https://t.me/ohld_chat/58156), а на Terminal-Bench 4.0 у неё 26,8% против 63,6% у Sonnet 5.5.\n- **Версия 1017.** 17 октября вышла DeepSeek 4.1-1017 — в анонсе её называют [«значительным скачком»](https://t.me/ohld_chat/58471) относительно 4.1 Flash: Terminal-Bench 42,8, контекст 1 млн токенов, цены API прежние, веса опубликованы. В другом посте её зовут V4.1 Flash 1017 и пишут про [244 токена в секунду](https://t.me/ohld_chat/58474).\n\n## Как используют DeepSeek\n- **Субагент под Codex.** Codex планирует и проверяет дифф, а [рутину отдаёт DeepSeek](https://t.me/ohld_chat/55269) (модель deepseek-chat) через `opencode run`. Так 5-часовой лимит Codex уходит только на постановку задачи и чтение диффа.\n- **Связка с Claude.** Claude отдельной сессией пишет план, а [в omp работают Astra и DeepSeek](https://t.me/ohld_chat/65713). Один участник считает, что [DeepSeek сейчас лучше Astra](https://t.me/ohld_chat/65679).\n- **Кэш и рамки.** Через API выгодно держать [кэш-хит от 95%](https://t.me/ohld_chat/63993). Модели нужно [ставить рамки](https://t.me/ohld_chat/63996), иначе она начинает изучать код «попутно» и «заодно».\n- **Качество.** В сравнении нескольких моделей на одной задаче DeepSeek [решил её правильно](https://t.me/ohld_chat/62715), но выдал более «раздутое» решение. Лучшим оказался Opus 5.5.\n\n## Подписка OpenCode Go\n- **Сколько дают.** По словам одного участника, в ноябре [за $10 давали $200](https://t.me/ohld_chat/64373) использования. В октябре сверх цены добавляли [всего около $5](https://t.me/ohld_chat/56773), и [только на часть моделей](https://t.me/ohld_chat/56776).\n- **Как дополнение.** OpenCode за $10 советуют [добавить к основным подпискам](https://t.me/ohld_chat/64363), если есть сложности с их покупкой. Один участник [сидит на связке Astra + OpenCode](https://t.me/ohld_chat/64370) за $10.\n- **Счётчик.** Участник удивился, [сколько токенов выжег](https://t.me/ohld_chat/63880) за день на OpenCode Go, и [усомнился в счётчике](https://t.me/ohld_chat/63882). Ему ответили, что [в счётчик входят кэш-токены](https://t.me/ohld_chat/63884).\n\n## Как платить из России\n- **Kimi.** С 31 октября подписку [принимают в рублях](https://t.me/ohld_chat/61366), картой «Мир». Оплата через Сбер [прошла мгновенно](https://t.me/ohld_chat/61471).\n- **DeepSeek.** Баланс API [пополняют в юанях](https://t.me/ohld_chat/63563) через приложение Сбербанка по QR-коду Alipay, без аккаунта Alipay; платёж идёт около пяти минут.",
   "sources": [
    {
     "url": "https://t.me/ohld_chat/65713",
@@ -147,6 +187,10 @@
     "date": "2026-11-17"
    },
    {
+    "url": "https://t.me/ohld_chat/63993",
+    "date": "2026-11-17"
+   },
+   {
     "url": "https://t.me/ohld_chat/63887",
     "date": "2026-11-16"
    },
@@ -171,8 +215,52 @@
     "date": "2026-11-15"
    },
    {
+    "url": "https://t.me/ohld_chat/62993",
+    "date": "2026-11-10"
+   },
+   {
     "url": "https://t.me/ohld_chat/62731",
     "date": "2026-11-08"
+   },
+   {
+    "url": "https://t.me/ohld_chat/62715",
+    "date": "2026-11-08"
+   },
+   {
+    "url": "https://t.me/ohld_chat/62673",
+    "date": "2026-11-07"
+   },
+   {
+    "url": "https://t.me/ohld_chat/62304",
+    "date": "2026-11-05"
+   },
+   {
+    "url": "https://t.me/ohld_chat/62294",
+    "date": "2026-11-05"
+   },
+   {
+    "url": "https://t.me/ohld_chat/61459",
+    "date": "2026-10-31"
+   },
+   {
+    "url": "https://t.me/ohld_chat/61471",
+    "date": "2026-10-31"
+   },
+   {
+    "url": "https://t.me/ohld_chat/61366",
+    "date": "2026-10-31"
+   },
+   {
+    "url": "https://t.me/ohld_chat/61110",
+    "date": "2026-10-29"
+   },
+   {
+    "url": "https://t.me/ohld_chat/59689",
+    "date": "2026-10-23"
+   },
+   {
+    "url": "https://t.me/ohld_chat/59675",
+    "date": "2026-10-23"
    },
    {
     "url": "https://t.me/ohld_chat/58474",
@@ -214,81 +302,27 @@
    }
   ],
   "related": [
-   "kimi-k3-1",
-   "codex-limits",
-   "agent-orchestration"
+   "codex-vs-claude-code",
+   "google-gemini",
+   "agent-orchestration",
+   "ai-website-design"
   ],
-  "h1": "DeepSeek для кода: отзывы из чата, V4.1 Flash и OpenCode Go"
+  "h1": "Китайские нейросети для кода: Kimi, DeepSeek и оплата из России"
  },
  {
-  "slug": "kimi-k3-1",
-  "question": "Kimi K3.1 Pro — третья по выручке на OpenRouter, и подписку можно оплатить картой «Мир». В чём особенность модели и почему она так популярна?",
-  "question_url": "https://t.me/ohld_chat/62670",
+  "slug": "google-gemini",
+  "question": "Кто-то в итоге пользуется новыми Gemini — Carbon, Hydrogen, Neon? Для чего их брать и в каком сетапе?",
+  "question_url": "https://t.me/ohld_chat/64466",
   "published": "2026-11-30",
-  "updated": "2026-11-30",
-  "discussed": "2026-11-10",
-  "short_answer": "Kimi K3.1 Pro — китайская модель, которая по бенчмаркам Moonshot почти догнала Opus 5.5, с контекстом 1 млн токенов и оплатой картой «Мир». В чате её хвалят за продуктовый дизайн по ТЗ и манеру работы «как у Claude», ругают за скорость и быстро сгорающие лимиты подписки.",
-  "body_md": "## Что это\n- Релиз 23 октября: в Terminal-Bench 4.0 [почти догнала Opus 5.5](https://t.me/ohld_chat/59675), контекст 1 млн токенов.\n- С 31 октября подписку [принимают в рублях](https://t.me/ohld_chat/61366), картой «Мир». Оплата через Сбер [прошла мгновенно](https://t.me/ohld_chat/61471).\n\n## За\n- Подписку держат ради [продуктового дизайна по ТЗ](https://okhlopkov.com/ru/chat/q/ai-website-design/).\n- [«Полноценно заменяет Sonnet 5.5»](https://t.me/ohld_chat/61459); по манере работы [похожа на Claude](https://t.me/ohld_chat/61110).\n\n## Против\n- [«Забенчмаксенный оверпрайс на скорости 40 токенов в секунду»](https://t.me/ohld_chat/62673).\n- Месячную подписку за $19 один участник [израсходовал за 5 дней](https://t.me/ohld_chat/62993), хотя Claude за $20 потратить не смог. Лимитов мало — [хватает только на дизайн](https://t.me/ohld_chat/62304).\n- [«Всё равно дорого»](https://t.me/ohld_chat/59689).",
-  "sources": [
-   {
-    "url": "https://t.me/ohld_chat/62993",
-    "date": "2026-11-10"
-   },
-   {
-    "url": "https://t.me/ohld_chat/62673",
-    "date": "2026-11-07"
-   },
-   {
-    "url": "https://t.me/ohld_chat/62304",
-    "date": "2026-11-05"
-   },
-   {
-    "url": "https://t.me/ohld_chat/62294",
-    "date": "2026-11-05"
-   },
-   {
-    "url": "https://t.me/ohld_chat/61459",
-    "date": "2026-10-31"
-   },
-   {
-    "url": "https://t.me/ohld_chat/61471",
-    "date": "2026-10-31"
-   },
-   {
-    "url": "https://t.me/ohld_chat/61366",
-    "date": "2026-10-31"
-   },
-   {
-    "url": "https://t.me/ohld_chat/61110",
-    "date": "2026-10-29"
-   },
-   {
-    "url": "https://t.me/ohld_chat/59689",
-    "date": "2026-10-23"
-   },
-   {
-    "url": "https://t.me/ohld_chat/59675",
-    "date": "2026-10-23"
-   }
-  ],
-  "official": [],
-  "related": [
-   "ai-website-design",
-   "gemini-4",
-   "gpt-6-2-astra-sol"
-  ],
-  "h1": "Kimi K3.1: отзывы о нейросети и в чём она сильна"
- },
- {
-  "slug": "google-antigravity",
-  "question": "Какие отзывы о Google Antigravity? И что делать, если пишет «Your current account is not eligible for Antigravity… not available in your location»?",
-  "question_url": "https://t.me/ohld_chat/64735",
-  "published": "2026-11-30",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "discussed": "2026-11-30",
-  "short_answer": "Antigravity хвалят за доступ к новым Gemini и Claude в одной среде, ругают за быстро сгорающие лимиты. Ошибка «not available in your location» — не бан: Antigravity проверяет страну, привязанную к Google-аккаунту.",
-  "body_md": "## Отзывы\n- В Antigravity есть Claude, но лимитов на него мало: один запрос на AI Pro [съел 4% пятичасового](https://t.me/ohld_chat/62626) и 2% недельного лимита.\n- 28 ноября в чате разбирали, почему лимиты сгорают так быстро: Google подтвердила, что это [намеренное изменение, а не баг](https://t.me/ohld_chat/65630).\n- Модели [Neon и Hydrogen отвечают быстро](https://okhlopkov.com/ru/chat/q/gemini-4/), остальные Gemini в повседневных задачах думают долго.\n\n## «Not available in your location»\n- Ошибка значит, что страна Google-аккаунта не входит в список поддерживаемых. Если вы живёте в поддерживаемой стране, а аккаунт привязан к другой, страну меняют через [официальную форму Google](https://t.me/ohld_chat/65804).\n- Сторонние обёртки вроде pi или T3 — риск: по опыту участника, Google [банит аккаунты](https://t.me/ohld_chat/65520) за использование подписки вне Antigravity, через omp.",
+  "short_answer": "В чате Gemini 4 используют точечно: Neon — ревьюером планов, Hydrogen — где важна скорость, Carbon — оркестратором. Минусы — галлюцинации и лимиты: на Google AI Pro пятичасовое окно на Neon уходит за час-два. Ошибка Antigravity «not available in your location» — не бан, а проверка страны Google-аккаунта.",
+  "body_md": "## Neon\n- Вышла 19 ноября: по бенчмаркам [на уровне Opus 5.5](https://t.me/ohld_chat/64317), $3/$15 за миллион токенов, контекст 1 млн.\n- **Ревьюер планов.** Один участник вслепую прогнал 8 планов: Neon [нашёл 34 из 50](https://t.me/ohld_chat/65035) настоящих дыр (68%), Codex — 39 (78%), но у Neon не было ложных срабатываний, а вместе они нашли 94%.\n- Рецензию проекта Neon [делает хорошо](https://t.me/ohld_chat/65032), идеи здравые, но ожидаемый прирост переоценивает.\n- Neon хвалят, но он [часто галлюцинирует, как все Gemini](https://t.me/ohld_chat/64613): за ним ставят GPT на проверку.\n- **Оркестратор над Codex.** Один участник взял Google Ultra за $200 и [поставил Neon оркестратором](https://t.me/ohld_chat/65223) над Codex: «на первый взгляд очень даже неплохо».\n\n## Hydrogen и Carbon\n- Hydrogen [в разы быстрее GPT Terra](https://t.me/ohld_chat/63639) (169 токенов в секунду против 71) и лучше для чатов и живого превью. Для фоновых задач [Terra выгоднее](https://t.me/ohld_chat/63638): тот же интеллект вдвое дешевле.\n- Остальные модели, кроме Neon и Hydrogen, в повседневных задачах [«очень долго думают»](https://t.me/ohld_chat/64472).\n- В связках [Carbon ставят оркестратором](https://okhlopkov.com/ru/chat/q/agent-orchestration/), а модели подешевле — воркерами.\n\n## Лимиты в подписке Google\n- Лимиты в подписке Google называют [щедрыми](https://t.me/ohld_chat/65061). Но на Google AI Pro [5-часовое окно — это 25%](https://t.me/ohld_chat/65808) недельной нормы: на Neon его выжигают за час-два, на Hydrogen хватает дольше.\n- В Antigravity есть Claude, но лимитов на него мало: один запрос на AI Pro [съел 4% пятичасового](https://t.me/ohld_chat/62626) и 2% недельного лимита.\n- 28 ноября в чате разбирали, почему лимиты сгорают так быстро: Google подтвердила, что это [намеренное изменение, а не баг](https://t.me/ohld_chat/65630).\n\n## Antigravity: «not available in your location»\n- Antigravity работает [только в части стран](https://antigravity.google/docs/faq/). Ошибка «Your current account is not eligible for Antigravity… not available in your location» значит, что страна Google-аккаунта не входит в этот список: это проверка региона, а не бан.\n- Если страна в аккаунте указана неверно, её меняют через [официальную форму Google](https://policies.google.com/country-association-form).\n\n## Где запускать\n- Сторонние обёртки вроде pi или T3 — риск: по опыту участника, Google [банит аккаунты](https://t.me/ohld_chat/65520) за использование подписки вне Antigravity, через omp.\n- Безопасный путь — официальные Antigravity и agy cli.",
   "sources": [
+   {
+    "url": "https://t.me/ohld_chat/65808",
+    "date": "2026-11-30"
+   },
    {
     "url": "https://t.me/ohld_chat/65804",
     "date": "2026-11-30"
@@ -302,52 +336,12 @@
     "date": "2026-11-27"
    },
    {
-    "url": "https://t.me/ohld_chat/64472",
-    "date": "2026-11-19"
-   },
-   {
-    "url": "https://t.me/ohld_chat/62626",
-    "date": "2026-11-07"
-   }
-  ],
-  "official": [
-   {
-    "url": "https://antigravity.google/docs/faq/",
-    "label": "FAQ Antigravity: страны и регионы"
-   },
-   {
-    "url": "https://policies.google.com/country-association-form",
-    "label": "Форма смены страны Google-аккаунта"
-   }
-  ],
-  "related": [
-   "gemini-4",
-   "claude-ban",
-   "orca-agent-ide"
-  ],
-  "h1": "Google Antigravity: отзывы и ошибка «not available in your location»"
- },
- {
-  "slug": "gemini-4",
-  "question": "Кто-то в итоге пользуется новыми Gemini — Carbon, Hydrogen, Neon? Для чего их брать и в каком сетапе?",
-  "question_url": "https://t.me/ohld_chat/64466",
-  "published": "2026-11-30",
-  "updated": "2026-12-01",
-  "discussed": "2026-11-30",
-  "short_answer": "В чате Gemini 4 используют точечно: Neon — как ревьюера планов и проектов, Hydrogen — там, где важна скорость ответа, Carbon — оркестратором в связках. Общий минус — галлюцинации, поэтому за Gemini ставят проверку другой моделью.",
-  "body_md": "## Neon\n- Вышла 19 ноября: по бенчмаркам [на уровне Opus 5.5](https://t.me/ohld_chat/64317), $3/$15 за миллион токенов, контекст 1 млн.\n- **Ревьюер планов.** Один участник вслепую прогнал 8 планов: Neon [нашёл 34 из 50](https://t.me/ohld_chat/65035) настоящих дыр (68%), Codex — 39 (78%), но у Neon не было ложных срабатываний, а вместе они нашли 94%.\n- Рецензию проекта Neon [делает хорошо](https://t.me/ohld_chat/65032), идеи здравые, но ожидаемый прирост переоценивает.\n- [«Кайфовый, но галлюнит, как все Gemini»](https://t.me/ohld_chat/64613) — за ним ставят GPT на проверку.\n- Лимиты в подписке Google называют [щедрыми](https://t.me/ohld_chat/65061). Но на Google AI Pro [5-часовое окно — это 25%](https://t.me/ohld_chat/65808) недельной нормы: на Neon его выжигают за час-два, на Hydrogen хватает дольше.\n- **Оркестратор над Codex.** Один участник взял Google Ultra за $200 и [поставил Neon оркестратором](https://t.me/ohld_chat/65224) над Codex: «на первый взгляд очень даже неплохо».\n\n## Hydrogen и Carbon\n- Hydrogen [в разы быстрее GPT Terra](https://t.me/ohld_chat/63639) (169 токенов в секунду против 71) и лучше для чатов и живого превью. Для фоновых задач Terra выгоднее.\n- Остальные модели, кроме Neon и Hydrogen, в повседневных задачах [«очень долго думают»](https://t.me/ohld_chat/64472).\n- В связках [Carbon ставят оркестратором](https://okhlopkov.com/ru/chat/q/agent-orchestration/), а модели подешевле — воркерами.\n\n## Где запускать\n- Подписочные модели Google в сторонних обёртках — [риск бана аккаунта](https://okhlopkov.com/ru/chat/q/google-antigravity/), в чате есть такой случай. Безопасный путь — официальные Antigravity и agy cli.",
-  "sources": [
-   {
-    "url": "https://t.me/ohld_chat/65808",
-    "date": "2026-11-30"
-   },
-   {
     "url": "https://t.me/ohld_chat/65224",
     "date": "2026-11-25"
    },
    {
-    "url": "https://t.me/ohld_chat/65520",
-    "date": "2026-11-27"
+    "url": "https://t.me/ohld_chat/65223",
+    "date": "2026-11-25"
    },
    {
     "url": "https://t.me/ohld_chat/65061",
@@ -380,88 +374,37 @@
    {
     "url": "https://t.me/ohld_chat/63639",
     "date": "2026-11-15"
+   },
+   {
+    "url": "https://t.me/ohld_chat/63638",
+    "date": "2026-11-15"
+   },
+   {
+    "url": "https://t.me/ohld_chat/62626",
+    "date": "2026-11-07"
    }
   ],
   "official": [
    {
     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/",
     "label": "Модели Gemini в блоге Google"
+   },
+   {
+    "url": "https://antigravity.google/docs/faq/",
+    "label": "FAQ Antigravity: страны и регионы"
+   },
+   {
+    "url": "https://policies.google.com/country-association-form",
+    "label": "Форма смены страны Google-аккаунта"
    }
   ],
   "related": [
-   "google-antigravity",
-   "gpt-6-2-astra-sol",
-   "kimi-k3-1"
+   "codex-vs-claude-code",
+   "kitayskie-nejroseti",
+   "claude-ban",
+   "agent-orchestration"
   ],
-  "h1": "Gemini 4 Carbon, Neon и Hydrogen: какую модель для чего"
- },
- {
-  "slug": "gpt-6-2-astra-sol",
-  "question": "Что говорят про новую Astra 6.2 по сравнению с Opus 5.5 и прошлой Astra? И как Sol 6.2?",
-  "question_url": "https://t.me/ohld_chat/65199",
-  "published": "2026-11-30",
-  "updated": "2026-11-30",
-  "discussed": "2026-11-29",
-  "short_answer": "Отзывы смешанные. Sol 6.2 хвалят как дешёвую рабочую модель, но только на высоком ризонинге; Astra 6.2 ругают за недоделанные задачи. С 26 ноября обе тратят лимит быстрее — Astra на 40%, Sol на 25%: OpenAI исправила ошибку биллинга.",
-  "body_md": "## Что вышло\n- 17 ноября на FrontierCode 2.0: [Astra 44,2%, Sol 43,8%](https://t.me/ohld_chat/64055), Opus 5.5 — 45,5%. Задача на Sol обходится примерно впятеро дешевле.\n\n## Отзывы\n- **Sol — только с xhigh.** На высоком ризонинге её считают [нормальной рабочей моделью](https://t.me/ohld_chat/64432). Лимита она тратит меньше, чем 6.1, но на Plus её хватает [разве что на роль надзорщика](https://t.me/ohld_chat/64229).\n- **Обратный опыт.** Другой участник считает [Sol 6.2 хуже 6.1](https://t.me/ohld_chat/64516) даже на xhigh: быстрее, но делает строго по букве промпта и теряет контекст. А между Astra 6.2 и 6.1 [разницы не заметили](https://t.me/ohld_chat/65206).\n- **Astra недоделывает.** В день релиза она [«попадала в лимб»](https://t.me/ohld_chat/64109). Из четырёх ночных задач [две сделала наполовину](https://t.me/ohld_chat/64150) и отчиталась о готовности. Через неделю вопрос [«как заставить Astra доделывать»](https://t.me/ohld_chat/65406) всё ещё актуален.\n- **Связки.** Claude ставят оркестратором и просто велят ему [гонять Sol с нужным effort](https://t.me/ohld_chat/65680).\n\n## Лимиты\n- 26 ноября OpenAI [признала ошибку](https://t.me/ohld_chat/65304) на запуске GPT-6.2: Astra и Sol считались со скидкой. После исправления лимит кончается на 40% быстрее на Astra и на 25% — на Sol. В компенсацию всем на Go, Plus, Pro и Business выдали [один banked reset](https://okhlopkov.com/ru/chat/q/codex-limits/).",
-  "sources": [
-   {
-    "url": "https://t.me/ohld_chat/65680",
-    "date": "2026-11-29"
-   },
-   {
-    "url": "https://t.me/ohld_chat/65305",
-    "date": "2026-11-26"
-   },
-   {
-    "url": "https://t.me/ohld_chat/65304",
-    "date": "2026-11-26"
-   },
-   {
-    "url": "https://t.me/ohld_chat/65406",
-    "date": "2026-11-26"
-   },
-   {
-    "url": "https://t.me/ohld_chat/65206",
-    "date": "2026-11-24"
-   },
-   {
-    "url": "https://t.me/ohld_chat/64516",
-    "date": "2026-11-20"
-   },
-   {
-    "url": "https://t.me/ohld_chat/64432",
-    "date": "2026-11-19"
-   },
-   {
-    "url": "https://t.me/ohld_chat/64150",
-    "date": "2026-11-18"
-   },
-   {
-    "url": "https://t.me/ohld_chat/64229",
-    "date": "2026-11-18"
-   },
-   {
-    "url": "https://t.me/ohld_chat/64109",
-    "date": "2026-11-17"
-   },
-   {
-    "url": "https://t.me/ohld_chat/64055",
-    "date": "2026-11-17"
-   }
-  ],
-  "official": [
-   {
-    "url": "https://chatgpt.com/codex/pricing/",
-    "label": "Тарифы и лимиты Codex"
-   }
-  ],
-  "related": [
-   "codex-limits",
-   "gemini-4",
-   "orca-agent-ide"
-  ],
-  "h1": "GPT-6.2 Astra и Sol: отзывы практиков"
+  "h1": "Google Antigravity и Gemini: отзывы, лимиты и ошибка доступа"
  },
  {
   "slug": "codex-limits",
@@ -521,7 +464,7 @@
    }
   ],
   "related": [
-   "gpt-6-2-astra-sol",
+   "codex-vs-claude-code",
    "agent-orchestration",
    "claude-ban"
   ],
@@ -532,10 +475,10 @@
   "question": "Какие самые классные скиллы для разработки советовали в чате?",
   "question_url": null,
   "published": "2026-11-30",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "discussed": "2026-11-27",
   "short_answer": "Чат советует держать скиллов мало: один участник удалил из Claude Code всё, кроме /ultracave, и проблем с расходом квоты не видит. Из точечных хвалят prompt-audit для чистки инструкций, скилл по «Чистому коду», StageShow для интерфейсов и мостики между Claude Code и Codex.",
-  "body_md": "## Что советовали\n- **`/ultracave`** (бывший `/caveman`) сжимает ответы агента. Один участник [оставил в Claude Code только его](https://t.me/ohld_chat/62985). Другой включает его, когда [не хочет читать «простыни»](https://t.me/ohld_chat/60980).\n- **`prompt-audit`** (`/claude-api prompt-audit`) сканирует CLAUDE.md, скиллы и инструкции и вычищает устаревшие анти-паттерны. [Помогло после очередного «нерфа»](https://t.me/ohld_chat/60971).\n- **Скилл по «Чистому коду»** [запрещает дублирование](https://t.me/ohld_chat/60296), требует устранять причину бага и прогонять тесты.\n- **StageShow** — [для интерфейсов, сайтов и презентаций](https://t.me/ohld_chat/61740).\n- **Мостики Claude ↔ Codex** — [вызывать один харнесс из другого](https://t.me/ohld_chat/62053) через скилл.\n- **`/microbrains`** [локально проверяет правки](https://t.me/ohld_chat/64612) и команды терминала до запуска и блокирует опасные.\n- Для игр советуют подборку [awesome-gamedev-agent-skills](https://t.me/ohld_chat/65434).\n\n## Предостережение\n- [«Модели стали умными, а скиллы отупляют работу»](https://t.me/ohld_chat/60970): после очередного нерфа Claude Code в чате обсуждали, не удалить ли всё.\n- Экономию токенов проверяйте сами: по [разбору JetBrains](https://t.me/ohld_chat/54615), Caveman и rtk обещанной экономии не дали, а Ponytail действительно сократил код.\n- Как писать свои: [статья «Claude Code skills: 7 ошибок в SKILL.md»](https://okhlopkov.com/ru/articles/kak-pravilno-pisat-skilly-claude-code-7-oshibok/).",
+  "body_md": "## Что советовали\n- **`/ultracave`** (бывший `/caveman`) сжимает ответы агента. Один участник [оставил в Claude Code только его](https://t.me/ohld_chat/62985). Другой включает его, когда [не хочет читать «простыни»](https://t.me/ohld_chat/60980).\n- **`prompt-audit`** (`/claude-api prompt-audit`) сканирует CLAUDE.md, скиллы и инструкции и вычищает устаревшие анти-паттерны. [Помогло после очередного «нерфа»](https://t.me/ohld_chat/60971).\n- **Скилл по «Чистому коду»** [запрещает дублирование](https://t.me/ohld_chat/60296), требует устранять причину бага и прогонять тесты.\n- **StageShow** — [для интерфейсов, сайтов и презентаций](https://t.me/ohld_chat/61740).\n- **Мостики Claude ↔ Codex** — [вызывать один харнесс из другого](https://t.me/ohld_chat/62053) через скилл.\n- **`/microbrains`** [локально проверяет правки](https://t.me/ohld_chat/64612) и команды терминала до запуска и блокирует опасные.\n- Для игр советуют подборку [awesome-gamedev-agent-skills](https://t.me/ohld_chat/65434).\n\n## Предостережение\n- [«Модели стали умными, а скиллы отупляют работу»](https://t.me/ohld_chat/60970): после очередного нерфа Claude Code в чате обсуждали, не удалить ли всё.\n- Экономию токенов проверяйте сами: по [разбору JetBrains](https://t.me/ohld_chat/54615), Caveman и rtk обещанной экономии не дали, а Ponytail действительно сократил код.\n- Как писать свои: [статья «Claude Code skills: 7 ошибок в SKILL.md»](https://okhlopkov.com/ru/articles/kak-pravilno-pisat-skilly-claude-code-7-oshibok/).\n- Что поставить из скиллов и MCP: [статья «Лучшие скиллы и MCP для Claude Code»](https://okhlopkov.com/luchshie-skills-mcp-claude-code-agent-browser/).",
   "sources": [
    {
     "url": "https://t.me/ohld_chat/65434",
@@ -657,8 +600,8 @@
   ],
   "related": [
    "codex-limits",
-   "google-antigravity",
-   "kimi-k3-1"
+   "google-gemini",
+   "kitayskie-nejroseti"
   ],
   "h1": "Бан в Claude: за что блокируют и помогает ли апелляция"
  },
@@ -667,10 +610,10 @@
   "question": "Хочу сделать оркестр из агентов. Покажи юзкейсы LangGraph и аналоги. Для одного пользователя LangGraph — не оверкилл?",
   "question_url": "https://t.me/ohld_chat/63886",
   "published": "2026-11-30",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "discussed": "2026-11-30",
   "short_answer": "Для одного человека LangGraph в чате считают лишним: оркестр собирают поверх готовых харнессов — оркестратор планирует и раздаёт задачи, воркеры пишут код в отдельных worktree. LangGraph нужен, когда оркестр — это продукт с графом, ветками, ретраями и сохранением состояния.",
-  "body_md": "## Что отвечают в чате\n- На вопрос [«для одного пользователя LangGraph — оверкилл или база для масштабирования»](https://t.me/ohld_chat/63889) предложили [отдать выбор фреймворка Opus](https://t.me/ohld_chat/63894), а строить фундамент вручную назвали лишним.\n- **Матричная оркестрация.** Нужен был [оркестратор, который поднимает worktree](https://t.me/ohld_chat/58592), а внутри каждого работают свои субагенты; для этого [сделали харнесс](https://t.me/ohld_chat/61759).\n- **orcestrationmaxxing** для omp и Orca: [оркестратором ставят Opus](https://t.me/ohld_chat/63798), Fable, Carbon или Astra, воркерами — Sol и модели подешевле.\n- **Свой оркестратор в терминале.** Главная сессия [меняет несколько зависимых сервисов](https://t.me/ohld_chat/65826) руками воркеров, [без доски задач](https://t.me/ohld_chat/65829).\n- **Без кода.** Один участник [собрал команду агентов](https://t.me/ohld_chat/65117) прямо в проекте ChatGPT: главный оркестратор распределяет задачи.\n- **Одним промптом.** Главной модели прямо пишут [«ты оркестратор»](https://t.me/ohld_chat/62026): составь план, разбей на чёткие задачи для младших моделей, реализуй и проверь.\n\n## Когда всё-таки LangGraph\n- Когда оркестр — часть продукта: ветвление по условию, цикл «сделал → проверил → переделал», пауза на согласование человеком, продолжение с чекпоинта после падения. Эти сценарии описаны в документации LangGraph.",
+  "body_md": "## Что отвечают в чате\n- На вопрос [«для одного пользователя LangGraph — оверкилл или база для масштабирования»](https://t.me/ohld_chat/63889) предложили [отдать выбор фреймворка Opus](https://t.me/ohld_chat/63894), а строить фундамент вручную назвали лишним.\n- **Матричная оркестрация.** Нужен был [оркестратор, который поднимает worktree](https://t.me/ohld_chat/58592), а внутри каждого работают свои субагенты; для этого [сделали харнесс](https://t.me/ohld_chat/61759).\n- **orcestrationmaxxing** для omp и Orca: [оркестратором ставят Opus](https://t.me/ohld_chat/63798), Fable, Carbon или Astra, воркерами — Sol и модели подешевле.\n- **Свой оркестратор в терминале.** Главная сессия [меняет несколько зависимых сервисов](https://t.me/ohld_chat/65826) руками воркеров, [без доски задач](https://t.me/ohld_chat/65829).\n- **Без кода.** Один участник [собрал команду агентов](https://t.me/ohld_chat/65117) прямо в проекте ChatGPT: главный оркестратор распределяет задачи.\n- **Одним промптом.** Главной модели прямо пишут [«ты оркестратор»](https://t.me/ohld_chat/62026): составь план, разбей на чёткие задачи для младших моделей, реализуй и проверь.\n- **Готовый агент вместо оркестра.** Если нужен один постоянный агент в Telegram, а не команда, сравнение готовых харнессов — в статье [«Hermes Agent vs OpenClaw»](https://okhlopkov.com/ru/articles/hermes-agent-vs-openclaw/).\n\n## Когда всё-таки LangGraph\n- Когда оркестр — часть продукта: ветвление по условию, цикл «сделал → проверил → переделал», пауза на согласование человеком, продолжение с чекпоинта после падения. Эти сценарии описаны в документации LangGraph.",
   "sources": [
    {
     "url": "https://t.me/ohld_chat/65829",
@@ -727,10 +670,10 @@
   "question": "Вы используете какую-то память для агентов или это бесполезно? И как переехать с Codex на Claude, не потеряв наработанную память?",
   "question_url": "https://t.me/ohld_chat/62619",
   "published": "2026-11-30",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "discussed": "2026-11-15",
   "short_answer": "Пользуются, но работает не «включённая память», а дисциплина: агент сам записывает важное в файлы проекта и сохраняет состояние перед сжатием контекста. При переезде между Codex и Claude агенту говорят, где лежат прошлые сессии и файлы, — он находит их сам.",
-  "body_md": "## Что работает\n- **Явная запись.** Память проекта [держится только на проактивной записи](https://t.me/ohld_chat/61901), иначе всё живёт в главном треде с автосжатием. Сырые сессии [слишком грязные и приватные](https://t.me/ohld_chat/61918), чтобы индексировать их как память.\n- **Сохранение перед сжатием.** Перед компактом сессию просят [записать нужное в отдельную папку](https://t.me/ohld_chat/44514), а не только в memory Claude, и лишь потом сжимают контекст.\n\n## Переезд с Codex на Claude\n- Совет из чата: [«просто сказать об этом Клоду, и он сам всё сделает»](https://t.me/ohld_chat/63592).\n- [Рабочая формулировка](https://t.me/ohld_chat/61705): «Codex прервал сессию из-за недельных лимитов, найди среди чатов, где был анализ…, продолжи, используй наработки субагентов, не потеряй незакоммиченное». В обратную сторону тоже работает.\n- Из Claude в Codex память переносят под присмотром агента — проходит хорошо, но [съедает недельный лимит](https://t.me/ohld_chat/62099).\n\n## Нужен ли отдельный сервер памяти\n- GBrain — MCP-память на markdown-страницах — многие в чате считают избыточной для одного человека: [«оверкилл для 90% юзеров»](https://t.me/ohld_chat/61948), [«ничего суперового поверх навигации по md-файлам»](https://t.me/ohld_chat/61908).\n- Она [оправдана при большом потоке данных](https://t.me/ohld_chat/52010), в остальных случаях хватает LLM-wiki и обычной памяти.\n- Как выбрать между Markdown и GBrain: [статья «Как выбрать память для Hermes и Codex»](https://okhlopkov.com/ru/articles/pamyat-hermes-codex/).",
+  "body_md": "## Что работает\n- **Явная запись.** Память проекта [держится только на проактивной записи](https://t.me/ohld_chat/61901), иначе всё живёт в главном треде с [автосжатием](https://okhlopkov.com/claude-code-compaction-kak-rabotaet/). Сырые сессии [слишком грязные и приватные](https://t.me/ohld_chat/61918), чтобы индексировать их как память.\n- **Сохранение перед сжатием.** Перед компактом сессию просят [записать нужное в отдельную папку](https://t.me/ohld_chat/44514), а не только в memory Claude, и лишь потом сжимают контекст.\n\n## Переезд с Codex на Claude\n- Совет из чата: [«просто сказать об этом Клоду, и он сам всё сделает»](https://t.me/ohld_chat/63592).\n- [Рабочая формулировка](https://t.me/ohld_chat/61705): «Codex прервал сессию из-за недельных лимитов, найди среди чатов, где был анализ…, продолжи, используй наработки субагентов, не потеряй незакоммиченное». В обратную сторону тоже работает.\n- Из Claude в Codex память переносят под присмотром агента — проходит хорошо, но [съедает недельный лимит](https://t.me/ohld_chat/62099).\n\n## Нужен ли отдельный сервер памяти\n- GBrain — MCP-память на markdown-страницах — многие в чате считают избыточной для одного человека: [«оверкилл для 90% юзеров»](https://t.me/ohld_chat/61948), [«ничего суперового поверх навигации по md-файлам»](https://t.me/ohld_chat/61908).\n- Она [оправдана при большом потоке данных](https://t.me/ohld_chat/52010), в остальных случаях хватает LLM-wiki и обычной памяти.\n- Как выбрать между Markdown и GBrain: [статья «Как выбрать память для Hermes и Codex»](https://okhlopkov.com/ru/articles/pamyat-hermes-codex/).\n- Вариант без сервера — заметки в Obsidian, которые Claude Code читает и пополняет: [статья «Второй мозг с Obsidian и Claude Code»](https://okhlopkov.com/vtoroj-mozg-ai-assistent-obsidian-claude-code/).",
   "sources": [
    {
     "url": "https://t.me/ohld_chat/63592",
@@ -787,10 +730,10 @@
   "question": "Как ребята делают фронтенд-дизайн с AI? На каких моделях и скиллах сидят, чтобы не выходило шаблонно?",
   "question_url": "https://t.me/ohld_chat/62424",
   "published": "2026-11-30",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "discussed": "2026-11-20",
   "short_answer": "Рабочий рецепт из чата — разделить работу: одна модель пишет дизайнерское ТЗ, другая рисует по нему, а агенту дают скилл или MCP с дизайн-ассетами. Без ТЗ и скилла Codex и Claude собирают узнаваемо шаблонные интерфейсы.",
-  "body_md": "## Модели\n- **Kimi — под дизайн по ТЗ.** Один участник держит подписку [Kimi](https://okhlopkov.com/ru/chat/q/kimi-k3-1/) только ради продуктового дизайна: [«чтобы красиво дизайнил по ТЗ»](https://t.me/ohld_chat/62294), а остальное делает на Sol 6.1 и Astra 6.0. Лимитов Kimi мало, поэтому [ТЗ он пишет в ChatGPT](https://t.me/ohld_chat/62304).\n- Продуктовый дизайнер в той же ветке [сомневается, что Kimi справится](https://t.me/ohld_chat/62257) с его задачами.\n- 20 ноября обсуждали тест на брифах из реальных заказов: по оценке дизайнеров [анонимная модель обошла Fable 5.2](https://t.me/ohld_chat/64554) в веб-дизайне.\n\n## Скиллы\n- На жалобу [«Codex лепит всё очень уродливо»](https://t.me/ohld_chat/56909) ответ один — скилл фронтенд-дизайна. Для Telegram-ботов [есть отдельные скиллы](https://t.me/ohld_chat/56912), но [нужен ещё и телеграмный UX](https://t.me/ohld_chat/56916).\n- craftwork.design/mcp — [скилл плюс ассеты](https://t.me/ohld_chat/60994) прямо в Claude.\n- StageShow [учит агента собирать интерфейсы](https://t.me/ohld_chat/61740) и демо с анимациями; десктопное приложение он, по отзыву, сделал [«на 9/10»](https://t.me/ohld_chat/61754).\n- Скиллов [не должно быть много](https://okhlopkov.com/ru/chat/q/claude-code-skills/): в чате жалуются, что их избыток отупляет модель.\n- Подборка из 8 дизайн-скиллов с установкой: [статья «Дизайн-скиллы для Claude Code и Codex»](https://okhlopkov.com/ru/articles/dizayn-skilly-claude-code-codex/).",
+  "body_md": "## Модели\n- **Kimi — под дизайн по ТЗ.** Один участник держит подписку [Kimi](https://okhlopkov.com/ru/chat/q/kitayskie-nejroseti/) только ради продуктового дизайна: [«чтобы красиво дизайнил по ТЗ»](https://t.me/ohld_chat/62294), а остальное делает на Sol 6.1 и Astra 6.0. Лимитов Kimi мало, поэтому [ТЗ он пишет в ChatGPT](https://t.me/ohld_chat/62304).\n- Продуктовый дизайнер в той же ветке [сомневается, что Kimi справится](https://t.me/ohld_chat/62257) с его задачами.\n- 20 ноября обсуждали тест на брифах из реальных заказов: по оценке дизайнеров [анонимная модель обошла Fable 5.2](https://t.me/ohld_chat/64554) в веб-дизайне.\n\n## Скиллы\n- На жалобу [«Codex лепит всё очень уродливо»](https://t.me/ohld_chat/56909) ответ один — скилл фронтенд-дизайна. Для Telegram-ботов [есть отдельные скиллы](https://t.me/ohld_chat/56912), но [нужен ещё и телеграмный UX](https://t.me/ohld_chat/56916).\n- craftwork.design/mcp — [скилл плюс ассеты](https://t.me/ohld_chat/60994) прямо в Claude.\n- StageShow [учит агента собирать интерфейсы](https://t.me/ohld_chat/61740) и демо с анимациями; десктопное приложение он, по отзыву, сделал [«на 9/10»](https://t.me/ohld_chat/61754).\n- Скиллов [не должно быть много](https://okhlopkov.com/ru/chat/q/claude-code-skills/): в чате жалуются, что их избыток отупляет модель.\n- Подборка из 8 дизайн-скиллов с установкой: [статья «Дизайн-скиллы для Claude Code и Codex»](https://okhlopkov.com/ru/articles/dizayn-skilly-claude-code-codex/).",
   "sources": [
    {
     "url": "https://t.me/ohld_chat/64554",
@@ -840,8 +783,8 @@
   "official": [],
   "related": [
    "claude-code-skills",
-   "kimi-k3-1",
-   "gemini-4"
+   "kitayskie-nejroseti",
+   "google-gemini"
   ],
   "h1": "Дизайн сайта нейросетью без шаблонов: модели и скиллы"
  },
@@ -900,7 +843,7 @@
   ],
   "related": [
    "agent-orchestration",
-   "gpt-6-2-astra-sol",
+   "codex-vs-claude-code",
    "claude-code-skills"
   ],
   "h1": "Orca IDE: что это и зачем она, если модель у тебя одна"
