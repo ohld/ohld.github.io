@@ -8,6 +8,7 @@
 
 <!-- chat:start -->
 <!-- Генерирует scripts/chat/build.py --readme из content/chat/questions.json -->
+- [DeepSeek для кода: отзывы из чата, V4.1 Flash и OpenCode Go](https://okhlopkov.com/ru/chat/q/deepseek-v4-1-flash/)
 - [Kimi K3.1: отзывы о нейросети и в чём она сильна](https://okhlopkov.com/ru/chat/q/kimi-k3-1/)
 - [Google Antigravity: отзывы и ошибка «not available in your location»](https://okhlopkov.com/ru/chat/q/google-antigravity/)
 - [Gemini 4 Carbon, Neon и Hydrogen: какую модель для чего](https://okhlopkov.com/ru/chat/q/gemini-4/)
