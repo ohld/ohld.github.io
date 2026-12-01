@@ -137,16 +137,18 @@ test('links to the existing private channel pass the editorial gate', () => {
 test('the route inventory follows static prerender declarations, including appended routes', (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'site-editorial-routes-'))
   t.after(() => fs.rmSync(root, { recursive: true, force: true }))
-  for (const directory of ['scripts', 'content/blog-posts', 'content/seo-articles', 'content/articles']) fs.mkdirSync(path.join(root, directory), { recursive: true })
+  for (const directory of ['scripts', 'content/blog-posts', 'content/seo-articles', 'content/articles', 'content/chat']) fs.mkdirSync(path.join(root, directory), { recursive: true })
   const write = (file, text) => fs.writeFileSync(path.join(root, file), text)
   write('content/articles/imported-index.json', '[]')
   write('content/articles/legacy-redirects.json', '[]')
   write('content/topic-hubs.json', '{"hubs": []}')
+  write('content/chat/questions.json', '[{"slug": "codex-limits", "updated": "2026-11-30"}]')
+  write('content/chat/mcp.html', '<time class="upd" datetime="2026-12-01"></time>')
   write('scripts/prerender.mjs', `
     const unrelated = { path: '/not-a-route' }
     const ROUTES = [{ path: '/' }, { path: '/new-static-page' }]
     ROUTES.push({ path: '/appended-static-page/' })
     ROUTES.push({ path: dynamicPath })
   `)
-  assert.deepEqual([...routeInventory(root)], ['/', '/new-static-page/', '/appended-static-page/'])
+  assert.deepEqual([...routeInventory(root)], ['/', '/new-static-page/', '/appended-static-page/', '/ru/chat/', '/ru/chat/q/codex-limits/', '/mcp/'])
 })
