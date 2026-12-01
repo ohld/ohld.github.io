@@ -138,5 +138,35 @@
     "to": "/claude-code-setup-mcp-hooks-skills-2026/",
     "source": "content_prune",
     "note": "Thin post consolidated into the stronger English guide covering the same workflow."
+  },
+  {
+    "from": "/ru/chat/q/kimi-k3-1/",
+    "to": "/ru/chat/q/kitayskie-nejroseti/",
+    "source": "chat_merge",
+    "note": "Kimi answer page merged into the Chinese models page."
+  },
+  {
+    "from": "/ru/chat/q/deepseek-v4-1-flash/",
+    "to": "/ru/chat/q/kitayskie-nejroseti/",
+    "source": "chat_merge",
+    "note": "DeepSeek answer page merged into the Chinese models page."
+  },
+  {
+    "from": "/ru/chat/q/gemini-4/",
+    "to": "/ru/chat/q/google-gemini/",
+    "source": "chat_merge",
+    "note": "Gemini answer page merged into the Google Gemini and Antigravity page."
+  },
+  {
+    "from": "/ru/chat/q/google-antigravity/",
+    "to": "/ru/chat/q/google-gemini/",
+    "source": "chat_merge",
+    "note": "Antigravity answer page merged into the Google Gemini and Antigravity page."
+  },
+  {
+    "from": "/ru/chat/q/gpt-6-2-astra-sol/",
+    "to": "/ru/chat/q/codex-vs-claude-code/",
+    "source": "chat_merge",
+    "note": "GPT-6.2 answer page merged into the Codex vs Claude Code page."
   }
 ]
