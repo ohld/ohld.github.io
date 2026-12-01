@@ -327,9 +327,12 @@ def build():
 
 KTO_NOTES = {  # extra context under a chart; key = question id in content/chat/kto-v-chate.json
     "ai_models": "Отдельный вопрос про модели появился в декабре 2026. Для ответов до этого модель выведена из инструментов: Claude Code → Claude, Codex или ChatGPT → GPT.",
+    "ai_vendors": "Посчитано из вопроса про модели, поэтому до декабря 2026 тоже выведено из инструментов.",
     "found_via": "До декабря 2026 здесь был свободный ответ, его разложили по категориям по ключевым словам, так что цифры примерные.",
 }
-KTO_TRENDS = [("ai_agents", ["claude_code", "codex", "chatgpt", "cursor", "hermes_agent", "perplexity"]),
+KTO_ORDER = ["ai_models", "ai_vendors"]  # shown first, then the rest in file order
+KTO_VENDORS = [("ai_vendors", ["anthropic", "openai", "google"])]
+KTO_TRENDS = KTO_VENDORS + [("ai_agents", ["claude_code", "codex", "chatgpt", "cursor", "hermes_agent", "perplexity"]),
               ("intent", ["read", "use_cases", "learn_ai"]), ("found_via", ["friend", "habr"])]
 MON = "янв фев мар апр май июн июл авг сен окт ноя дек".split()
 
@@ -364,8 +367,8 @@ def kto():
     for q in d["questions"]:
         for o in q["options"]:
             assert (o["count"] is None) == (o["percent"] is None) and (o["count"] is None or o["count"] >= d["minCell"]), f"kto-v-chate: {q['id']}.{o['value']}"
-    for m in d["months"]:
-        assert re.fullmatch(r"\d{4}-\d{2}", m["month"]) and m["respondents"] > 0, m["month"]
+    for m in d["months"] + d["quarters"]:
+        assert re.fullmatch(r"\d{4}-(\d{2}|Q[1-4])", m["period"]) and m["respondents"] > 0, m["period"]
     period = f"с {ru_date(d['since'])} по {ru_date(d['until'])}"
 
     def chart(q):
@@ -379,24 +382,29 @@ def kto():
         rest = f'<p class="note">Меньше {d["minCell"]} человек: {", ".join(hidden)}.</p>' if hidden else ""
         return f'<section class="q"><h2>{e(q["title"])}</h2><p class="mono">{sub}</p><ul class="bars">\n{rows}\n</ul>{rest}{note}</section>'
 
-    charts = "\n".join(chart(q) for q in d["questions"] if q["respondents"])
+    ordered = sorted(d["questions"], key=lambda q: KTO_ORDER.index(q["id"]) if q["id"] in KTO_ORDER else len(KTO_ORDER))
+    charts = "\n".join(chart(q) for q in ordered if q["respondents"])
     pending = "" if all(q["respondents"] for q in d["questions"]) else \
-        '<p class="note" style="margin-top:32px">С декабря 2026 спрашиваем ещё про траты, доступ, задачи и уровень — результаты появятся после следующего обновления.</p>'
+        '<p class="note" style="margin-top:32px">С декабря 2026 спрашиваем ещё, чья модель у тебя основная и насколько ты ей доволен, а также про траты, доступ, задачи и уровень — результаты появятся после следующего обновления.</p>'
 
-    head = "".join(f'<th>{MON[int(m["month"][5:]) - 1]}<span>{m["respondents"]}</span></th>' for m in d["months"])
-    body = []
-    for qid, values in KTO_TRENDS:
-        labels = {o["value"]: o["label"] for o in qs[qid]["options"]}
-        body.append(f'<tr><th colspan="{len(d["months"]) + 1}">{e(qs[qid]["title"])}</th></tr>')
-        for v in values:
-            cells = "".join(f'<td class="lo">&lt;{d["minCell"]}</td>' if (p := m["questions"][qid][v]) is None
-                            else f'<td style="background:rgba(88,168,245,{p / 100 * .5:.2f})">{p}%</td>' for m in d["months"])
-            body.append(f"<tr><td>{e(labels[v])}</td>{cells}</tr>")
-    table = f'<div class="tw"><table><thead><tr><th>месяц · новых</th>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
+    def table(periods, trends, name):
+        head = "".join(f'<th>{name(p["period"])}<span>{p["respondents"]}</span></th>' for p in periods)
+        rows = []
+        for qid, values in trends:
+            labels = {o["value"]: o["label"] for o in qs[qid]["options"]}
+            rows.append(f'<tr><th colspan="{len(periods) + 1}">{e(qs[qid]["title"])}</th></tr>')
+            for v in values:
+                cells = "".join(f'<td class="lo">&lt;{d["minCell"]}</td>' if (pc := p["questions"][qid][v]) is None
+                                else f'<td style="background:rgba(88,168,245,{pc / 100 * .5:.2f})">{pc}%</td>' for p in periods)
+                rows.append(f"<tr><td>{e(labels[v])}</td>{cells}</tr>")
+        return f'<div class="tw"><table><thead><tr><th>период · людей</th>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+
+    monthly = table(d["months"], KTO_TRENDS, lambda p: MON[int(p[5:]) - 1])
+    quarterly = table(d["quarters"], KTO_VENDORS, lambda p: p[5:])
 
     jld = ld({"@context": "https://schema.org", "@graph": [
         {"@type": "Dataset", "name": "Кто в чате @ohld_chat: анкета участников", "url": url, "inLanguage": "ru",
-         "description": f"Агрегированные ответы {n} участников Telegram-чата @ohld_chat на анкету при входе: модели, AI-агенты, цели, откуда узнали о чате.",
+         "description": f"Агрегированные ответы {n} участников Telegram-чата @ohld_chat на анкету при входе: модели и их вендоры, AI-агенты, цели, откуда узнали о чате, тренды по месяцам и кварталам.",
          "temporalCoverage": f"{d['since']}/{d['until']}", "dateModified": d["generatedAt"], "creator": DAN, "isAccessibleForFree": True,
          "isPartOf": {"@id": BASE + "#site"}, "variableMeasured": [q["title"] for q in d["questions"] if q["respondents"]]},
         {"@type": "BreadcrumbList", "itemListElement": [
@@ -410,13 +418,16 @@ def kto():
 <nav class="crumbs mono" aria-label="Хлебные крошки"><a href="../">@ohld_chat</a> / кто в чате</nav>
 <article>
  <h1>Кто в чате</h1>
- <p class="lead">Анкету при входе в <a href="{CHAT}">@ohld_chat</a> заполнили {n} {plural(n, "человек", "человека", "человек")} {period}. Какими моделями и агентами они пользуются, зачем пришли и как узнали о чате.</p>
- <p class="fresh mono">Ответы из анкеты при входе и перепрохождения через /anketa ({d["submissions"]} {plural(d["submissions"], "анкета", "анкеты", "анкет")}). Показываем только суммы, без имён и свободных ответов; варианты, которые выбрали меньше {d["minCell"]} человек, скрыты. Обновлено <time datetime="{d["generatedAt"]}">{ru_date(d["generatedAt"])}</time></p>
+ <p class="lead">Анкету при входе в <a href="{CHAT}">@ohld_chat</a> заполнили {n} {plural(n, "человек", "человека", "человек")} {period}, из них {d["partial"]} ответили только на часть вопросов — они учтены там, где ответили. Какими моделями и агентами они пользуются, зачем пришли и как узнали о чате.</p>
+ <p class="fresh mono">Ответы из анкеты при входе и перепрохождения через /anketa. Показываем только суммы, без имён и свободных ответов; варианты, которые выбрали меньше {d["minCell"]} человек, скрыты. Обновлено <time datetime="{d["generatedAt"]}">{ru_date(d["generatedAt"])}</time></p>
 {charts}
  {pending}
  <section class="q"><h2>По месяцам</h2><p class="mono">% от новых участников месяца — каждый месяц это разные люди</p>
- {table}
+ {monthly}
  <p class="note">Под месяцем — сколько человек заполнили анкету. «&lt;{d["minCell"]}» — меньше {d["minCell"]} человек, цифру не показываем.</p></section>
+ <section class="q"><h2>Вендоры по кварталам</h2><p class="mono">% от новых участников квартала</p>
+ {quarterly}
+ <p class="note">Квартал считается по дате анкеты: Q2 — только июнь, текущий квартал ещё не закончился.</p></section>
  <section class="box"><h2>Добавь свой ответ</h2>
   <p>Вступи в чат — анкета придёт при входе. Уже в чате: перепройди её командой /anketa в чате или в <a href="https://t.me/ohldbot">@ohldbot</a>.</p>
   {ctas()}

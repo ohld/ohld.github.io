@@ -1,6 +1,7 @@
 {
- "respondents": 544,
- "submissions": 613,
+ "respondents": 567,
+ "completed": 544,
+ "partial": 23,
  "since": "2026-06-12",
  "until": "2026-11-30",
  "minCell": 5,
@@ -8,24 +9,24 @@
   {
    "id": "ai_models",
    "title": "Какими моделями (LLM) пользуешься?",
-   "respondents": 489,
+   "respondents": 510,
    "options": [
     {
      "value": "newbie",
      "label": "Пока никакими, я новенький",
-     "count": 37,
-     "percent": 8
+     "count": 38,
+     "percent": 7
     },
     {
      "value": "claude",
      "label": "Claude (Opus, Fable, Sonnet)",
-     "count": 271,
-     "percent": 55
+     "count": 286,
+     "percent": 56
     },
     {
      "value": "gpt",
      "label": "GPT (Astra, Sol)",
-     "count": 351,
+     "count": 365,
      "percent": 72
     },
     {
@@ -73,44 +74,142 @@
    ]
   },
   {
+   "id": "main_vendor",
+   "title": "Чья модель у тебя основная сейчас?",
+   "respondents": 0,
+   "options": [
+    {
+     "value": "anthropic",
+     "label": "Anthropic (Claude)",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "openai",
+     "label": "OpenAI (GPT)",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "google",
+     "label": "Google (Gemini)",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "deepseek",
+     "label": "DeepSeek",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "xai",
+     "label": "xAI (Grok)",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "chinese",
+     "label": "Китайские (Qwen, Kimi, GLM)",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "russian",
+     "label": "Российские (GigaChat, YandexGPT)",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "local",
+     "label": "Локальные",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "none",
+     "label": "Нет основной",
+     "count": null,
+     "percent": null
+    }
+   ]
+  },
+  {
+   "id": "main_rating",
+   "title": "Насколько доволен основной моделью?",
+   "respondents": 0,
+   "options": [
+    {
+     "value": "1",
+     "label": "1 — слоп",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "2",
+     "label": "2",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "3",
+     "label": "3",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "4",
+     "label": "4",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "5",
+     "label": "5 — топ",
+     "count": null,
+     "percent": null
+    }
+   ]
+  },
+  {
    "id": "ai_agents",
    "title": "Через какую программу или агента работаешь?",
-   "respondents": 544,
+   "respondents": 567,
    "options": [
     {
      "value": "newbie",
      "label": "Ничем, я новенький",
-     "count": 37,
+     "count": 38,
      "percent": 7
     },
     {
      "value": "claude_code",
      "label": "Claude Code",
-     "count": 271,
+     "count": 286,
      "percent": 50
     },
     {
      "value": "codex",
      "label": "Codex",
-     "count": 248,
+     "count": 261,
      "percent": 46
     },
     {
      "value": "cursor",
      "label": "Cursor",
-     "count": 66,
+     "count": 70,
      "percent": 12
     },
     {
      "value": "opencode",
      "label": "OpenCode",
-     "count": 47,
-     "percent": 9
+     "count": 48,
+     "percent": 8
     },
     {
      "value": "openclaw",
      "label": "OpenClaw",
-     "count": 31,
+     "count": 32,
      "percent": 6
     },
     {
@@ -140,13 +239,13 @@
     {
      "value": "mail_ru_agent",
      "label": "Агент Mail.ru",
-     "count": 16,
+     "count": 19,
      "percent": 3
     },
     {
      "value": "chatgpt",
      "label": "ChatGPT (приложение)",
-     "count": 218,
+     "count": 225,
      "percent": 40
     },
     {
@@ -158,13 +257,13 @@
     {
      "value": "perplexity",
      "label": "Perplexity",
-     "count": 61,
+     "count": 64,
      "percent": 11
     },
     {
      "value": "other",
      "label": "Другое",
-     "count": 21,
+     "count": 23,
      "percent": 4
     }
    ]
@@ -326,42 +425,42 @@
   {
    "id": "intent",
    "title": "Что ты хочешь?",
-   "respondents": 544,
+   "respondents": 563,
    "options": [
     {
      "value": "read",
      "label": "Просто читать чат",
-     "count": 311,
-     "percent": 57
+     "count": 324,
+     "percent": 58
     },
     {
      "value": "idea",
      "label": "Ищу идею",
-     "count": 142,
+     "count": 146,
      "percent": 26
     },
     {
      "value": "partners",
      "label": "Ищу партнёров",
-     "count": 96,
+     "count": 99,
      "percent": 18
     },
     {
      "value": "users_feedback",
      "label": "Ищу юзеров / фидбэк",
-     "count": 57,
+     "count": 58,
      "percent": 10
     },
     {
      "value": "learn_ai",
      "label": "Научиться AI",
-     "count": 208,
+     "count": 214,
      "percent": 38
     },
     {
      "value": "use_cases",
      "label": "Юзкейсы AI",
-     "count": 233,
+     "count": 241,
      "percent": 43
     },
     {
@@ -373,33 +472,33 @@
     {
      "value": "other",
      "label": "Другое",
-     "count": 19,
-     "percent": 3
+     "count": 20,
+     "percent": 4
     }
    ]
   },
   {
    "id": "found_via",
    "title": "Как ты нашёл Дэна?",
-   "respondents": 544,
+   "respondents": 567,
    "options": [
     {
      "value": "telegram",
      "label": "Telegram-канал / репост",
-     "count": 109,
+     "count": 112,
      "percent": 20
     },
     {
      "value": "friend",
      "label": "Друг посоветовал",
-     "count": 115,
-     "percent": 21
+     "count": 116,
+     "percent": 20
     },
     {
      "value": "habr",
      "label": "Хабр",
-     "count": 63,
-     "percent": 12
+     "count": 64,
+     "percent": 11
     },
     {
      "value": "youtube",
@@ -416,45 +515,101 @@
     {
      "value": "ai",
      "label": "Нейросеть посоветовала",
-     "count": 11,
+     "count": 12,
      "percent": 2
     },
     {
      "value": "x_github",
      "label": "X / GitHub",
-     "count": 6,
+     "count": 7,
      "percent": 1
     },
     {
      "value": "long_reader",
      "label": "Давно читаю",
-     "count": 49,
+     "count": 50,
      "percent": 9
     },
     {
      "value": "dont_remember",
      "label": "Не помню",
-     "count": 71,
+     "count": 72,
      "percent": 13
     },
     {
      "value": "other",
      "label": "Другое",
-     "count": 107,
-     "percent": 20
+     "count": 121,
+     "percent": 21
+    }
+   ]
+  },
+  {
+   "id": "ai_vendors",
+   "title": "Вендоры моделей (из «Какими моделями пользуешься?»)",
+   "respondents": 472,
+   "options": [
+    {
+     "value": "anthropic",
+     "label": "Anthropic",
+     "count": 286,
+     "percent": 61
+    },
+    {
+     "value": "openai",
+     "label": "OpenAI",
+     "count": 365,
+     "percent": 77
+    },
+    {
+     "value": "google",
+     "label": "Google",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "deepseek",
+     "label": "DeepSeek",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "xai",
+     "label": "xAI",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "chinese",
+     "label": "Китайские",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "russian",
+     "label": "Российские",
+     "count": null,
+     "percent": null
+    },
+    {
+     "value": "local",
+     "label": "Локальные",
+     "count": null,
+     "percent": null
     }
    ]
   }
  ],
  "months": [
   {
-   "month": "2026-06",
-   "respondents": 120,
+   "period": "2026-06",
+   "respondents": 124,
+   "partial": 4,
    "questions": {
     "ai_models": {
      "newbie": 6,
      "claude": 73,
-     "gpt": 67,
+     "gpt": 68,
      "gemini": null,
      "deepseek": null,
      "grok": null,
@@ -463,21 +618,39 @@
      "local": null,
      "other": null
     },
+    "main_vendor": {
+     "anthropic": null,
+     "openai": null,
+     "google": null,
+     "deepseek": null,
+     "xai": null,
+     "chinese": null,
+     "russian": null,
+     "local": null,
+     "none": null
+    },
+    "main_rating": {
+     "1": null,
+     "2": null,
+     "3": null,
+     "4": null,
+     "5": null
+    },
     "ai_agents": {
      "newbie": 6,
-     "claude_code": 68,
-     "codex": 54,
+     "claude_code": 69,
+     "codex": 55,
      "cursor": 18,
      "opencode": 10,
      "openclaw": 8,
-     "hermes_agent": 17,
+     "hermes_agent": 16,
      "antigravity": null,
      "orca": null,
      "t3code": null,
-     "mail_ru_agent": null,
-     "chatgpt": 39,
+     "mail_ru_agent": 5,
+     "chatgpt": 40,
      "claude_app": null,
-     "perplexity": 18,
+     "perplexity": 19,
      "other": null
     },
     "ai_use": {
@@ -515,12 +688,12 @@
      "partners": 20,
      "users_feedback": 14,
      "learn_ai": 37,
-     "use_cases": 53,
+     "use_cases": 54,
      "jobs": null,
-     "other": 8
+     "other": 9
     },
     "found_via": {
-     "telegram": 28,
+     "telegram": 27,
      "friend": 10,
      "habr": 8,
      "youtube": null,
@@ -529,18 +702,29 @@
      "x_github": null,
      "long_reader": 13,
      "dont_remember": 19,
-     "other": 13
+     "other": 15
+    },
+    "ai_vendors": {
+     "anthropic": 77,
+     "openai": 72,
+     "google": null,
+     "deepseek": null,
+     "xai": null,
+     "chinese": null,
+     "russian": null,
+     "local": null
     }
    }
   },
   {
-   "month": "2026-07",
-   "respondents": 96,
+   "period": "2026-07",
+   "respondents": 101,
+   "partial": 5,
    "questions": {
     "ai_models": {
-     "newbie": 11,
-     "claude": 60,
-     "gpt": 63,
+     "newbie": 12,
+     "claude": 61,
+     "gpt": 62,
      "gemini": null,
      "deepseek": null,
      "grok": null,
@@ -549,21 +733,39 @@
      "local": null,
      "other": null
     },
+    "main_vendor": {
+     "anthropic": null,
+     "openai": null,
+     "google": null,
+     "deepseek": null,
+     "xai": null,
+     "chinese": null,
+     "russian": null,
+     "local": null,
+     "none": null
+    },
+    "main_rating": {
+     "1": null,
+     "2": null,
+     "3": null,
+     "4": null,
+     "5": null
+    },
     "ai_agents": {
-     "newbie": 8,
-     "claude_code": 46,
-     "codex": 35,
-     "cursor": 10,
+     "newbie": 9,
+     "claude_code": 47,
+     "codex": 36,
+     "cursor": 11,
      "opencode": 7,
-     "openclaw": 6,
-     "hermes_agent": 17,
+     "openclaw": 7,
+     "hermes_agent": 16,
      "antigravity": null,
      "orca": null,
      "t3code": null,
      "mail_ru_agent": null,
      "chatgpt": 28,
      "claude_app": null,
-     "perplexity": 17,
+     "perplexity": 16,
      "other": null
     },
     "ai_use": {
@@ -596,37 +798,48 @@
      "local": null
     },
     "intent": {
-     "read": 55,
+     "read": 56,
      "idea": 31,
-     "partners": 18,
+     "partners": 17,
      "users_feedback": 10,
-     "learn_ai": 33,
-     "use_cases": 35,
+     "learn_ai": 35,
+     "use_cases": 37,
      "jobs": null,
      "other": null
     },
     "found_via": {
-     "telegram": 22,
-     "friend": 16,
-     "habr": 32,
+     "telegram": 21,
+     "friend": 15,
+     "habr": 31,
      "youtube": null,
      "search": null,
      "ai": null,
      "x_github": null,
      "long_reader": 6,
      "dont_remember": 6,
-     "other": 11
+     "other": 15
+    },
+    "ai_vendors": {
+     "anthropic": 69,
+     "openai": 71,
+     "google": null,
+     "deepseek": null,
+     "xai": null,
+     "chinese": null,
+     "russian": null,
+     "local": null
     }
    }
   },
   {
-   "month": "2026-08",
-   "respondents": 111,
+   "period": "2026-08",
+   "respondents": 113,
+   "partial": 2,
    "questions": {
     "ai_models": {
      "newbie": 6,
      "claude": 53,
-     "gpt": 79,
+     "gpt": 77,
      "gemini": null,
      "deepseek": null,
      "grok": null,
@@ -635,11 +848,29 @@
      "local": null,
      "other": null
     },
+    "main_vendor": {
+     "anthropic": null,
+     "openai": null,
+     "google": null,
+     "deepseek": null,
+     "xai": null,
+     "chinese": null,
+     "russian": null,
+     "local": null,
+     "none": null
+    },
+    "main_rating": {
+     "1": null,
+     "2": null,
+     "3": null,
+     "4": null,
+     "5": null
+    },
     "ai_agents": {
      "newbie": 5,
-     "claude_code": 47,
-     "codex": 46,
-     "cursor": 13,
+     "claude_code": 48,
+     "codex": 45,
+     "cursor": 12,
      "opencode": 10,
      "openclaw": 6,
      "hermes_agent": 14,
@@ -683,36 +914,47 @@
     },
     "intent": {
      "read": 61,
-     "idea": 26,
-     "partners": 18,
+     "idea": 27,
+     "partners": 19,
      "users_feedback": 14,
-     "learn_ai": 31,
-     "use_cases": 48,
+     "learn_ai": 30,
+     "use_cases": 47,
      "jobs": null,
      "other": null
     },
     "found_via": {
-     "telegram": 22,
+     "telegram": 21,
      "friend": 18,
-     "habr": 8,
+     "habr": 9,
      "youtube": null,
      "search": null,
      "ai": null,
      "x_github": null,
      "long_reader": 5,
      "dont_remember": 18,
-     "other": 24
+     "other": 25
+    },
+    "ai_vendors": {
+     "anthropic": 57,
+     "openai": 82,
+     "google": null,
+     "deepseek": null,
+     "xai": null,
+     "chinese": null,
+     "russian": null,
+     "local": null
     }
    }
   },
   {
-   "month": "2026-09",
-   "respondents": 84,
+   "period": "2026-09",
+   "respondents": 91,
+   "partial": 7,
    "questions": {
     "ai_models": {
      "newbie": null,
-     "claude": 50,
-     "gpt": 77,
+     "claude": 51,
+     "gpt": 78,
      "gemini": null,
      "deepseek": null,
      "grok": null,
@@ -721,21 +963,39 @@
      "local": null,
      "other": null
     },
+    "main_vendor": {
+     "anthropic": null,
+     "openai": null,
+     "google": null,
+     "deepseek": null,
+     "xai": null,
+     "chinese": null,
+     "russian": null,
+     "local": null,
+     "none": null
+    },
+    "main_rating": {
+     "1": null,
+     "2": null,
+     "3": null,
+     "4": null,
+     "5": null
+    },
     "ai_agents": {
      "newbie": null,
-     "claude_code": 46,
-     "codex": 50,
-     "cursor": 12,
+     "claude_code": 47,
+     "codex": 52,
+     "cursor": 11,
      "opencode": 8,
      "openclaw": null,
-     "hermes_agent": 13,
+     "hermes_agent": 12,
      "antigravity": null,
      "orca": null,
      "t3code": null,
      "mail_ru_agent": null,
      "chatgpt": 45,
      "claude_app": null,
-     "perplexity": 8,
+     "perplexity": 9,
      "other": null
     },
     "ai_use": {
@@ -768,37 +1028,48 @@
      "local": null
     },
     "intent": {
-     "read": 54,
-     "idea": 29,
+     "read": 56,
+     "idea": 27,
      "partners": 18,
-     "users_feedback": 10,
-     "learn_ai": 49,
-     "use_cases": 48,
+     "users_feedback": 9,
+     "learn_ai": 48,
+     "use_cases": 47,
      "jobs": null,
      "other": null
     },
     "found_via": {
-     "telegram": 19,
-     "friend": 27,
-     "habr": 6,
+     "telegram": 21,
+     "friend": 25,
+     "habr": 5,
      "youtube": null,
      "search": null,
      "ai": null,
      "x_github": null,
      "long_reader": 12,
-     "dont_remember": 8,
-     "other": 25
+     "dont_remember": 9,
+     "other": 24
+    },
+    "ai_vendors": {
+     "anthropic": 53,
+     "openai": 81,
+     "google": null,
+     "deepseek": null,
+     "xai": null,
+     "chinese": null,
+     "russian": null,
+     "local": null
     }
    }
   },
   {
-   "month": "2026-10",
-   "respondents": 77,
+   "period": "2026-10",
+   "respondents": 79,
+   "partial": 2,
    "questions": {
     "ai_models": {
-     "newbie": 13,
-     "claude": 35,
-     "gpt": 72,
+     "newbie": 12,
+     "claude": 36,
+     "gpt": 73,
      "gemini": null,
      "deepseek": null,
      "grok": null,
@@ -807,19 +1078,37 @@
      "local": null,
      "other": null
     },
+    "main_vendor": {
+     "anthropic": null,
+     "openai": null,
+     "google": null,
+     "deepseek": null,
+     "xai": null,
+     "chinese": null,
+     "russian": null,
+     "local": null,
+     "none": null
+    },
+    "main_rating": {
+     "1": null,
+     "2": null,
+     "3": null,
+     "4": null,
+     "5": null
+    },
     "ai_agents": {
-     "newbie": 12,
-     "claude_code": 32,
-     "codex": 38,
-     "cursor": 10,
+     "newbie": 11,
+     "claude_code": 33,
+     "codex": 39,
+     "cursor": 11,
      "opencode": 9,
      "openclaw": null,
-     "hermes_agent": 12,
+     "hermes_agent": 11,
      "antigravity": null,
      "orca": null,
      "t3code": null,
      "mail_ru_agent": null,
-     "chatgpt": 40,
+     "chatgpt": 39,
      "claude_app": null,
      "perplexity": null,
      "other": null
@@ -854,36 +1143,47 @@
      "local": null
     },
     "intent": {
-     "read": 48,
-     "idea": 19,
-     "partners": 12,
+     "read": 47,
+     "idea": 20,
+     "partners": 11,
      "users_feedback": null,
-     "learn_ai": 44,
+     "learn_ai": 43,
      "use_cases": 29,
      "jobs": null,
      "other": null
     },
     "found_via": {
-     "telegram": 16,
-     "friend": 30,
+     "telegram": 15,
+     "friend": 29,
      "habr": 6,
      "youtube": null,
      "search": null,
      "ai": null,
      "x_github": null,
      "long_reader": 6,
-     "dont_remember": 12,
-     "other": 29
+     "dont_remember": 11,
+     "other": 30
+    },
+    "ai_vendors": {
+     "anthropic": 41,
+     "openai": 83,
+     "google": null,
+     "deepseek": null,
+     "xai": null,
+     "chinese": null,
+     "russian": null,
+     "local": null
     }
    }
   },
   {
-   "month": "2026-11",
-   "respondents": 58,
+   "period": "2026-11",
+   "respondents": 61,
+   "partial": 3,
    "questions": {
     "ai_models": {
      "newbie": null,
-     "claude": 54,
+     "claude": 55,
      "gpt": 71,
      "gemini": null,
      "deepseek": null,
@@ -893,21 +1193,156 @@
      "local": null,
      "other": null
     },
+    "main_vendor": {
+     "anthropic": null,
+     "openai": null,
+     "google": null,
+     "deepseek": null,
+     "xai": null,
+     "chinese": null,
+     "russian": null,
+     "local": null,
+     "none": null
+    },
+    "main_rating": {
+     "1": null,
+     "2": null,
+     "3": null,
+     "4": null,
+     "5": null
+    },
     "ai_agents": {
      "newbie": null,
      "claude_code": 52,
-     "codex": 47,
+     "codex": 46,
      "cursor": null,
      "opencode": null,
      "openclaw": null,
-     "hermes_agent": 21,
+     "hermes_agent": 20,
      "antigravity": null,
      "orca": null,
      "t3code": null,
      "mail_ru_agent": null,
-     "chatgpt": 48,
+     "chatgpt": 46,
      "claude_app": null,
      "perplexity": null,
+     "other": 8
+    },
+    "ai_use": {
+     "code": null,
+     "texts": null,
+     "assistant": null,
+     "research": null,
+     "content": null,
+     "automation": null
+    },
+    "ai_level": {
+     "starting": null,
+     "chats": null,
+     "agents": null,
+     "products": null
+    },
+    "ai_spend": {
+     "zero": null,
+     "lt20": null,
+     "20_100": null,
+     "100_200": null,
+     "gt200": null
+    },
+    "ai_access": {
+     "foreign_card": null,
+     "reseller": null,
+     "vpn": null,
+     "corporate": null,
+     "free": null,
+     "local": null
+    },
+    "intent": {
+     "read": 65,
+     "idea": 20,
+     "partners": 18,
+     "users_feedback": 8,
+     "learn_ai": 40,
+     "use_cases": 33,
+     "jobs": null,
+     "other": null
+    },
+    "found_via": {
+     "telegram": null,
+     "friend": 38,
+     "habr": null,
+     "youtube": null,
+     "search": null,
+     "ai": 8,
+     "x_github": null,
+     "long_reader": 10,
+     "dont_remember": 10,
+     "other": 21
+    },
+    "ai_vendors": {
+     "anthropic": 58,
+     "openai": 75,
+     "google": null,
+     "deepseek": null,
+     "xai": null,
+     "chinese": null,
+     "russian": null,
+     "local": null
+    }
+   }
+  }
+ ],
+ "quarters": [
+  {
+   "period": "2026-Q2",
+   "respondents": 124,
+   "partial": 4,
+   "questions": {
+    "ai_models": {
+     "newbie": 6,
+     "claude": 73,
+     "gpt": 68,
+     "gemini": null,
+     "deepseek": null,
+     "grok": null,
+     "chinese": null,
+     "russian": null,
+     "local": null,
+     "other": null
+    },
+    "main_vendor": {
+     "anthropic": null,
+     "openai": null,
+     "google": null,
+     "deepseek": null,
+     "xai": null,
+     "chinese": null,
+     "russian": null,
+     "local": null,
+     "none": null
+    },
+    "main_rating": {
+     "1": null,
+     "2": null,
+     "3": null,
+     "4": null,
+     "5": null
+    },
+    "ai_agents": {
+     "newbie": 6,
+     "claude_code": 69,
+     "codex": 55,
+     "cursor": 18,
+     "opencode": 10,
+     "openclaw": 8,
+     "hermes_agent": 16,
+     "antigravity": null,
+     "orca": null,
+     "t3code": null,
+     "mail_ru_agent": 5,
+     "chatgpt": 40,
+     "claude_app": null,
+     "perplexity": 19,
      "other": null
     },
     "ai_use": {
@@ -940,26 +1375,266 @@
      "local": null
     },
     "intent": {
-     "read": 64,
-     "idea": 21,
-     "partners": 19,
-     "users_feedback": 9,
-     "learn_ai": 41,
-     "use_cases": 34,
+     "read": 59,
+     "idea": 28,
+     "partners": 20,
+     "users_feedback": 14,
+     "learn_ai": 37,
+     "use_cases": 54,
+     "jobs": null,
+     "other": 9
+    },
+    "found_via": {
+     "telegram": 27,
+     "friend": 10,
+     "habr": 8,
+     "youtube": null,
+     "search": null,
+     "ai": null,
+     "x_github": null,
+     "long_reader": 13,
+     "dont_remember": 19,
+     "other": 15
+    },
+    "ai_vendors": {
+     "anthropic": 77,
+     "openai": 72,
+     "google": null,
+     "deepseek": null,
+     "xai": null,
+     "chinese": null,
+     "russian": null,
+     "local": null
+    }
+   }
+  },
+  {
+   "period": "2026-Q3",
+   "respondents": 304,
+   "partial": 14,
+   "questions": {
+    "ai_models": {
+     "newbie": 7,
+     "claude": 55,
+     "gpt": 73,
+     "gemini": null,
+     "deepseek": null,
+     "grok": null,
+     "chinese": null,
+     "russian": null,
+     "local": null,
+     "other": null
+    },
+    "main_vendor": {
+     "anthropic": null,
+     "openai": null,
+     "google": null,
+     "deepseek": null,
+     "xai": null,
+     "chinese": null,
+     "russian": null,
+     "local": null,
+     "none": null
+    },
+    "main_rating": {
+     "1": null,
+     "2": null,
+     "3": null,
+     "4": null,
+     "5": null
+    },
+    "ai_agents": {
+     "newbie": 6,
+     "claude_code": 47,
+     "codex": 44,
+     "cursor": 12,
+     "opencode": 8,
+     "openclaw": 5,
+     "hermes_agent": 14,
+     "antigravity": null,
+     "orca": null,
+     "t3code": null,
+     "mail_ru_agent": 3,
+     "chatgpt": 38,
+     "claude_app": null,
+     "perplexity": 12,
+     "other": 4
+    },
+    "ai_use": {
+     "code": null,
+     "texts": null,
+     "assistant": null,
+     "research": null,
+     "content": null,
+     "automation": null
+    },
+    "ai_level": {
+     "starting": null,
+     "chats": null,
+     "agents": null,
+     "products": null
+    },
+    "ai_spend": {
+     "zero": null,
+     "lt20": null,
+     "20_100": null,
+     "100_200": null,
+     "gt200": null
+    },
+    "ai_access": {
+     "foreign_card": null,
+     "reseller": null,
+     "vpn": null,
+     "corporate": null,
+     "free": null,
+     "local": null
+    },
+    "intent": {
+     "read": 58,
+     "idea": 28,
+     "partners": 18,
+     "users_feedback": 11,
+     "learn_ai": 37,
+     "use_cases": 44,
+     "jobs": null,
+     "other": 2
+    },
+    "found_via": {
+     "telegram": 21,
+     "friend": 19,
+     "habr": 15,
+     "youtube": null,
+     "search": null,
+     "ai": 2,
+     "x_github": null,
+     "long_reader": 8,
+     "dont_remember": 11,
+     "other": 21
+    },
+    "ai_vendors": {
+     "anthropic": 59,
+     "openai": 79,
+     "google": null,
+     "deepseek": null,
+     "xai": null,
+     "chinese": null,
+     "russian": null,
+     "local": null
+    }
+   }
+  },
+  {
+   "period": "2026-Q4",
+   "respondents": 140,
+   "partial": 5,
+   "questions": {
+    "ai_models": {
+     "newbie": 9,
+     "claude": 44,
+     "gpt": 72,
+     "gemini": null,
+     "deepseek": null,
+     "grok": null,
+     "chinese": null,
+     "russian": null,
+     "local": null,
+     "other": null
+    },
+    "main_vendor": {
+     "anthropic": null,
+     "openai": null,
+     "google": null,
+     "deepseek": null,
+     "xai": null,
+     "chinese": null,
+     "russian": null,
+     "local": null,
+     "none": null
+    },
+    "main_rating": {
+     "1": null,
+     "2": null,
+     "3": null,
+     "4": null,
+     "5": null
+    },
+    "ai_agents": {
+     "newbie": 9,
+     "claude_code": 41,
+     "codex": 42,
+     "cursor": 9,
+     "opencode": 7,
+     "openclaw": 5,
+     "hermes_agent": 15,
+     "antigravity": null,
+     "orca": null,
+     "t3code": null,
+     "mail_ru_agent": null,
+     "chatgpt": 42,
+     "claude_app": null,
+     "perplexity": 4,
+     "other": 5
+    },
+    "ai_use": {
+     "code": null,
+     "texts": null,
+     "assistant": null,
+     "research": null,
+     "content": null,
+     "automation": null
+    },
+    "ai_level": {
+     "starting": null,
+     "chats": null,
+     "agents": null,
+     "products": null
+    },
+    "ai_spend": {
+     "zero": null,
+     "lt20": null,
+     "20_100": null,
+     "100_200": null,
+     "gt200": null
+    },
+    "ai_access": {
+     "foreign_card": null,
+     "reseller": null,
+     "vpn": null,
+     "corporate": null,
+     "free": null,
+     "local": null
+    },
+    "intent": {
+     "read": 55,
+     "idea": 20,
+     "partners": 14,
+     "users_feedback": 5,
+     "learn_ai": 42,
+     "use_cases": 31,
      "jobs": null,
      "other": null
     },
     "found_via": {
-     "telegram": null,
-     "friend": 40,
-     "habr": null,
+     "telegram": 10,
+     "friend": 33,
+     "habr": 6,
      "youtube": null,
      "search": null,
-     "ai": 9,
+     "ai": 4,
      "x_github": null,
-     "long_reader": 10,
-     "dont_remember": 10,
-     "other": 17
+     "long_reader": 8,
+     "dont_remember": 11,
+     "other": 26
+    },
+    "ai_vendors": {
+     "anthropic": 49,
+     "openai": 79,
+     "google": null,
+     "deepseek": null,
+     "xai": null,
+     "chinese": null,
+     "russian": null,
+     "local": null
     }
    }
   }
