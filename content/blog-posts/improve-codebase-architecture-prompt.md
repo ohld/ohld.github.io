@@ -1,5 +1,6 @@
 ---
 slug: improve-codebase-architecture-prompt
+lang: ru
 title: Claude Code skills для рефакторинга: что дать AI-агенту, когда задачи закончились
 description: Два сильных skill для Claude Code и Cursor: improve-codebase-architecture и Thermo-Nuclear Code Quality Review. Как заставить агента искать архитектурный долг, а не косметический cleanup.
 publishedAt: 2026-05-01
@@ -9,7 +10,7 @@ tags: AI Agents, Refactoring, Skills
 coverImage: /assets/blog/improve-codebase-architecture-prompt/architecture-prompt-cover.webp
 coverAlt: Мем-обложка про улучшение архитектуры AI-агентом без поломки продакшена
 sourceTelegramId: 1664
-primaryKeyword: claude code skills
+primaryKeyword: claude code skills для рефакторинга
 secondaryKeywords: cursor skills; ai code review; refactoring; codex; рефакторинг кода
 views: 7331
 forwards: 480
