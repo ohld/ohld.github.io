@@ -7,6 +7,10 @@
 - Keep unrelated dirty-worktree changes out of the task. Prefer a clean worktree and a `codex/*` branch.
 - Agents (Claude Code, Orca bots) open a PR and merge it themselves once the CI preflight is green and the content has had an independent review (facts checked against the linked sources). Push and merge only as Dan's GitHub account `ohld`; never use a bot account from another project. Merging to `main` deploys the site.
 
+## Chat answer pages (/ru/chat/)
+
+Source: `content/chat/questions.json` and `content/chat/mcp.html`, built by `scripts/chat/build.py`. Before writing or editing an answer or the template, read [content/chat/STYLE.md](content/chat/STYLE.md); it is the canonical style and the build enforces its banned patterns.
+
 ## Prepare a RU or EN blog post for review
 
 Use the canonical route `/ru/blog/<slug>/` or `/en/blog/<slug>/`. A React route by itself is not a published page on GitHub Pages: the build must emit `dist/<lang>/blog/<slug>/index.html`, otherwise a direct production visit can fall through to the homepage/404 shell.
