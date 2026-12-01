@@ -142,7 +142,7 @@ const generatedBlogPostMeta: GeneratedPostMeta[] = [
     title: 'Telegram Mini App с Claude Code: llms.txt, крестики-нолики и деплой без чтения доков',
     description: 'Как я собрал source pack для Telegram Mini Apps, сделал llms.txt, сгенерил TMA с Claude Code и задеплоил игру. Чеклист, что ломается чаще всего.',
     seoTitle: 'Как сделать Telegram Mini App с Claude Code: llms.txt и деплой',
-    seoDescription: 'Как собрать Telegram Mini App с Claude Code: source pack и llms.txt, проверка initData, viewport, HTTPS-деплой и BotFather. Пример игры и чеклист ошибок.',
+    seoDescription: 'Пошагово: source pack и llms.txt для Claude Code, проверка initData, viewport, HTTPS-деплой и BotFather. Пример Telegram Mini App и чеклист ошибок.',
     publishedAt: '2026-05-26',
     updatedAt: '2026-05-26',
     lang: 'ru',
