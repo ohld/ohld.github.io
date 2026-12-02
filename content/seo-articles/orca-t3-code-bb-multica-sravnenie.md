@@ -1,16 +1,16 @@
 ---
 slug: orca-t3-code-bb-multica-sravnenie
 lang: ru
-title: "Оболочки над Claude Code и Codex: сравнение Orca, T3 Code, bb и Multica по отзывам"
+title: Оболочки над Claude Code и Codex: сравнение Orca, T3 Code, bb и Multica по отзывам
 description: Что практики хвалят и ругают в T3 Code, bb, Orca, Multica, Paperclip и Hermes за последние 3 месяца, и что выбрать под свою задачу.
-seoTitle: "Orca vs T3 Code vs bb vs Multica: отзывы и что выбрать"
+seoTitle: Orca vs T3 Code vs bb vs Multica: отзывы и что выбрать
 seoDescription: Сравнение оболочек над Claude Code и Codex по отзывам из Telegram-чатов и GitHub issues. Пульт для своих сессий против штата ботов, таблицы и выбор под задачу.
 publishedAt: 2026-12-02
 updatedAt: 2026-12-02
 readingTime: 9 мин
 tags: AI Agents, Claude Code, Codex, Orca, T3 Code
-coverImage:
-coverAlt:
+coverImage: /assets/articles/orca-t3-code-bb-multica-sravnenie/cover.webp
+coverAlt: "Чёрная BMW в дрифте с номером CLAUDE CODE и подписью «Кузов новый. Мотор тот же.»"
 sourceTelegramId: 0
 primaryKeyword: orca vs t3 code
 secondaryKeywords: t3 code отзывы; bb getbb; orca bots; multica отзывы; paperclip агенты; оболочка для claude code; оркестратор агентов; gui для codex
