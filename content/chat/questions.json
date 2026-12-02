@@ -362,13 +362,21 @@
   "question": "Кто-то в итоге пользуется новыми Gemini — Carbon, Hydrogen, Neon? Для чего их брать и в каком сетапе?",
   "question_url": "https://t.me/ohld_chat/64466",
   "published": "2026-11-30",
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "discussed": "2026-11-30",
-  "short_answer": "В чате Gemini 4 используют точечно: Neon — ревьюером планов, Hydrogen — где важна скорость, Carbon — оркестратором. Минусы — галлюцинации и лимиты: на Google AI Pro пятичасовое окно на Neon уходит за час-два. Ошибка Antigravity «not available in your location» — не бан, а проверка страны Google-аккаунта.",
-  "body_md": "## Neon\n- Вышла 19 ноября: по бенчмаркам [на уровне Opus 5.5](https://t.me/ohld_chat/64317), $3/$15 за миллион токенов, контекст 1 млн.\n- **Ревьюер планов.** Один участник вслепую прогнал 8 планов: Neon [нашёл 34 из 50](https://t.me/ohld_chat/65035) настоящих дыр (68%), Codex — 39 (78%), но у Neon не было ложных срабатываний, а вместе они нашли 94%.\n- Рецензию проекта Neon [делает хорошо](https://t.me/ohld_chat/65032), идеи здравые, но ожидаемый прирост переоценивает.\n- Neon хвалят, но он [часто галлюцинирует, как все Gemini](https://t.me/ohld_chat/64613): за ним ставят GPT на проверку.\n- **Оркестратор над Codex.** Один участник взял Google Ultra за $200 и [поставил Neon оркестратором](https://t.me/ohld_chat/65223) над Codex: «на первый взгляд очень даже неплохо».\n\n## Hydrogen и Carbon\n- Hydrogen [в разы быстрее GPT Terra](https://t.me/ohld_chat/63639) (169 токенов в секунду против 71) и лучше для чатов и живого превью. Для фоновых задач [Terra выгоднее](https://t.me/ohld_chat/63638): тот же интеллект вдвое дешевле.\n- Остальные модели, кроме Neon и Hydrogen, в повседневных задачах [«очень долго думают»](https://t.me/ohld_chat/64472).\n- В связках [Carbon ставят оркестратором](https://okhlopkov.com/ru/chat/q/agent-orchestration/), а модели подешевле — воркерами.\n\n## Лимиты в подписке Google\n- Лимиты в подписке Google называют [щедрыми](https://t.me/ohld_chat/65061). Но на Google AI Pro [5-часовое окно — это 25%](https://t.me/ohld_chat/65808) недельной нормы: на Neon его выжигают за час-два, на Hydrogen хватает дольше.\n- В Antigravity есть Claude, но лимитов на него мало: один запрос на AI Pro [съел 4% пятичасового](https://t.me/ohld_chat/62626) и 2% недельного лимита.\n- 28 ноября в чате разбирали, почему лимиты сгорают так быстро: Google подтвердила, что это [намеренное изменение, а не баг](https://t.me/ohld_chat/65630).\n- **Свои агенты — вчетверо дороже.** С версии Antigravity 1.5.17 пользовательские агенты, агенты из плагинов и их субагенты [тратят лимит в 4 раза быстрее](https://t.me/ohld_chat/65630): 1% недельного лимита стоит $1,5 вместо $6. Прежний расход остался у агента по умолчанию, поэтому Google советует перенести инструкции в AGENTS.md, GEMINI.md или скиллы.\n\n## Antigravity: «not available in your location»\n- Antigravity работает [только в части стран](https://antigravity.google/docs/faq/). Ошибка «Your current account is not eligible for Antigravity… not available in your location» значит, что страна Google-аккаунта не входит в этот список: это проверка региона, а не бан.\n- Если страна в аккаунте указана неверно, её меняют через [официальную форму Google](https://policies.google.com/country-association-form).\n\n## Где запускать\n- Сторонние обёртки вроде pi или T3 — риск: по опыту участника, Google [банит аккаунты](https://t.me/ohld_chat/65520) за использование подписки вне Antigravity, через omp.\n- Безопасный путь — официальные Antigravity и agy cli.",
+  "short_answer": "Новее Gemini 4 Neon (вышла 18 ноября) моделей Gemini у Google нет. В чате Neon берут ревьюером планов и оркестратором, Hydrogen — где важна скорость, Carbon — планировщиком в связках. Минусы — галлюцинации и лимиты: на Google AI Pro пятичасовое окно на Neon уходит за час-два. Учетверённый расход лимита для своих агентов Google отменила 30 ноября. Ошибка Antigravity «not available in your location» — не бан, а проверка страны Google-аккаунта или IP сервера.",
+  "body_md": "## Что сейчас у Google\n- Самая свежая модель Gemini — [Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/), вышла 18 ноября 2026 года.\n- Gemini 4 выходила в API так: Argon — [13 октября](https://aistudio.google.com/docs/changelog), Carbon — 10 ноября, Hydrogen — 12 ноября, Neon — 18 ноября.\n- Цены API за миллион токенов, вход и выход: Hydrogen — [$1,5 и $7,5](https://aistudio.google.com/docs/pricing), Neon — $3 и $15.\n- Вводная цена Carbon и Argon $2 и $10 закончилась 30 ноября: [с 1 декабря — $4 и $20](https://aistudio.google.com/docs/changelog).\n- В Antigravity Neon стал [моделью по умолчанию](https://antigravity.google/docs/changelog/) на платных AI Pro и Ultra, если вы не выбрали модель сами.\n- На Free и Plus [Neon нет](https://antigravity.google/docs/models/), там по умолчанию Hydrogen.\n\n## Neon\n- По бенчмаркам Neon [на уровне Opus 5.5](https://t.me/ohld_chat/64317).\n- Контекст — 1 млн токенов в API и [до 512 тысяч в Antigravity](https://antigravity.google/docs/models/).\n- **Ревьюер планов.** Один участник дал Neon и Codex 8 старых планов, а третья модель вслепую проверила их замечания: Neon [нашёл 34 из 50](https://t.me/ohld_chat/65035) настоящих дыр (68%), Codex — 39 (78%), но у Neon не было ложных срабатываний, а вместе они нашли 94%.\n- Рецензию проекта Neon [делает хорошо](https://t.me/ohld_chat/65032), идеи здравые, но ожидаемый прирост переоценивает.\n- Neon хвалят, но он [часто галлюцинирует, как все Gemini](https://t.me/ohld_chat/64613): советуют ставить за ним GPT на проверку.\n- **Оркестратор над Codex.** Один участник взял Google AI Ultra за 200 и [поставил Neon оркестратором](https://t.me/ohld_chat/65223) над Codex: «на первый взгляд очень даже неплохо».\n\n## Hydrogen и Carbon\n- Hydrogen [в разы быстрее GPT Terra](https://t.me/ohld_chat/63639) (169 токенов в секунду против 71) и лучше для чатов и живого превью.\n- Для фоновых задач [Terra выгоднее](https://t.me/ohld_chat/63638): тот же интеллект вдвое дешевле.\n- Остальные модели, кроме Neon и Hydrogen, то есть Argon и Carbon, в повседневных задачах [«очень долго думают»](https://t.me/ohld_chat/64472).\n- В связках [Carbon ставят оркестратором](https://okhlopkov.com/ru/chat/q/agent-orchestration/), а модели подешевле — воркерами.\n\n## Лимиты в подписке Google\n- Лимиты в подписке Google называют [щедрыми](https://t.me/ohld_chat/65061).\n- Но на Google AI Pro [пятичасовое окно — это 25%](https://t.me/ohld_chat/65808) недельной нормы: на Neon его выжигают за час-два, на Hydrogen хватает дольше.\n- При активной работе с большим репозиторием недельный лимит Neon [уходит за день](https://t.me/ohld_chat/65807).\n- 22 ноября Google [починила кеш у Neon](https://t.me/ohld_chat/64829): по наблюдению автора поста, лимитов после этого хватает примерно в 5 раз дольше, чем тремя днями раньше.\n- Claude в Antigravity есть, но лимитов на него мало: один запрос к Claude Sonnet 5.5 на AI Pro [съел 4% пятичасового](https://t.me/ohld_chat/62626) и 2% недельного лимита.\n- На Opus в Antigravity [хватает на 1–2 запроса в неделю](https://t.me/ohld_chat/65805).\n- **Учетверённый расход для своих агентов отменён.** С версии Antigravity CLI 1.5.17 пользовательские агенты, агенты из плагинов и их субагенты [тратили лимит в 4 раза быстрее](https://t.me/ohld_chat/65630), и Google сначала назвала это намеренным изменением. 30 ноября Google [откатила изменение](https://github.com/google-antigravity/antigravity-cli/issues/1890): обновлять ничего не нужно.\n\n## Antigravity: «not available in your location»\n- Antigravity работает [только в части стран](https://antigravity.google/docs/faq/), России в списке нет.\n- Ошибка «Your current account is not eligible for Antigravity… not available in your location» значит, что страна Google-аккаунта не входит в этот список: это проверка региона, а не бан.\n- Ту же ошибку может дать IP сервера: участнику помогло [сменить VPS](https://t.me/ohld_chat/65245).\n- Если страна в аккаунте указана неверно, её меняют через [официальную форму Google](https://policies.google.com/country-association-form).\n\n## Где запускать\n- Подписку нельзя подключать напрямую к сторонним агентам: по [правилам Google](https://antigravity.google/docs/faq/) за это блокируют доступ к Antigravity, а сам Google-аккаунт не трогают.\n- Участнику [заблокировали аккаунты](https://t.me/ohld_chat/65520), когда он работал с подпиской через сторонний агент omp.\n- Безопасно — приложение Antigravity и Antigravity CLI (команда `agy`), в том числе [из сторонних интерфейсов через ACP](https://antigravity.google/docs/faq/), протокол для подключения агентов к чужим редакторам.",
   "sources": [
    {
     "url": "https://t.me/ohld_chat/65808",
+    "date": "2026-11-30"
+   },
+   {
+    "url": "https://t.me/ohld_chat/65807",
+    "date": "2026-11-30"
+   },
+   {
+    "url": "https://t.me/ohld_chat/65805",
     "date": "2026-11-30"
    },
    {
@@ -382,6 +390,10 @@
    {
     "url": "https://t.me/ohld_chat/65520",
     "date": "2026-11-27"
+   },
+   {
+    "url": "https://t.me/ohld_chat/65245",
+    "date": "2026-11-25"
    },
    {
     "url": "https://t.me/ohld_chat/65224",
@@ -402,6 +414,10 @@
    {
     "url": "https://t.me/ohld_chat/65032",
     "date": "2026-11-23"
+   },
+   {
+    "url": "https://t.me/ohld_chat/64829",
+    "date": "2026-11-22"
    },
    {
     "url": "https://t.me/ohld_chat/64613",
@@ -428,11 +444,39 @@
     "date": "2026-11-15"
    },
    {
+    "url": "https://t.me/ohld_chat/62946",
+    "date": "2026-11-10"
+   },
+   {
     "url": "https://t.me/ohld_chat/62626",
+    "date": "2026-11-07"
+   },
+   {
+    "url": "https://t.me/ohld_chat/62624",
     "date": "2026-11-07"
    }
   ],
   "official": [
+   {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+    "label": "Анонс Gemini 4 Neon в блоге Google"
+   },
+   {
+    "url": "https://aistudio.google.com/docs/changelog",
+    "label": "Журнал изменений Gemini API"
+   },
+   {
+    "url": "https://aistudio.google.com/docs/pricing",
+    "label": "Цены Gemini API"
+   },
+   {
+    "url": "https://antigravity.google/docs/models/",
+    "label": "Модели в Antigravity"
+   },
+   {
+    "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+    "label": "Откат учетверённого расхода лимита для своих агентов"
+   },
    {
     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/",
     "label": "Модели Gemini в блоге Google"
