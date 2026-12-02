@@ -18,6 +18,9 @@
 - [Память AI-агента: нужна ли и как перенести её из Codex в Claude](https://okhlopkov.com/ru/chat/q/agent-memory/)
 - [Дизайн сайта нейросетью без шаблонов: модели и скиллы](https://okhlopkov.com/ru/chat/q/ai-website-design/)
 - [Orca IDE: что это и зачем она, если модель у тебя одна](https://okhlopkov.com/ru/chat/q/orca-agent-ide/)
+- [Локальная нейросеть для кода: железо, цены и скорость](https://okhlopkov.com/ru/chat/q/lokalnye-nejroseti/)
+- [Лимиты Claude: на сколько хватает Max и Ultra и как их сбросить](https://okhlopkov.com/ru/chat/q/claude-limits/)
+- [Как экономить токены в Claude Code и Codex: опыт практиков](https://okhlopkov.com/ru/chat/q/ekonomiya-tokenov/)
 <!-- chat:end -->
 
 ## MCP чата
