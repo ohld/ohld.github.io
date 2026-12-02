@@ -4,6 +4,7 @@
 
 - Query the `default` GBrain source for `okhlopkov.com` / Personal Brand SEO context before planning site or publishing work. The canonical workflow page is `projects/personal-brand-seo/workflows/agent-operating-memory`.
 - The source repository is public. Never commit credentials, private messages, analytics dumps, raw private assets, or internal strategy.
+- Update an existing page before creating a new one, for articles, blog posts and chat pages alike (Dan, 2026-12-01). Before a new article, search `content/seo-articles/`, `content/blog-posts/`, `content/chat/questions.json` and the GSC/Yandex queries landing on them for the same tool, problem or intent. If a page owns it, add the new facts there, keep its slug and set its updated date. Write a new page only when nothing covers the topic.
 - Keep unrelated dirty-worktree changes out of the task. Prefer a clean worktree and a `codex/*` branch.
 - Agents (Claude Code, Orca bots) open a PR and merge it themselves once the CI preflight is green and the content has had an independent review (facts checked against the linked sources). Push and merge only as Dan's GitHub account `ohld`; never use a bot account from another project. Merging to `main` deploys the site.
 
