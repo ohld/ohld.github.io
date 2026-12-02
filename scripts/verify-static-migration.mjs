@@ -314,7 +314,7 @@ const generatedSeoArticleChecks = generatedSeoArticles.map((article) => ({
     : article.slug === 'hermes-agent-vs-openclaw'
     ? ['Короткий вывод', 'Telegram', 'Что ломается первым', 'Безопасность', 'Источники']
     : article.slug === 'orca-t3-code-bb-multica-sravnenie'
-    ? ['Две задачи: пульт и штат', 'Пульт: T3 Code, bb и Orca', 'Что выбрать']
+    ? ['Две задачи: пульт и штат', 'Пульт: T3 Code, bb и Orca', 'Что выбрать', 'Что дальше']
     : article.slug === 'kak-pravilno-pisat-skilly-claude-code-7-oshibok'
     ? ['Короткий ответ', '7 ошибок', 'Skill pack', 'FAQ']
     : article.slug === 'gde-deshevle-kupit-telegram-stars'
