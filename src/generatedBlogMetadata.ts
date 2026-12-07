@@ -272,7 +272,7 @@ const generatedArticlePostMeta: GeneratedPostMeta[] = [
     seoTitle: 'Orca vs T3 Code vs bb vs Multica: отзывы и что выбрать',
     seoDescription: 'Сравнение оболочек над Claude Code и Codex по отзывам из Telegram-чатов и GitHub issues. Пульт для своих сессий против штата ботов, таблицы и выбор под задачу.',
     publishedAt: '2026-12-02',
-    updatedAt: '2026-12-02',
+    updatedAt: '2026-12-07',
     lang: 'ru',
     readingTime: '6 мин',
     tags: ['AI Agents', 'Claude Code', 'Codex', 'Orca', 'T3 Code'],

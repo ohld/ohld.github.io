@@ -6,7 +6,7 @@ description: Отзывы практиков за 3 месяца — что хв
 seoTitle: Orca vs T3 Code vs bb vs Multica: отзывы и что выбрать
 seoDescription: Сравнение оболочек над Claude Code и Codex по отзывам из Telegram-чатов и GitHub issues. Пульт для своих сессий против штата ботов, таблицы и выбор под задачу.
 publishedAt: 2026-12-02
-updatedAt: 2026-12-02
+updatedAt: 2026-12-07
 readingTime: 6 мин
 tags: AI Agents, Claude Code, Codex, Orca, T3 Code
 coverImage: /assets/articles/orca-t3-code-bb-multica-sravnenie/cover.webp
@@ -64,7 +64,7 @@ Orca попала в обе группы, поэтому сравнивать в
 | Сервер и телефон | Да | Да, мобильные приложения в бете | Да, iOS и Android |
 | Главная жалоба | Сырые релизы | Relay без шифрования | Тормозит |
 
-Кто живёт в терминале, хвалит [herdr](https://t.me/ohld_chat/61248).
+Кто живёт в терминале, хвалит [herdr](https://t.me/ohld_chat/61248). В декабре один участник перешёл на rex: Orca ему кажется [слишком перегруженной](https://t.me/ohld_chat/66296), а в rex после первого дня «прям 0 боли». Обратные переезды тоже есть: один участник [ушёл с T3 на Orca](https://t.me/ohld_chat/66292).
 
 ## Штат: боты Orca, Multica, Paperclip и Hermes
 
