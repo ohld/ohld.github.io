@@ -4,6 +4,8 @@ import topicHubs from '../content/topic-hubs.json' with { type: 'json' }
 import { getEnhancedArticleTitle } from './articleSeoEnhancements.ts'
 import { generatedArticleMeta, generatedArticlePath, generatedBlogMeta, generatedBlogPath } from './generatedBlogMetadata.ts'
 
+export const CHAT_JOIN_URL = 'https://t.me/+31ks9Iv9HbpkNDQy'
+
 interface RelatedArticle {
   path: string
   title: string
@@ -138,7 +140,7 @@ export function articleEndingHtml(path: string) {
     </nav>
     <div class="article-ending-telegram">
       <a href="https://t.me/danokhlopkov" target="_blank" rel="noopener noreferrer" data-cta-id="${ctaPrefix}_channel">${text.channel}</a>
-      <a href="https://t.me/ohld_chat" target="_blank" rel="noopener noreferrer" data-cta-id="${ctaPrefix}_chat">${text.chat}</a>
+      <a href="${CHAT_JOIN_URL}" target="_blank" rel="noopener noreferrer" data-cta-id="${ctaPrefix}_chat">${text.chat}</a>
     </div>
   </aside>`
 }

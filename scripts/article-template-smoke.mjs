@@ -36,7 +36,7 @@ async function articleSnapshot(page, check) {
   assert.match(result.endingText, check.lang === 'ru' ? /Охлопков/ : /Okhlopkov/)
   assert(result.authorImage, `${check.route}: author photo missing`)
   assert(result.telegram.includes('https://t.me/danokhlopkov'), `${check.route}: channel link missing`)
-  assert(result.telegram.includes('https://t.me/ohld_chat'), `${check.route}: chat link missing`)
+  assert(result.telegram.includes('https://t.me/+31ks9Iv9HbpkNDQy'), `${check.route}: chat link missing`)
   return result
 }
 
