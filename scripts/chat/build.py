@@ -9,6 +9,7 @@ import html, json, pathlib, re, sys
 
 BASE = "https://okhlopkov.com/ru/chat/"
 CHAT, MCP, CHAN = "https://t.me/ohld_chat", "https://mcp.okhlopkov.com", "https://t.me/danokhlopkov"
+CHAT_JOIN = "https://t.me/+31ks9Iv9HbpkNDQy"  # tagged invite link (okhlopkov.com, join requests) for "join the chat" CTAs
 SITE = "https://okhlopkov.com"
 ABOUT = SITE + "/about/"
 DAN = {"@type": "Person", "@id": ABOUT + "#person", "name": "Даниил Охлопков", "alternateName": "Дэн Охлопков", "url": ABOUT, "sameAs": [CHAN]}
@@ -75,7 +76,7 @@ def ld(obj):
 
 
 def ctas():
-    return (f'<div class="ctas"><a class="btn" href="{CHAT}" data-goal="chat_join">Вступить в чат →</a>'
+    return (f'<div class="ctas"><a class="btn" href="{CHAT_JOIN}" data-goal="chat_join">Вступить в чат →</a>'
             f'<a class="btn ghost" href="{CHANNEL}" data-goal="channel_subscribe">Подписаться на канал</a></div>')
 
 
@@ -164,7 +165,7 @@ footer{margin-top:48px;padding-top:22px;padding-bottom:40px;border-top:1px solid
 
 
 def mark(label):
-    return (f'<a class="you" href="{CHAT}" data-goal="chat_join" data-label="photo" aria-label="{e(label)}"><svg aria-hidden="true">'
+    return (f'<a class="you" href="{CHAT_JOIN}" data-goal="chat_join" data-label="photo" aria-label="{e(label)}"><svg aria-hidden="true">'
             '<path class="ring"/><path class="arrow"/></svg></a>')
 
 
@@ -262,7 +263,7 @@ def build():
  </div>
  {mcp_box()}
 </main>
-<footer class="links mono"><a href="/">okhlopkov.com</a><a href="{CHAT}" data-goal="chat_join" data-label="footer">@ohld_chat</a><a href="{CHANNEL}" data-goal="channel_subscribe" data-label="footer">канал @danokhlopkov</a><a href="/mcp/">MCP чата</a><a href="/ru/chat/llms.txt">llms.txt</a></footer>
+<footer class="links mono"><a href="/">okhlopkov.com</a><a href="{CHAT_JOIN}" data-goal="chat_join" data-label="footer">@ohld_chat</a><a href="{CHANNEL}" data-goal="channel_subscribe" data-label="footer">канал @danokhlopkov</a><a href="/mcp/">MCP чата</a><a href="/ru/chat/llms.txt">llms.txt</a></footer>
 <script>window.QS={bubbles}</script><script src="{PHOTO_JS}" defer></script>"""
     files[OUT / "index.html"] = (page("@ohld_chat — чат практиков AI-агентов: Claude Code, Codex, MCP",
         "Telegram-чат 1500 практиков AI-агентов: Claude Code, Codex, Cursor, MCP. Вопросы участников и короткие ответы по их опыту.",
