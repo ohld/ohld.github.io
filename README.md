@@ -8,7 +8,7 @@
 
 <!-- chat:start -->
 <!-- Генерирует scripts/chat/build.py --readme из content/chat/questions.json -->
-- [GPT-6.2 Astra и Sol или Opus 5.5: Codex против Claude Code](https://okhlopkov.com/ru/chat/q/codex-vs-claude-code/)
+- [GPT-6.3 Astra, Sol или Opus 5.5: Codex против Claude Code](https://okhlopkov.com/ru/chat/q/codex-vs-claude-code/)
 - [Китайские нейросети для кода: Kimi, DeepSeek и оплата из России](https://okhlopkov.com/ru/chat/q/kitayskie-nejroseti/)
 - [Google Antigravity и Gemini: отзывы, лимиты и ошибка доступа](https://okhlopkov.com/ru/chat/q/google-gemini/)
 - [Лимиты Codex: banked reset, сбросы и общий лимит с ChatGPT](https://okhlopkov.com/ru/chat/q/codex-limits/)
@@ -21,6 +21,7 @@
 - [Локальная нейросеть для кода: железо, цены и скорость](https://okhlopkov.com/ru/chat/q/lokalnye-nejroseti/)
 - [Лимиты Claude: на сколько хватает Max и Ultra и как их сбросить](https://okhlopkov.com/ru/chat/q/claude-limits/)
 - [Как экономить токены в Claude Code и Codex: опыт практиков](https://okhlopkov.com/ru/chat/q/ekonomiya-tokenov/)
+- [Claude Code и Codex на сервере: как управлять агентом с телефона](https://okhlopkov.com/ru/chat/q/agent-na-servere/)
 <!-- chat:end -->
 
 ## MCP чата
