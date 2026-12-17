@@ -199,6 +199,13 @@ const TELEGRAM_MAP_FALLBACK_ITEM = {
   description: telegramMapMeta.description,
 }
 
+// Same six answers as the homepage block in src/pages/Home.tsx (src/generatedChatQuestions.ts).
+const HOME_CHAT_MD = JSON.parse(fs.readFileSync('content/chat/questions.json', 'utf8'))
+  .sort((a, b) => b.updated.localeCompare(a.updated))
+  .slice(0, 6)
+  .map((q) => `- [${q.h1}](/ru/chat/q/${q.slug}/)`)
+  .join('\n')
+
 const HOME_FALLBACK_MD = `# Даниил Охлопков
 
 > AI-native аналитика, on-chain данные, Telegram и агентские workflow. Здесь свежие тексты про инструменты, эксперименты и рабочие схемы. Бэкграунд, опыт и ссылки — на странице [обо мне](/about/).
@@ -219,6 +226,14 @@ const HOME_FALLBACK_MD = `# Даниил Охлопков
 - [AI-инструменты для дизайнеров: design engineering, агенты и Figma-to-code](/ru/articles/ai-tools-for-designers-design-engineering-agents/)
 
 [Блог](/ru/blog/) · [Статьи](/ru/articles/)
+
+## Вопросы из чата @ohld_chat
+
+Что практики AI-агентов спрашивают в моём Telegram-чате и что отвечают по своему опыту: лимиты, подписки, Claude Code, Codex, MCP.
+
+${HOME_CHAT_MD}
+
+[Все вопросы](/ru/chat/)
 
 ## Что здесь читать
 

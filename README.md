@@ -8,9 +8,12 @@
 
 <!-- chat:start -->
 <!-- Генерирует scripts/chat/build.py --readme из content/chat/questions.json -->
+- [Верификация в Claude: кто проходит и с какими документами](https://okhlopkov.com/ru/chat/q/claude-verifikaciya/)
+- [Какую подписку выбрать: Claude, ChatGPT или Gemini](https://okhlopkov.com/ru/chat/q/kakuyu-podpisku-vybrat/)
+- [OpenCode: подписка Go за $10, модели и как использовать](https://okhlopkov.com/ru/chat/q/opencode/)
 - [GPT-6.3 Astra, Sol или Opus 5.5: Codex против Claude Code](https://okhlopkov.com/ru/chat/q/codex-vs-claude-code/)
 - [Китайские нейросети для кода: Kimi, DeepSeek и оплата из России](https://okhlopkov.com/ru/chat/q/kitayskie-nejroseti/)
-- [Google Antigravity и Gemini: отзывы, лимиты и ошибка доступа](https://okhlopkov.com/ru/chat/q/google-gemini/)
+- [Gemini 4 Neon и Antigravity: отзывы, лимиты и ошибка доступа](https://okhlopkov.com/ru/chat/q/google-gemini/)
 - [Лимиты Codex: banked reset, сбросы и общий лимит с ChatGPT](https://okhlopkov.com/ru/chat/q/codex-limits/)
 - [Скиллы Claude Code: какие советуют практики](https://okhlopkov.com/ru/chat/q/claude-code-skills/)
 - [Бан в Claude: за что блокируют и помогает ли апелляция](https://okhlopkov.com/ru/chat/q/claude-ban/)
