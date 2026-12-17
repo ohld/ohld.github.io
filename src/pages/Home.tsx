@@ -3,6 +3,7 @@ import { Footer } from '../components/Footer'
 import { absoluteUrl, SITE_DESCRIPTION } from '../site'
 import { useDocumentMeta } from '../useDocumentMeta'
 import { latestUniqueItems, russianArticleItems, russianBlogItems } from '../blog'
+import { latestChatQuestions } from '../generatedChatQuestions'
 
 const latestWritingItems = latestUniqueItems([...russianBlogItems, ...russianArticleItems], 6)
 
@@ -47,6 +48,31 @@ export function Home() {
               <ArticlePreviewCard article={article} imageLoading={index === 0 ? 'eager' : 'lazy'} key={article.path} />
             ))}
           </div>
+        </section>
+
+        <section className="home-section home-detail-section" aria-labelledby="home-chat">
+          <div className="home-section-heading">
+            <div>
+              <h2 id="home-chat">Вопросы из чата @ohld_chat</h2>
+            </div>
+            <div className="home-section-actions">
+              <a className="home-section-link" href="/ru/chat/">Все вопросы</a>
+            </div>
+          </div>
+          <p>
+            Что практики AI-агентов спрашивают в моём Telegram-чате и что
+            отвечают по своему опыту: лимиты, подписки, Claude Code, Codex,
+            MCP.
+          </p>
+          <ul className="home-card-list">
+            {latestChatQuestions.map((q) => (
+              <li key={q.slug}>
+                <a className="home-list-link" href={`/ru/chat/q/${q.slug}/`}>
+                  <span>{q.h1}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="home-section home-detail-section" aria-labelledby="home-guide">
