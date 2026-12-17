@@ -64,7 +64,7 @@ export function Home() {
             отвечают по своему опыту: лимиты, подписки, Claude Code, Codex,
             MCP.
           </p>
-          <ul className="home-card-list">
+          <ul className="home-detail-list">
             {latestChatQuestions.map((q) => (
               <li key={q.slug}>
                 <a className="home-list-link" href={`/ru/chat/q/${q.slug}/`}>
