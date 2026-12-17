@@ -16,7 +16,7 @@
 - [Gemini 4 Neon и Antigravity: отзывы, лимиты и ошибка доступа](https://okhlopkov.com/ru/chat/q/google-gemini/)
 - [Лимиты Codex: banked reset, сбросы и общий лимит с ChatGPT](https://okhlopkov.com/ru/chat/q/codex-limits/)
 - [Скиллы Claude Code: какие советуют практики](https://okhlopkov.com/ru/chat/q/claude-code-skills/)
-- [Бан в Claude: за что блокируют и помогает ли апелляция](https://okhlopkov.com/ru/chat/q/claude-ban/)
+- [Claude в России: за что банят и что делать, если заблокировали](https://okhlopkov.com/ru/chat/q/claude-ban/)
 - [LangGraph или готовый харнесс: как собрать оркестр AI-агентов](https://okhlopkov.com/ru/chat/q/agent-orchestration/)
 - [Память AI-агента: нужна ли и как перенести её из Codex в Claude](https://okhlopkov.com/ru/chat/q/agent-memory/)
 - [Дизайн сайта нейросетью без шаблонов: модели и скиллы](https://okhlopkov.com/ru/chat/q/ai-website-design/)
