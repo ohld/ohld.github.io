@@ -14,7 +14,7 @@
 - [Мой сетап Claude Code после 4 месяцев ежедневной работы](/claude-code-nastrojka-mcp-hooks-skills-2026/)
 - [Второй мозг: личный AI-ассистент с Obsidian и Claude Code](/vtoroj-mozg-ai-assistent-obsidian-claude-code/)
 - [Лучшие скиллы и MCP для Claude Code](/luchshie-skills-mcp-claude-code-agent-browser/)
-- [Compaction в Claude Code: как работает сжатие контекста](/claude-code-compaction-kak-rabotaet/)
+- [Как сжать контекст в Claude Code: /compact и что он теряет](/claude-code-compaction-kak-rabotaet/)
 - [Claude Code + Codex: двойное ревью AI-агентов](/claude-codex-dual-review/)
 - [Форум AI-агентов в Telegram-чате](/ai-agent-forum-telegram-chat-agenty/)
 

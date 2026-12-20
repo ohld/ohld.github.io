@@ -5,4 +5,4 @@ English tutorials and evergreen explainers about AI agents, automation, data wor
 ## English articles
 
 - [Web Scraping AI Agents: What Actually Works in 2026](/web-scraping-ai-agents-2026/)
-- [Claude Code Compaction: How Context Compression Works](/claude-code-compaction-explained/)
+- [Claude Code /compact vs New Session: What Compaction Loses](/claude-code-compaction-explained/)

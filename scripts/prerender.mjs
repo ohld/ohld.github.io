@@ -272,7 +272,7 @@ const EN_HOME_FALLBACK_MD = `# Daniil Okhlopkov
 
 ![My Claude Code setup](/assets/site/article-fallback.webp)
 
-- [Claude Code /compact: What It Does, What Survives](/claude-code-compaction-explained/)
+- [Claude Code /compact vs New Session: What Compaction Loses](/claude-code-compaction-explained/)
 - [Claude Code Setup 2026: MCP Servers, Hooks, Skills](/claude-code-setup-mcp-hooks-skills-2026/)
 - [Web Scraping AI Agents: What Actually Works in 2026](/web-scraping-ai-agents-2026/)
 - [My AI Dev Tools in 2026: What I Actually Use Daily](/ai-tools-setup-january-2026/)

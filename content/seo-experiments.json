@@ -8,12 +8,29 @@
     "started_at": "2026-06-18"
   },
   "/claude-code-compaction-explained/": {
-    "experiment_id": "seo_ctr_claude_compaction_direct_answers_2026_07_17",
+    "experiment_id": "seo_compaction_rescue_en_2026_12_20",
     "cluster_id": "claude_code_compaction",
     "language": "en",
     "page_type": "legacy_article",
-    "variant": "first_screen_three_direct_answers_v2",
-    "started_at": "2026-07-17"
+    "variant": "decision_table_measured_test_recovery_v3",
+    "started_at": "2026-12-20",
+    "hypothesis": "Official docs now answer what /compact does. A page built around compact vs new session, a measured loss test, 144 logged compactions and recovery steps should regain rankings where the docs have no answer.",
+    "baseline": {
+      "window": "2026-11-21..2026-12-18",
+      "scope": "page, Google web",
+      "clicks": 3,
+      "impressions": 1539,
+      "position": 18.5
+    },
+    "baseline_before_drop": {
+      "window": "2026-10-24..2026-11-20",
+      "clicks": 24,
+      "impressions": 9606,
+      "position": 6.6
+    },
+    "success": "2026-12-21..2027-01-14: at least 3000 impressions and average position 10 or better",
+    "confounder": "Google core update running since 2026-12-16; the page already rose to 129-156 impressions a day at position 8-10 on 2026-12-16..18, before this edit.",
+    "review_at": "2027-01-17"
   },
   "/web-scraping-ai-agents-2026/": {
     "experiment_id": "seo_ctr_web_scraping_ai_agents_2026_06_19",
@@ -116,5 +133,30 @@
       "position": 5.8
     },
     "review_after_28d": "2026-12-31"
+  },
+  "/claude-code-compaction-kak-rabotaet/": {
+    "experiment_id": "seo_compaction_rescue_ru_2026_12_20",
+    "cluster_id": "claude_code_compaction",
+    "language": "ru",
+    "page_type": "legacy_article",
+    "variant": "query_title_measured_test_current_settings_v1",
+    "started_at": "2026-12-20",
+    "hypothesis": "A title in the words people search, corrected settings and measured results should stop the decline and lift clicks.",
+    "baseline": {
+      "window": "2026-11-21..2026-12-18",
+      "scope": "page, Google web",
+      "clicks": 6,
+      "impressions": 828,
+      "position": 5.2
+    },
+    "baseline_before_drop": {
+      "window": "2026-10-24..2026-11-20",
+      "clicks": 13,
+      "impressions": 2042,
+      "position": 3.9
+    },
+    "success": "2026-12-21..2027-01-14: at least 1000 impressions and 8 clicks",
+    "confounder": "Google core update running since 2026-12-16. Replaces the 2026-10-30 title test before its 2026-12-27 gate; the November core update had already confounded that test.",
+    "review_at": "2027-01-17"
   }
 }
