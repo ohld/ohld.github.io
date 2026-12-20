@@ -142,28 +142,28 @@
   {
     "path": "/claude-code-compaction-explained/",
     "slug": "claude-code-compaction-explained",
-    "title": "Claude Code /compact: Context Compression, Compaction Prompts, What Survives",
-    "description": "How Claude Code /compact works: context compression, what survives compaction, prompt caching cost, PreCompact/PostCompact hooks, and practical recovery tips.",
+    "title": "Claude Code /compact vs New Session: What Compaction Loses",
+    "description": "/compact replaces your Claude Code chat with a summary. A test shows what it loses, 144 real compactions show how much it frees, plus how to recover.",
     "lang": "en",
     "publishedAt": "2026-03-31",
-    "updatedAt": "2026-11-08",
-    "readingTime": "11 min",
+    "updatedAt": "2026-12-20",
+    "readingTime": "7 min",
     "tags": [
-      "Telegram"
+      "Claude Code",
+      "AI Agents",
+      "Context Engineering"
     ],
     "heroImage": "/assets/articles/claude-code-compaction-explained/hero.webp"
   },
   {
     "path": "/claude-code-compaction-kak-rabotaet/",
     "slug": "claude-code-compaction-kak-rabotaet",
-    "title": "/compact в Claude Code: как работает сжатие контекста",
-    "seoTitle": "/compact в Claude Code: когда запускать и что теряется",
-    "seoDescription": "Как пользоваться /compact в Claude Code: когда сжимать контекст вручную, чем команда отличается от /clear и как сохранить важные правила в CLAUDE.md.",
-    "description": "Что делает /compact в Claude Code: как сжимается контекст, что переживает compaction, что теряется, когда запускать вручную и как страховаться через CLAUDE.md, skills и hooks.",
+    "title": "Как сжать контекст в Claude Code: /compact и что он теряет",
+    "description": "Команда /compact заменяет переписку сводкой. Что теряется, показал тест. Сколько места освобождается, видно по 144 реальным сжатиям. Плюс настройка автосжатия.",
     "lang": "ru",
     "publishedAt": "2026-03-31",
-    "updatedAt": "2026-06-05",
-    "readingTime": "10 мин",
+    "updatedAt": "2026-12-20",
+    "readingTime": "7 мин",
     "tags": [
       "Claude Code",
       "AI Agents",
