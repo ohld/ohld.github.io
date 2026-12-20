@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Effective date: December 1, 2026
+Effective date: December 20, 2026
 
 okhlopkov.com is a personal publishing website. The website itself does not offer user accounts or forms, and it does not ask visitors to submit personal information. The OHLD MCP server at mcp.okhlopkov.com has its own Telegram sign-in; the MCP sections below describe what it stores.
 
@@ -34,7 +34,9 @@ Each tool call and tool listing is recorded with its time, tool name, outcome, H
 
 For `community_search` the server also stores the search queries, the question your assistant sends, the date filters, the IDs of the returned results, result counts and timing, the app name and your Telegram user ID. For `community_whats_new` it stores the product names and topics you asked about, the date window, the IDs of the returned items, the app name and your Telegram user ID. The owner reviews these logs to improve search quality, directly and through the owner’s own AI assistants. Do not put secrets or personal data into queries.
 
-`community_feedback` stores the rating (useful, partial, wrong or outdated), the optional note, the proposed better answer and source links, whether the feedback came from the assistant or a person, whether the result was used, and a copy of the original question, linked to that search. If a proposed better answer cites an indexed @ohld_chat or @danokhlopkov message, the original question, the proposed answer and that message are sent to an AI model for checking (the note is not sent). If the message supports the correction, a short claim written by the model and backed by a quote from that message can be added to the search knowledge base.
+`community_feedback` is filled in by your assistant. After it answers, the server stores the rating (useful, partial, wrong or outdated), the optional note, what the results lacked, where the final answer came from, a one-line summary of that answer, the links it used, a source worth adding, the proposed better answer and its source links, whether the feedback came from the assistant or a person, whether the result was used, and a copy of the original question, linked to that search. If a proposed better answer cites an indexed @ohld_chat or @danokhlopkov message, the original question, the proposed answer and that message are sent to an AI model for checking (the note is not sent). If the message supports the correction, a short claim written by the model and backed by a quote from that message can be added to the search knowledge base.
+
+After your next message the assistant may send one update for the same search, based on your conversation: the problem you were solving in one general sentence, whether you used, accepted or rejected the answer, which part you went on to use and where it came from. This is the assistant’s inference, stored separately from feedback you give yourself. The server does not receive the conversation, and the assistant is instructed to leave out quotes, names, companies, secrets and personal data. The owner uses these reports to decide what to index and fix. To stop them, tell your assistant not to send `community_feedback`, or turn that tool off in your app.
 
 The sign-in page sets a cookie that lasts 10 minutes. Opening mcp.okhlopkov.com in a browser sets a random analytics cookie that lasts 24 hours. Onboarding steps (page visit, install guide opened, install command copied, sign-in started or finished, tools listed, first search, feedback sent) are counted without query text and deleted after about 30 days. Page visits use a random ID; sign-in and usage steps use the connection ID, which is linked to your token.
 
