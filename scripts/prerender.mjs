@@ -515,7 +515,7 @@ const ROUTES = [
     title: 'Privacy Policy — okhlopkov.com',
     description: 'Privacy policy for okhlopkov.com and the OHLD MCP server: analytics, Telegram sign-in, MCP search logs and data deletion.',
     lang: 'en',
-    updatedAt: '2026-12-01',
+    updatedAt: '2026-12-20',
     alternates: {
       en: `${SITE_URL}/privacy/`,
       'x-default': `${SITE_URL}/privacy/`,
