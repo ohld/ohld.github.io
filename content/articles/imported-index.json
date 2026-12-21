@@ -487,11 +487,11 @@
   {
     "path": "/how-to-get-a-telegram-channel-subscribers-list-in-python/",
     "slug": "how-to-get-a-telegram-channel-subscribers-list-in-python",
-    "title": "How to Get a Telegram Channel Subscribers List in Python",
-    "description": "Can you get a Telegram channel subscribers list with Python? Telethon/MTProto guide to admin limits, Bot API gaps, 200-result search and safe automation.",
+    "title": "Can a Telegram Channel Owner See Subscribers? Export the List in Python",
+    "description": "Only admins can see a Telegram channel's subscriber list. How an admin exports it with Python and Telethon, plus Bot API and MTProto limits.",
     "lang": "en",
     "publishedAt": "2023-08-25",
-    "updatedAt": "2026-11-08",
+    "updatedAt": "2026-12-21",
     "readingTime": "4 min",
     "tags": [
       "Parsing"

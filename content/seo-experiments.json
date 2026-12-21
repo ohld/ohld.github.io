@@ -158,5 +158,29 @@
     "success": "2026-12-21..2027-01-14: at least 1000 impressions and 8 clicks",
     "confounder": "Google core update running since 2026-12-16. Replaces the 2026-10-30 title test before its 2026-12-27 gate; the November core update had already confounded that test.",
     "review_at": "2027-01-17"
+  },
+  "/how-to-get-a-telegram-channel-subscribers-list-in-python/": {
+    "experiment_id": "seo_rescue_telegram_channel_subscribers_2026_12_21",
+    "cluster_id": "telegram_channel_subscribers",
+    "language": "en",
+    "page_type": "legacy_article",
+    "variant": "owner_question_title_direct_answer_v1",
+    "started_at": "2026-12-21",
+    "hypothesis": "Queries ask whether and how a channel owner sees subscribers (can telegram channel owner see subscribers, how to see subscribers on telegram channel), while the title and first paragraph answered only the Python export. A question title and a direct yes-only-admins answer with the API source should recover position and clicks lost since November.",
+    "baseline_28d": {
+      "window": "2026-11-21..2026-12-18",
+      "clicks": 4,
+      "impressions": 199,
+      "ctr": 0.0201,
+      "position": 14.8
+    },
+    "baseline_before_drop": {
+      "window": "2026-10-24..2026-11-20",
+      "clicks": 18,
+      "impressions": 716,
+      "position": 7.4
+    },
+    "confounder": "Google core update running since 2026-12-16; site-wide Google clicks fell from 174 to 86 in 28 days.",
+    "review_after_28d": "2027-01-18"
   }
 }
