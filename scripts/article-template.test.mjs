@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { articleEndingMarkdown, selectRelatedArticles } from '../src/articleEnding.mts'
+import { articleEndingHtml, articleEndingMarkdown, CHAT_NOTE_PATHS, selectRelatedArticles } from '../src/articleEnding.mts'
 import { headingId, withSectionLinks } from '../src/articleSections.mts'
 
 test('heading IDs use normalized Cyrillic and visible inline text', () => {
@@ -59,4 +59,14 @@ test('Bot Revolution mirror includes its authored links in the related selection
   assert.match(markdown, /^\n\n## Read next\n/)
   assert.match(markdown, /\]\(\/en\/articles\/hermes-agent-vps-telegram-setup\/\)/)
   assert.equal(markdown.match(/^- /gm)?.length, 3)
+})
+
+test('the chat note shows on its five trial articles, in HTML and Markdown, and nowhere else', () => {
+  assert.equal(CHAT_NOTE_PATHS.size, 5)
+  for (const path of CHAT_NOTE_PATHS) {
+    assert.match(articleEndingHtml(path), /class="article-ending-chat-note"/, path)
+    assert.match(articleEndingMarkdown(path), /## Про чат @ohld_chat/, path)
+  }
+  assert.doesNotMatch(articleEndingHtml('/ru/blog/bot-revolution/'), /article-ending-chat-note/)
+  assert.doesNotMatch(articleEndingMarkdown('/en/blog/bot-revolution/'), /ohld_chat/)
 })

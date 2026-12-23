@@ -86,6 +86,20 @@ const relatedLinkLabels: Record<string, string> = {
   '/ru/articles/ai-reels-seo-pipeline-telegram-claude-code/': 'Как собрать AI-рилзы из трендов Telegram',
 }
 
+// Trial set for the visible «about the chat» note: Russian articles on working with agents.
+export const CHAT_NOTE_PATHS = new Set([
+  '/ru/blog/ai-agents-s-chego-nachat/',
+  '/ru/blog/claude-code-vs-codex-perehod/',
+  '/ru/articles/hermes-agent-vs-openclaw/',
+  '/ru/articles/pamyat-hermes-codex/',
+  '/ru/articles/orca-t3-code-bb-multica-sravnenie/',
+])
+const chatNote = {
+  title: 'Про чат @ohld_chat',
+  body: 'Это русскоязычный Telegram-чат практиков AI-агентов: Claude Code, Codex, Cursor, MCP — что работает, что сломалось, куда уходят лимиты. Подойдёт тем, кто уже сам работает с агентами и хочет спрашивать и делиться опытом. Веду его я, вход по заявке с короткой анкетой.',
+  link: 'Подать заявку в @ohld_chat',
+}
+
 const copy = {
   ru: {
     about: '/about/',
@@ -117,6 +131,7 @@ function articleEnding(path: string) {
     text: copy[article.lang],
     related: selectRelatedArticles(article, articleInventory, topicHubs.hubs, authoredRecommendations[key])
       .map(({ path, title }) => ({ path, title: relatedLinkLabels[path] || title })),
+    note: CHAT_NOTE_PATHS.has(key) ? chatNote : undefined,
     ctaPrefix: key in authoredRecommendations ? 'bot_revolution' : 'article_footer',
   }
 }
@@ -124,8 +139,13 @@ function articleEnding(path: string) {
 export function articleEndingHtml(path: string) {
   const ending = articleEnding(path)
   if (!ending) return ''
-  const { text, related, ctaPrefix } = ending
-  return `<aside class="article-ending">
+  const { text, related, note, ctaPrefix } = ending
+  return `<aside class="article-ending">${note ? `
+    <div class="article-ending-chat-note">
+      <strong>${note.title}</strong>
+      <p>${note.body}</p>
+      <a href="${CHAT_JOIN_URL}" target="_blank" rel="noopener noreferrer" data-cta-id="article_note_chat">${note.link}</a>
+    </div>` : ''}
     <div class="article-ending-author">
       <img src="/assets/drafts/bot-revolution/telegram-cards/dan-channel-96.webp" alt="${text.author}" width="48" height="48" loading="lazy" />
       <div>
@@ -149,5 +169,7 @@ export function articleEndingMarkdown(path: string) {
   const ending = articleEnding(path)
   if (!ending) return ''
   const links = ending.related.map((item) => `- [${item.title.replace(/[\\\[\]]/g, '\\$&')}](${item.path})`)
-  return `\n\n## ${ending.text.related}\n\n${links.join('\n')}`
+  const { note } = ending
+  const chat = note ? `\n\n## ${note.title}\n\n${note.body}\n\n[${note.link}](${CHAT_JOIN_URL})` : ''
+  return `${chat}\n\n## ${ending.text.related}\n\n${links.join('\n')}`
 }

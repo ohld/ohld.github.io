@@ -2379,6 +2379,10 @@ html:has(#article-content :is(h2, h3):target) {
   line-height: 1.5;
 }
 
+.article-ending-chat-note p {
+  margin: 4px 0 8px;
+}
+
 .article-ending-author,
 .article-ending-telegram {
   display: flex;
