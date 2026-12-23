@@ -4,7 +4,7 @@ lang: ru
 title: Где дешевле купить Telegram Stars: боты, Split, Fragment и СБП
 description: Сравнил цены Telegram Stars у Split, StarsZakup, STARSEi, BuynStars и ботов: СБП, карты, крипта, рефки и риски. Срез на 3 июня 2026.
 publishedAt: 2026-06-03
-updatedAt: 2026-06-03
+updatedAt: 2026-12-23
 readingTime: 10 мин
 tags: Telegram Stars, Telegram, TON, Fragment, SEO
 coverImage: /assets/articles/gde-deshevle-kupit-telegram-stars/telegram-stars-cover.webp
@@ -20,7 +20,7 @@ reactions: 0
 
 Я полез сравнить, где реально дешевле купить Telegram Stars, и быстро понял: статья "топ ботов для звезд" без цен бесполезна. У всех красивые обещания, но важны четыре вещи: финальная цена за одну звезду, способ оплаты, размер аудитории бота и то, можно ли оплатить через СБП без лишней боли.
 
-Срез ниже - на 3 июня 2026. Я проверял экраны перед оплатой, Telegram Mini Apps, описания ботов, страницы с правилами/реферальными программами и ручные скриншоты. Часть ссылок в таблице реферальные: если покупать по ним, мне может что-то капнуть. На цену для вас это не должно влиять, но я помечаю это явно.
+Цены в рублях приведены на 3 июня 2026 года. Я проверял экраны перед оплатой, Telegram Mini Apps, описания ботов, страницы с правилами/реферальными программами и ручные скриншоты. Часть ссылок в таблице реферальные: если покупать по ним, мне может что-то капнуть. На цену для вас это не должно влиять, но я помечаю это явно.
 
 ## Короткий ответ
 
@@ -62,6 +62,7 @@ Telegram Stars - внутренняя валюта Telegram. Звезды нуж
 | [Starfall](https://t.me/starss?start=eyJyZWYiOiAxNzQzMTkzfQ) | 100 Stars = 153 ₽ | 1.530 | СБП, крипта, CryptoBot | [рефка](https://t.me/starss?start=eyJyZWYiOiAxNzQzMTkzfQ) | 451k активных пользователей, рефка 10% от прибыли навсегда |
 | [BuyStarsOfficial](https://t.me/BuyStarsOfficial_bot?start=49820636) | 50 Stars = 79 ₽ | 1.580 | СБП, крипта через Heleket | [рефка](https://t.me/BuyStarsOfficial_bot?start=49820636) | Рефка 3%, выплаты вручную |
 | [StarsBoost](https://t.me/kupit_zvezdyBot?start=w1WgefBsiTM4R4Pb7GLt9ENs) | 50 Stars = 84 ₽ | 1.680 | СБП, зарубежные карты, CryptoBot, Heleket | [рефка](https://t.me/kupit_zvezdyBot?start=w1WgefBsiTM4R4Pb7GLt9ENs) | Дороже, но много способов оплаты |
+| [Starsobot](https://t.me/starsobot_bot?start=49820636) | 100 Stars = 1,95 $ | — | СБП, карта, криптовалюта (включая TON) | [рефка](https://t.me/starsobot_bot?start=49820636) | Цена в меню на 23 декабря 2026 года. Сумму в рублях уточняйте перед оплатой |
 
 ## Полная сетка StarsZakup
 
