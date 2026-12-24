@@ -4,7 +4,7 @@ lang: ru
 title: Где дешевле купить Telegram Stars: боты, Split, Fragment и СБП
 description: Сравнил цены Telegram Stars у Split, StarsZakup, STARSEi, BuynStars и ботов: СБП, карты, крипта, рефки и риски. Срез на 3 июня 2026.
 publishedAt: 2026-06-03
-updatedAt: 2026-12-23
+updatedAt: 2026-12-24
 readingTime: 10 мин
 tags: Telegram Stars, Telegram, TON, Fragment, SEO
 coverImage: /assets/articles/gde-deshevle-kupit-telegram-stars/telegram-stars-cover.webp
@@ -36,15 +36,15 @@ Telegram Stars - внутренняя валюта Telegram. Звезды нуж
 
 ## Почему вообще есть реселлеры
 
-Логика простая. Внутри Telegram все должно сходиться к Stars. Но нам из СНГ часто трудно пройти KYC на Fragment, плюс надо завести TON-кошелек, завести туда крипту с биржи или через кросс-чейн мост типа Symbiosis, а потом оплатить через TON Blockchain. TON - не самый распространенный блокчейн даже среди людей, у которых уже есть крипта.
+Логика простая. Внутри Telegram все должно сходиться к Stars. Но нам из СНГ Fragment часто неудобен: надо завести TON-кошелек, завести туда крипту с биржи или через кросс-чейн мост типа Symbiosis, а потом оплатить через TON Blockchain. TON - не самый распространенный блокчейн даже среди людей, у которых уже есть крипта.
 
 Реселлеры закрывают этот UX. Они принимают удобные деньги: СБП, российские карты, зарубежные карты, CryptoBot, Heleket, TON, USDT, другую крипту. За это появляется наценка. Иногда маленькая, иногда прям неприятная.
 
 Если не считать покупку внутри самого Telegram, Fragment - официальный внешний способ купить Telegram Stars. Но из-за большого барьера появляются реселлеры, которые за скромную наценку позволяют купить Telegram Stars или Premium через СБП, карту или привычную крипту.
 
-По гайду TON, Fragment работает через подключенный TON-кошелек, а KYC обязателен для покупок и выводов, включая Stars/Premium/Gifts. Поэтому Fragment полезно держать в голове как официальный ориентир по цене, но для РФ/СНГ он не всегда самый удобный.
+Fragment работает через подключенный TON-кошелек, а платить там надо криптой Gram. Поэтому Fragment полезно держать в голове как официальный ориентир по цене, но для РФ/СНГ он не всегда самый удобный.
 
-Сорс: [TON: Fragment Explained](https://ton.org/en/fragment-explained).
+Сорс: [Fragment: How does Fragment work?](https://fragment.com/about).
 
 ## Где дешевле купить Telegram Stars: таблица
 
@@ -59,7 +59,7 @@ Telegram Stars - внутренняя валюта Telegram. Звезды нуж
 | [BuynStars](https://buyns.t.me/?start=ref-hpkxi1gf10t1) | 50 Stars = 69 ₽ | 1.380 | способы оплаты надо перепроверить | [рефка](https://buyns.t.me/?start=ref-hpkxi1gf10t1) | Цена лучше прошлой MiniApp-выборки, надо понять обычная ли это цена |
 | [stars_mint](https://t.me/stars_mint_bot?start=ref_49820636) | 50 Stars = 72.5 ₽ | 1.450 | QR/СБП, крипта, TON | [рефка](https://t.me/stars_mint_bot?start=ref_49820636) | Рефка до 65% от чистой прибыли, условия надо дочитать |
 | [StarLux](https://t.me/StarLuxShop_bot?start=ref-17032) | 75 Stars = 97.5 ₽ | 1.500 | CryptoBot +3%, xRocket +3%, CrystalPay +4%, СБП +9% | [рефка](https://t.me/StarLuxShop_bot?start=ref-17032) | Цена до комиссии пополнения |
-| [Starfall](https://t.me/starss?start=eyJyZWYiOiAxNzQzMTkzfQ) | 100 Stars = 153 ₽ | 1.530 | СБП, крипта, CryptoBot | [рефка](https://t.me/starss?start=eyJyZWYiOiAxNzQzMTkzfQ) | 451k активных пользователей, рефка 10% от прибыли навсегда |
+| [Starfall](https://t.me/starss?start=eyJyZWYiOiAxNzQzMTkzfQ) | 100 Stars = 153 ₽ | 1.530 | СБП, крипта, CryptoBot | [рефка](https://t.me/starss?start=eyJyZWYiOiAxNzQzMTkzfQ) | рефка 10% от прибыли навсегда |
 | [BuyStarsOfficial](https://t.me/BuyStarsOfficial_bot?start=49820636) | 50 Stars = 79 ₽ | 1.580 | СБП, крипта через Heleket | [рефка](https://t.me/BuyStarsOfficial_bot?start=49820636) | Рефка 3%, выплаты вручную |
 | [StarsBoost](https://t.me/kupit_zvezdyBot?start=w1WgefBsiTM4R4Pb7GLt9ENs) | 50 Stars = 84 ₽ | 1.680 | СБП, зарубежные карты, CryptoBot, Heleket | [рефка](https://t.me/kupit_zvezdyBot?start=w1WgefBsiTM4R4Pb7GLt9ENs) | Дороже, но много способов оплаты |
 | [Starsobot](https://t.me/starsobot_bot?start=49820636) | 100 Stars = 1,95 $ | — | СБП, карта, криптовалюта (включая TON) | [рефка](https://t.me/starsobot_bot?start=49820636) | Цена в меню на 23 декабря 2026 года. Сумму в рублях уточняйте перед оплатой |
@@ -88,7 +88,7 @@ Telegram в документации пишет, что пользователь
 - цена за одну звезду не улетает сильно выше рынка;
 - есть СБП или другой способ оплаты, который вам реально удобен.
 
-Поэтому мой короткий список сейчас такой: [StarsZakupBot](https://t.me/StarsZakupBot?start=ref_r_c0eb69b81a), [Split.tg](https://split.tg/?ref=UQCSQzpXbL5WxNzIbZS0l6LPGKm6qcgoP-oo6kPrPCXP7Sk2), [STARSEi](https://t.me/starseibot?start=r49820636), [BuynStars](https://buyns.t.me/?start=ref-hpkxi1gf10t1). [Starfall](https://t.me/starss?start=eyJyZWYiOiAxNzQzMTkzfQ) дороже, но у него самый сильный сигнал по активным пользователям из найденных ботов - 451k.
+Поэтому мой короткий список сейчас такой: [StarsZakupBot](https://t.me/StarsZakupBot?start=ref_r_c0eb69b81a), [Split.tg](https://split.tg/?ref=UQCSQzpXbL5WxNzIbZS0l6LPGKm6qcgoP-oo6kPrPCXP7Sk2), [STARSEi](https://t.me/starseibot?start=r49820636), [BuynStars](https://buyns.t.me/?start=ref-hpkxi1gf10t1). [Starfall](https://t.me/starss?start=eyJyZWYiOiAxNzQzMTkzfQ) дороже, но у него самый сильный сигнал по активным пользователям из найденных ботов.
 
 А вот идти в рандомный бот без понятного экрана оплаты я бы не стал, даже если цена выглядит вкусно. В этой теме лучше переплатить пару рублей, чем потом искать поддержку.
 
@@ -96,7 +96,7 @@ Telegram в документации пишет, что пользователь
 
 Некоторые продавцы Stars параллельно продают Telegram Premium и gifts: [StarsZakupBot](https://t.me/StarsZakupBot?start=ref_r_c0eb69b81a), [STARSEi](https://t.me/starseibot?start=r49820636), [BuynStars](https://buyns.t.me/?start=ref-hpkxi1gf10t1), [Split.tg](https://split.tg/?ref=UQCSQzpXbL5WxNzIbZS0l6LPGKm6qcgoP-oo6kPrPCXP7Sk2), [StarsBoost](https://t.me/kupit_zvezdyBot?start=w1WgefBsiTM4R4Pb7GLt9ENs). Это можно вынести в отдельную таблицу, потому что часть людей ищет не только "купить звезды телеграм", но и "как подарить тг премиум", "телеграм премиум за звезды", "подарки телеграм".
 
-По гайду TON, Premium через Fragment можно покупать/дарить через TON или Stars; там же указаны Star-пакеты для Premium gifts: 3 месяца - 1000 Stars, 6 месяцев - 1500 Stars, 12 месяцев - 2500 Stars.
+Premium через Fragment можно покупать/дарить за Gram, а внутри Telegram его можно подарить за Stars. Star-пакеты для Premium gifts: 3 месяца - 1000 Stars, 6 месяцев - 1500 Stars, 12 месяцев - 2500 Stars.
 
 ## FAQ
 
@@ -110,7 +110,7 @@ Telegram в документации пишет, что пользователь
 
 ### Fragment дешевле Telegram-ботов?
 
-Fragment - официальный внешний способ купить Telegram Stars, но для него нужен TON-кошелек, KYC и оплата через TON Blockchain. В этой статье я сравниваю не только "самую низкую теоретическую цену", а удобство оплаты: СБП, карты, CryptoBot, Heleket, TON и крипту.
+Fragment - официальный внешний способ купить Telegram Stars, но для него нужен TON-кошелек и оплата через TON Blockchain. В этой статье я сравниваю не только "самую низкую теоретическую цену", а удобство оплаты: СБП, карты, CryptoBot, Heleket, TON и крипту.
 
 ### Безопасно ли покупать Stars через бота?
 
@@ -118,7 +118,7 @@ Fragment - официальный внешний способ купить Teleg
 
 ### Можно ли купить Telegram Premium за Stars?
 
-Да, Premium связан со Stars и TON. В гайде TON по Fragment написано, что Premium можно покупать/дарить через Fragment, а некоторые реселлеры Stars также продают Premium и Telegram Gifts.
+Да, Premium связан со Stars и TON. На самом Fragment написано, что Premium можно покупать/дарить через Fragment, а некоторые реселлеры Stars также продают Premium и Telegram Gifts.
 
 ## Мой вывод
 

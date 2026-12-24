@@ -775,7 +775,7 @@ async function verifyImportedArticle({ path, title, seoTitle, seoDescription, la
     assert(html.includes('Telegram story viewer vs this Python/Telethon script'), `${path}: missing exact-query intent clarifier`)
     assert(html.includes('https://core.telegram.org/method/stories.readStories?ref=okhlopkov.com'), `${path}: missing official stories.readStories source`)
     assert(html.includes('https://telegram.org/tour/stories?ref=okhlopkov.com'), `${path}: missing official Telegram Stories source`)
-    assert(html.includes('"dateModified": "2026-08-15T00:00:00+03:00"'), `${path}: missing SEO refresh dateModified`)
+    assert(html.includes('"dateModified": "2026-12-24T00:00:00+03:00"'), `${path}: missing SEO refresh dateModified`)
   }
   if (verbose) console.log(`✓ imported article ${path}`)
 }

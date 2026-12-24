@@ -6,7 +6,7 @@
     "description": "Research into AI agents on Telegram: 183 bots with 44.3M combined MAU. BotFather doubled to 7.3M. Telegram is the default AI product interface.",
     "lang": "en",
     "publishedAt": "2026-03-31",
-    "updatedAt": "2026-05-25",
+    "updatedAt": "2026-12-24",
     "readingTime": "2 min",
     "tags": [
       "Telegram"
@@ -90,7 +90,7 @@
     "description": "Как я запустил AI-агента на VPS 24/7. Архитектура, Docker, Telegram-мост, система памяти и реальные расходы.",
     "lang": "ru",
     "publishedAt": "2026-03-31",
-    "updatedAt": "2026-05-25",
+    "updatedAt": "2026-12-24",
     "readingTime": "5 мин",
     "tags": [
       "Telegram"
@@ -118,7 +118,7 @@
     "description": "How I run an always-on AI agent on a Hetzner VPS. Architecture, Docker setup, Telegram bridge, memory system, and real costs.",
     "lang": "en",
     "publishedAt": "2026-03-31",
-    "updatedAt": "2026-08-08",
+    "updatedAt": "2026-12-24",
     "readingTime": "5 min",
     "tags": [
       "Telegram"
@@ -132,7 +132,7 @@
     "description": "How to build a Telegram MCP server for Claude Code with Telethon: tools, auth, session strings, async traps, security boundaries and production workflows.",
     "lang": "en",
     "publishedAt": "2026-03-31",
-    "updatedAt": "2026-11-17",
+    "updatedAt": "2026-12-24",
     "readingTime": "8 min",
     "tags": [
       "Telegram"
@@ -192,7 +192,7 @@
     "description": "Как сделать Telegram MCP Server на Python и Telethon. Читать и отправлять сообщения из Claude Code.",
     "lang": "ru",
     "publishedAt": "2026-03-31",
-    "updatedAt": "2026-05-25",
+    "updatedAt": "2026-12-24",
     "readingTime": "4 мин",
     "tags": [
       "Telegram"
@@ -206,7 +206,7 @@
     "description": "我每天怎么用Claude Code：MCP服务器、自定义Skills、Hooks、子代理。真实配置、真实花费。",
     "lang": "zh",
     "publishedAt": "2026-02-23",
-    "updatedAt": "2026-05-25",
+    "updatedAt": "2026-12-24",
     "readingTime": "8 min",
     "tags": [
       "Telegram"
@@ -220,7 +220,7 @@
     "description": "My practical Claude Code setup after four months of daily use: native install, CLAUDE.md, MCP servers, hooks, skills, subagents, and what I kept.",
     "lang": "en",
     "publishedAt": "2026-02-23",
-    "updatedAt": "2026-11-17",
+    "updatedAt": "2026-12-24",
     "readingTime": "14 min",
     "tags": [
       "Claude Code"
@@ -234,7 +234,7 @@
     "description": "Как я настроил Claude Code в 2026: MCP-серверы, hooks, skills, CLAUDE.md, субагенты, стоимость и реальные сценарии ежедневной работы.",
     "lang": "ru",
     "publishedAt": "2026-02-23",
-    "updatedAt": "2026-07-28",
+    "updatedAt": "2026-12-24",
     "readingTime": "9 мин",
     "tags": [
       "Telegram",
@@ -252,7 +252,7 @@
     "description": "Как я настраиваю двойное ревью Claude Code + Codex: что поставить, как подключить MCP, какой промпт добавить в CLAUDE.md и где этот флоу полезен.",
     "lang": "ru",
     "publishedAt": "2026-02-19",
-    "updatedAt": "2026-06-02",
+    "updatedAt": "2026-12-24",
     "readingTime": "5 мин",
     "tags": [
       "AI Agents",
@@ -325,7 +325,7 @@
     "description": "My workflow with Claude Code: plan mode, spec-driven development, and why AI agents replaced autocomplete. Real examples and costs.",
     "lang": "en",
     "publishedAt": "2026-02-01",
-    "updatedAt": "2026-05-26",
+    "updatedAt": "2026-12-24",
     "readingTime": "9 min",
     "tags": [
       "AI"
@@ -477,7 +477,7 @@
     "description": "",
     "lang": "en",
     "publishedAt": "2023-09-06",
-    "updatedAt": "2026-05-25",
+    "updatedAt": "2026-12-24",
     "readingTime": "6 min",
     "tags": [
       "Analytics"
@@ -491,7 +491,7 @@
     "description": "Only admins can see a Telegram channel's subscriber list. How an admin exports it with Python and Telethon, plus Bot API and MTProto limits.",
     "lang": "en",
     "publishedAt": "2023-08-25",
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-24",
     "readingTime": "4 min",
     "tags": [
       "Parsing"
@@ -505,7 +505,7 @@
     "description": "Use Python + Telethon to watch Telegram Stories from a user session: detect active stories, call ReadStoriesRequest, and understand viewer-list/rate-limit caveats.",
     "lang": "en",
     "publishedAt": "2023-08-25",
-    "updatedAt": "2026-08-15",
+    "updatedAt": "2026-12-24",
     "readingTime": "4 min",
     "tags": [
       "Telegram"
