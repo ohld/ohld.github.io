@@ -113,6 +113,19 @@ navigator.clipboard&&isSecureContext?navigator.clipboard.writeText(v).then(ok,fb
 var T=[].slice.call(document.querySelectorAll('[role=tab]'));T.forEach(function(t,i){t.onclick=function(){T.forEach(function(u){var s=u===t;u.setAttribute('aria-selected',s);u.tabIndex=s?0:-1;document.getElementById(u.getAttribute('aria-controls')).hidden=!s})};
 t.onkeydown=function(e){var d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(d){var n=T[(i+d+T.length)%T.length];n.focus();n.click()}}});
 </script>
+<script>
+// Connection steps go to mcp.okhlopkov.com: its cookie links this visit to the sign-in page. text/plain keeps the request free of a CORS preflight.
+(function(){var C={cc:'claude-code',cx:'codex',cu:'cursor',ca:'claude',gp:'chatgpt'},q=new URLSearchParams(location.search),u=q.get('utm_source'),r=null;
+try{r=new URL(document.referrer)}catch(e){}
+function send(o){fetch('https://mcp.okhlopkov.com/events',{method:'POST',mode:'no-cors',credentials:'include',keepalive:true,body:JSON.stringify(o)}).catch(function(){})}
+function goal(n,l){window.ym&&ym(46266270,'reachGoal',n,{label:l});window.gtag&&gtag('event',n,{label:l})}
+function client(id){return id==='url'||id==='prompt'?id:C[id.slice(2)]}
+send({event:'landing_view',source:(u?u+(q.get('utm_campaign')?'/'+q.get('utm_campaign'):''):!r?'direct':r.host===location.host?'site'+r.pathname:r.hostname).slice(0,60)});
+document.querySelectorAll('[role=tab]').forEach(function(t){t.addEventListener('click',function(){send({event:'install_guide_opened',client:client(t.id)});goal('mcp_tab_open',client(t.id))})});
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){send({event:'install_copy',client:client(b.dataset.copy)})})});
+document.addEventListener('copy',function(){var n=getSelection().anchorNode,e=n&&(n.closest?n:n.parentElement);e=e&&e.closest('#url,[role=tabpanel]');if(e){send({event:'install_copy',client:client(e.id)});goal('mcp_command_copy',client(e.id)+'-manual')}});
+})();
+</script>
 <script src="/assets/chat/photo.js" defer></script>
 </body>
 </html>
