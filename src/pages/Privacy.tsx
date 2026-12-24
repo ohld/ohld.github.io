@@ -6,7 +6,7 @@ import { useDocumentMeta } from '../useDocumentMeta'
 export function Privacy() {
   useDocumentMeta({
     title: 'Privacy Policy — okhlopkov.com',
-    description: 'Privacy policy for okhlopkov.com and the OHLD MCP server: analytics, Telegram sign-in, MCP search logs and data deletion.',
+    description: 'Privacy policy for okhlopkov.com, the OHLD MCP server and @fiztehbot: analytics, Telegram sign-in, search logs, remembered facts and data deletion.',
     canonical: absoluteUrl('/privacy/'),
     lang: 'en',
   })
@@ -16,7 +16,7 @@ export function Privacy() {
       <div className="subpage-header">
         <BackButton />
         <h1 className="subpage-title">Privacy Policy</h1>
-        <p className="subpage-subtitle">Effective date: December 20, 2026</p>
+        <p className="subpage-subtitle">Effective date: December 24, 2026</p>
       </div>
 
       <div className="info-card">
@@ -138,6 +138,18 @@ export function Privacy() {
 
       <div className="info-card">
         <p>The service sets no fixed retention period for your account record, access-token records, request logs, search logs, feedback and app registrations: they are kept while the service runs, until you ask to delete them. To delete them, message the owner via Telegram at <a href="https://t.me/+klIZiMe4w30zZTgy" target="_blank" rel="noopener noreferrer">@danokhlopkov</a> with your Telegram username; the owner deletes them manually. Use the same contact to ask for removal of your messages from the search index. MCP data is not sold or used for advertising.</p>
+      </div>
+
+      <div className="section-label">
+        <span>Telegram Bot @fiztehbot</span>
+        <div className="section-label-line" />
+      </div>
+
+      <div className="info-card">
+        <p>The Telegram bot @fiztehbot answers questions about AI tools in private chats and in groups. For each question it stores the text, its answer, the time, your Telegram user ID and the chat. The owner reviews them, directly and through the owner’s own AI assistants, to improve the answers.</p>
+        <p>The bot also keeps short facts you state about yourself, each with the date you said it: AI models and apps you use, subscription or budget, what you are building, your work, country, devices, experience and how you want to be answered. They come from the @ohld_chat join form you submitted and from your own messages to the bot, which are checked about once an hour. The bot uses the newer statement instead of the older one; the older one stays stored until you ask the bot to forget you. When reading your messages, the bot is instructed not to record names, contacts, passwords, health, politics or religion; free-text answers in the form about models, apps and goals are saved as you wrote them.</p>
+        <p>Facts are used only in your private chat with the bot, never in group answers. Ask the bot what it knows about you to see them. Ask it to forget you to delete them: the bot then ignores everything you said before that moment and in the next 10 minutes when it personalises answers. Send /new to clear the current conversation as well. Stored questions and answers are kept until you ask the owner to delete them.</p>
+        <p>Questions are processed by an AI model that writes the answer (DeepSeek at the moment) and by a Google Gemini model behind an LLM API gateway that ranks search results and extracts the facts. Search terms made from your question may go to web search and to xAI’s Grok, which searches X. Your Telegram user ID and username are not added to the text sent to the Gemini model. The data is stored on Hetzner servers in Germany. It is not sold or used for advertising.</p>
       </div>
 
       <div className="section-label">
