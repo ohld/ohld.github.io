@@ -30,7 +30,7 @@ export function Home() {
         </p>
       </header>
 
-      <main className="home-latest" aria-label="Свежие материалы">
+      <main className="home-latest">
         <section className="home-latest-section" aria-label="Свежие материалы">
           {latestWritingItems.map((article, index) => (
             <ArticlePreviewCard

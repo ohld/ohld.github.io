@@ -537,6 +537,7 @@ button:focus-visible,
   font-size: 18px;
   line-height: 1.25;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .article-preview-card p {
@@ -1929,6 +1930,14 @@ html, body {
 .px-24 { padding-left: 24px; padding-right: 24px; }
 
 /* Responsive — mobile-first base above; widen for browser viewports */
+@media (max-width: 374px) {
+  .site-header { gap: 8px; }
+  .site-header-brand { font-size: 13px; }
+  .site-header-actions { gap: 0; }
+  .site-header-actions .language-switcher a { min-width: 36px; }
+  .site-header-cta { padding: 0 8px; font-size: 12px; }
+}
+
 @media (min-width: 480px) {
   .page-header { padding: 32px 0 0; }
   .subpage-header { padding: 28px 0 22px; }

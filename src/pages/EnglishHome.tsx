@@ -29,7 +29,7 @@ export function EnglishHome() {
         </p>
       </header>
 
-      <main className="home-latest" aria-label="Latest writing">
+      <main className="home-latest">
         <section className="home-latest-section" aria-label="Latest writing">
           {latestWritingItems.map((article, index) => (
             <ArticlePreviewCard
