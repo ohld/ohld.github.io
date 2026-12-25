@@ -34,7 +34,7 @@ function archiveItems() {
       title: item.title,
       publishedAt: item.publishedAt,
       topicSlug: topic?.slug || 'other',
-      topicLabel: topic?.label || 'Other',
+      topicLabel: topic?.label || (archiveLangForPath(item.path) === 'ru' ? 'Другое' : 'Other'),
       year: item.publishedAt.slice(0, 4) || 'No date',
     }
   })
@@ -97,14 +97,11 @@ export function Archive() {
       <div className="subpage-header">
         <BackButton />
         <h1 className="subpage-title">Архив материалов</h1>
-        <p className="subpage-subtitle">
-          Полная карта сайта: язык, тема, год. Без промо, просто быстрые входы в тексты.
-        </p>
       </div>
 
       <main className="blog-article" aria-label="Архив материалов">
         <p>
-          <a href="/karta-postov-telegram/">Открыть карту моих 1 556 постов в Telegram →</a>
+          <a href="/karta-postov-telegram/">Открыть карту моих 1 556 постов в Telegram</a>
         </p>
         {groups.map((langGroup) => (
           <section key={langGroup.lang}>
@@ -118,8 +115,8 @@ export function Archive() {
                 </h3>
                 {topicGroup.years.map((yearGroup) => (
                   <div key={`${langGroup.lang}-${topicGroup.topicSlug}-${yearGroup.year}`}>
-                    <p className="page-header-mono">{yearGroup.year}</p>
-                    <ul>
+                    <p className="archive-year">{yearGroup.year}</p>
+                    <ul className="home-links">
                       {yearGroup.items.map((item) => (
                         <li key={item.path}>
                           <a href={item.path}>{item.title}</a>

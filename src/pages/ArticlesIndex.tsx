@@ -1,6 +1,7 @@
 import { BackButton } from '../components/BackButton'
 import { ArticlePreviewCard } from '../components/ArticlePreviewCard'
 import { Footer } from '../components/Footer'
+import { TopicNav } from '../components/TopicNav'
 import { russianArticleItems } from '../blog'
 import { absoluteUrl } from '../site'
 import { useDocumentMeta } from '../useDocumentMeta'
@@ -23,9 +24,7 @@ export function ArticlesIndex() {
       <div className="subpage-header">
         <BackButton />
         <h1 className="subpage-title">Статьи</h1>
-        <p className="subpage-subtitle">
-          Туториалы, сравнения и практические разборы: источники, таблицы, промпты, видео и обновления по живым рабочим сценариям.
-        </p>
+        <TopicNav />
       </div>
 
       <main className="blog-list blog-preview-grid" aria-label="Статьи">

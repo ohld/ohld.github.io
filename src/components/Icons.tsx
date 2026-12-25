@@ -6,14 +6,6 @@ interface IconProps {
   style?: React.CSSProperties
 }
 
-export function ArrowRightIcon({ size = 20, style }: IconProps) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" style={style}>
-      <path d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z" />
-    </svg>
-  )
-}
-
 export function ArrowRightUpIcon({ size = 20, style }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" style={style}>

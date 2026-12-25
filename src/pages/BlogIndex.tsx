@@ -1,6 +1,7 @@
 import { BackButton } from '../components/BackButton'
 import { ArticlePreviewCard } from '../components/ArticlePreviewCard'
 import { Footer } from '../components/Footer'
+import { TopicNav } from '../components/TopicNav'
 import { russianBlogItems } from '../blog'
 import { absoluteUrl } from '../site'
 import { useDocumentMeta } from '../useDocumentMeta'
@@ -23,9 +24,7 @@ export function BlogIndex() {
       <div className="subpage-header">
         <BackButton />
         <h1 className="subpage-title">Блог</h1>
-        <p className="subpage-subtitle">
-          Мои записи и рабочие заметки про AI-агентов, инструменты, контекст и рабочие флоу.
-        </p>
+        <TopicNav />
       </div>
 
       <main className="blog-list blog-preview-grid" aria-label="Статьи блога">

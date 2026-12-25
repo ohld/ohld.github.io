@@ -1,7 +1,8 @@
 import { Navigate, useParams } from 'react-router-dom'
 import { BackButton } from '../components/BackButton'
-import { BlogCard } from '../components/BlogCard'
+import { ArticlePreviewCard } from '../components/ArticlePreviewCard'
 import { Footer } from '../components/Footer'
+import { TopicNav } from '../components/TopicNav'
 import { absoluteUrl } from '../site'
 import { getTopic, getTopicItems, isTopicIndexable, topicPath } from '../topics'
 import { useDocumentMeta } from '../useDocumentMeta'
@@ -26,38 +27,31 @@ export function TopicPage() {
     robots: indexable ? 'index, follow' : 'noindex, follow',
   })
 
+  // A featured link that only repeats a card below is dropped.
+  const extraLinks = (topic.featuredLinks || []).filter((link) => !items.some((item) => item.path === link.href))
+
   return (
     <div className="page">
       <div className="subpage-header">
         <BackButton />
         <h1 className="subpage-title">{topic.title}</h1>
-        <p className="subpage-subtitle">{topic.description}</p>
+        <TopicNav current={topic.slug} />
       </div>
 
-      {Boolean(topic.featuredLinks?.length) && (
-        <nav className="topic-featured-links" aria-label={`Связанные материалы по теме ${topic.title}`}>
-          {topic.featuredLinks?.map((link) => (
-            <a className="topic-featured-link" href={link.href} key={link.href}>
-              <span>{link.label}</span>
-              <small>{link.description}</small>
-            </a>
+      {extraLinks.length > 0 && (
+        <ul className="home-links topic-extra-links" aria-label={`Связанные материалы по теме ${topic.title}`}>
+          {extraLinks.map((link) => (
+            <li key={link.href}><a href={link.href}>{link.label}</a></li>
           ))}
-        </nav>
+        </ul>
       )}
 
-      <main className="blog-list" aria-label={`Материалы по теме ${topic.title}`}>
+      <main className="blog-list blog-preview-grid" aria-label={`Материалы по теме ${topic.title}`}>
         {!items.length && (
-          <article className="blog-card blog-card-no-thumb">
-            <a className="blog-card-hitarea" href="/ru/articles/" aria-label="Статьи и туториалы" />
-            <div className="blog-card-body">
-              <h2>Статьи и туториалы</h2>
-              <p>Пока здесь нет плотной подборки. Ближайшие материалы лежат в общем разделе статей.</p>
-              <span className="blog-card-link">Открыть</span>
-            </div>
-          </article>
+          <p>Пока здесь нет подборки. Смотрите <a href="/ru/articles/">все статьи</a>.</p>
         )}
         {items.map((item) => (
-          <BlogCard article={item} ctaLabel="Читать" key={item.path} />
+          <ArticlePreviewCard article={item} key={item.path} />
         ))}
       </main>
 
