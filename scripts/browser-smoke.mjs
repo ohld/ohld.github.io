@@ -42,8 +42,8 @@ const viewports = [
 ]
 
 const clickChecks = [
-  { start: '/ru/blog/', selector: '.article-preview-hitarea, .blog-card-hitarea', label: 'blog first card', expectedHref: '/karta-postov-telegram/', expectedThumbnail: '/assets/blog/karta-postov-telegram/telegram-posts-map-cover-20260720.webp' },
-  { start: '/en/blog/', selector: '.article-preview-hitarea, .blog-card-hitarea', label: 'en blog first card' },
+  { start: '/ru/blog/', selector: '.article-preview-hitarea', label: 'blog first card', expectedHref: '/karta-postov-telegram/', expectedThumbnail: '/assets/blog/karta-postov-telegram/telegram-posts-map-cover-20260720.webp' },
+  { start: '/en/blog/', selector: '.article-preview-hitarea', label: 'en blog first card' },
   { start: '/', selector: '.home-latest-section .article-preview-hitarea', label: 'home latest card' },
   { start: '/en/', selector: '.home-latest-section .article-preview-hitarea', label: 'en home latest card' },
   { start: '/ru/articles/hermes-agent-vps-telegram-ustanovka/', selector: '.language-switcher a[href="/en/articles/hermes-agent-vps-telegram-setup/"]', label: 'Hermes article RU to EN', expectedHref: '/en/articles/hermes-agent-vps-telegram-setup/' },
@@ -188,7 +188,7 @@ async function main() {
       }, { timeout: 4000 }).catch(() => {})
       const checkCardImages = thumbnailRoutes.has(canonicalPath(route))
       if (checkCardImages) {
-        await forceLoadImages(page, '.article-preview-thumb, .blog-card-thumb')
+        await forceLoadImages(page, '.article-preview-thumb')
       }
       await forceLoadImages(page, '.article-hero-image img, .bot-revolution-art img')
       await page.waitForTimeout(100)
@@ -201,7 +201,7 @@ async function main() {
         const main = document.querySelector('main') || document.querySelector('article')
         const headerBox = header?.getBoundingClientRect()
         const mainBox = main?.getBoundingClientRect()
-        const thumbnails = [...document.querySelectorAll('.article-preview-thumb, .blog-card-thumb')]
+        const thumbnails = [...document.querySelectorAll('.article-preview-thumb')]
         const heroImages = [...document.querySelectorAll('.article-hero-image img')]
         const botRevolutionImages = [...document.querySelectorAll('.bot-revolution-art img')]
         const botRevolutionTransfers = performance.getEntriesByType('resource')
@@ -222,7 +222,7 @@ async function main() {
           headerLinks: Array.from(header?.querySelectorAll('a') || []).map((link) => link.getAttribute('href') || ''),
           overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
           headerMainOverlap: Boolean(headerBox && mainBox && headerBox.bottom > mainBox.top + 4),
-          cardCount: document.querySelectorAll('.article-preview-card, .blog-card').length,
+          cardCount: document.querySelectorAll('.article-preview-card').length,
           thumbnailCount: thumbnails.length,
           brokenThumbnails: thumbnails.filter((img) => !img.currentSrc || img.naturalWidth <= 0 || img.naturalHeight <= 0).length,
           homeLatestCount: homeLatestHrefs.length,
@@ -250,7 +250,7 @@ async function main() {
       await page.goto(`${baseUrl}${check.start}`, { waitUntil: 'domcontentloaded', timeout: 15000 })
       const link = page.locator(check.selector).first()
       const href = await link.getAttribute('href')
-      const thumbnail = await link.evaluate((element) => element.closest('.article-preview-card, .blog-card')?.querySelector('img')?.getAttribute('src') || '')
+      const thumbnail = await link.evaluate((element) => element.closest('.article-preview-card')?.querySelector('img')?.getAttribute('src') || '')
       await link.click()
       await page.waitForLoadState('domcontentloaded', { timeout: 15000 }).catch(() => {})
       await page.waitForFunction(() => {

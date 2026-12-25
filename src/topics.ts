@@ -15,7 +15,6 @@ export interface TopicDefinition {
   featuredLinks?: Array<{
     href: string
     label: string
-    description: string
   }>
 }
 

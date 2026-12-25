@@ -660,12 +660,24 @@ function articleRoutesMarkdown(routes) {
     .join('\n')
 }
 
-function collectionMarkdown({ items, archiveLabel = 'Полный архив' }) {
-  return `## Материалы
+function topicLinksMarkdown({ lang = 'ru', exceptSlug } = {}) {
+  return TOPIC_HUBS
+    .filter((topic) => topic.slug !== exceptSlug && isTopicIndexable(topic))
+    .map((topic) => `[${(lang === 'en' && topic.enLabel) || topic.label}](/topics/${topic.slug}/)`)
+    .join(' · ')
+}
+
+function collectionMarkdown({ items, lang = 'ru' }) {
+  const en = lang === 'en'
+  return `## ${en ? 'Articles' : 'Материалы'}
 
 ${articleRoutesMarkdown(items)}
 
-[${archiveLabel}](/archive/)`
+## ${en ? 'Topics' : 'Темы'}
+
+${topicLinksMarkdown({ lang })}
+
+[${en ? 'Full archive' : 'Полный архив'}](/archive/)`
 }
 
 function topicMarkdown(topic) {
@@ -673,11 +685,6 @@ function topicMarkdown(topic) {
   const itemPaths = new Set(items.map(routePathname))
   const extraLinks = (topic.featuredLinks || []).filter((link) => !itemPaths.has(link.href))
   const extraMarkdown = extraLinks.map((link) => `- [${link.label}](${link.href})\n`).join('')
-  const relatedTopics = TOPIC_HUBS
-    .filter((candidate) => candidate.slug !== topic.slug && isTopicIndexable(candidate))
-    .slice(0, 10)
-    .map((candidate) => `[${candidate.label}](/topics/${candidate.slug}/)`)
-    .join(' · ')
 
   return `${extraMarkdown}
 ## Материалы
@@ -686,7 +693,7 @@ ${articleRoutesMarkdown(items)}
 
 ## Смежные темы
 
-${relatedTopics || '[Архив](/archive/)' }
+${topicLinksMarkdown({ exceptSlug: topic.slug }) || '[Архив](/archive/)'}
 `
 }
 
@@ -761,11 +768,11 @@ function assignCollectionFallbackMarkdown() {
     })],
     ['en-blog', collectionMarkdown({
       items: enBlog.length ? enBlog : latestEn,
-      archiveLabel: 'Full archive',
+      lang: 'en',
     })],
     ['en-articles', collectionMarkdown({
       items: enArticles,
-      archiveLabel: 'Full archive',
+      lang: 'en',
     })],
   ])
 
