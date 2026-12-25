@@ -1,9 +1,11 @@
+import { use } from 'react'
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { ArticleLayout } from '../components/ArticleLayout'
 import { articlePath, getBlogArticle } from '../blog'
-import { getGeneratedArticlePost } from '../generatedBlogPosts'
+import { generatedArticleMeta } from '../generatedBlogMetadata'
 import { importedArticleAlternates } from '../importedArticles'
 import { markdownToHtml } from '../markdown'
+import { loadPostBody } from '../postBody'
 import { markdownToPlainText } from '../structuredData'
 
 const designAgentPrompt = `Ты помогаешь сделать frontend экран не похожим на AI-slop.
@@ -24,13 +26,14 @@ const designAgentPrompt = `Ты помогаешь сделать frontend эк�
 export function BlogArticle() {
   const { slug } = useParams()
   const location = useLocation()
-  const generatedArticle = getGeneratedArticlePost(slug)
+  const generatedArticle = generatedArticleMeta.find((post) => post.slug === slug)
   const article = getBlogArticle(slug)
 
   if (generatedArticle) {
     const canonical = articlePath(generatedArticle.slug, generatedArticle.lang)
     const currentPath = location.pathname.endsWith('/') ? location.pathname : `${location.pathname}/`
     if (currentPath !== canonical) return <Navigate to={canonical} replace />
+    const body = use(loadPostBody(canonical))
 
     return (
       <ArticleLayout
@@ -49,8 +52,8 @@ export function BlogArticle() {
         heroAlt={generatedArticle.coverAlt}
         tags={generatedArticle.tags}
         section={generatedArticle.lang === 'en' ? 'Articles' : 'Статьи'}
-        bodyText={markdownToPlainText(generatedArticle.body)}
-        bodyHtml={markdownToHtml(generatedArticle.body)}
+        bodyText={markdownToPlainText(body)}
+        bodyHtml={markdownToHtml(body)}
         alternates={importedArticleAlternates(canonical) || {
           [generatedArticle.lang]: canonical,
           'x-default': canonical,

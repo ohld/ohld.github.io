@@ -19,7 +19,7 @@ function fixture(t) {
   write('content/articles/imported-index.json', '[]')
   write('scripts/prerender.mjs', "const ROUTES = [{ path: '/' }]\n")
   write('content/blog-posts/first.md', post({}))
-  write('src/generatedBlogPosts.ts', "import old from '../content/blog-posts/first.md?raw'\n\nconst sources = [old]\nconst articleSources = []\nexport const all = [...sources, ...articleSources]\n")
+  write('src/generatedBlogPosts.ts', '')
   write('src/generatedBlogMetadata.ts', "const generatedBlogPostMeta = [{ slug: 'first', lang: 'ru', title: 'Stale', thumbnailImage: '/assets/card.webp' }]\nconst generatedArticlePostMeta = []\nexport const all = [generatedBlogPostMeta, generatedArticlePostMeta]\n")
   return { root, write, read }
 }
@@ -34,7 +34,11 @@ test('a new EN post and a new RU article are registered; rerun changes nothing',
   assert.equal(result.warnings.length, 2)
 
   const runtime = read('src/generatedBlogPosts.ts')
-  assert.match(runtime, /^import blogFirstEn from '\.\.\/content\/blog-posts\/first-en\.md\?raw'\nimport blogFirst from .*\nimport articleGuide from '\.\.\/content\/seo-articles\/guide\.md\?raw'\n\nconst sources = \[\n {2}blogFirstEn,\n {2}blogFirst,\n\]\nconst articleSources = \[\n {2}articleGuide,\n\]\nexport/)
+  assert.deepEqual([...runtime.matchAll(/^ {2}'([^']+)': \(\) => import\('([^']+)'\),$/gm)].map(([, route, file]) => [route, file]), [
+    ['/en/blog/first/', '../content/blog-posts/first-en.md?raw'],
+    ['/ru/blog/first/', '../content/blog-posts/first.md?raw'],
+    ['/ru/articles/guide/', '../content/seo-articles/guide.md?raw'],
+  ])
   const metadata = read('src/generatedBlogMetadata.ts')
   assert.match(metadata, /title: 'Dan\\'s first post',/)
   assert.match(metadata, /title: 'Первый пост',\n {4}description: 'Описание.',\n {4}publishedAt: '2026-01-01',\n {4}updatedAt: '2026-01-02',\n {4}lang: 'ru',\n {4}readingTime: '3 мин',\n {4}tags: \['Codex', 'Claude Code'\],\n {4}thumbnailImage: '\/assets\/card.webp',/)
@@ -114,18 +118,12 @@ test('draft updater stays consistent with generated cards', (t) => {
   for (const [file, text] of Object.entries(generateRegistries(root))) assert.equal(read(file), text)
 })
 
-test('explicit language, public cover paths and import identities are enforced', (t) => {
+test('explicit language and public cover paths are enforced', (t) => {
   const { root, write, read } = fixture(t)
   write('content/blog-posts/first.md', post({}).replace('lang: ru\n', ''))
   assert.throws(() => publish(root, 'content/blog-posts/first.md'), /Explicit lang/)
   write('content/blog-posts/first.md', post({ coverImage: '/../package.json', coverAlt: 'Cover' }))
   assert.throws(() => publish(root, 'content/blog-posts/first.md'), /canonical root-relative/)
-  write('content/blog-posts/first.md', post({}))
-  write('content/blog-posts/a1.md', post({ slug: 'a1', primaryKeyword: 'one' }))
-  write('content/blog-posts/a-1.md', post({ slug: 'a-1', primaryKeyword: 'two' }))
-  const before = read('src/generatedBlogPosts.ts')
-  assert.throws(() => publish(root, 'content/blog-posts/first.md'), /duplicate import binding/)
-  assert.equal(read('src/generatedBlogPosts.ts'), before)
 })
 
 test('full generation cannot silently register an invalid second draft', (t) => {
