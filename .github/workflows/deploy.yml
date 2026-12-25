@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
@@ -31,13 +31,19 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run preflight:pages
+      # The full preflight already passed on the pull request. migration:map stays because
+      # verify:dist checks the sitemap against it and a new article may not have committed it.
+      - run: npm run build:pages && npm run migration:map && SITE_URL=https://okhlopkov.com npm run verify:dist
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+      - name: Save the live sitemap
+        run: |
+          curl -fsS --retry 2 -o "$RUNNER_TEMP/previous-sitemap.xml" https://okhlopkov.com/sitemap.xml ||
+            { rm -f "$RUNNER_TEMP/previous-sitemap.xml"; echo "::warning::Live sitemap not fetched"; }
       - id: deployment
         uses: actions/deploy-pages@v5
       - name: Notify IndexNow
         continue-on-error: true
-        run: npm run indexnow:submit
+        run: npm run indexnow:submit -- "$RUNNER_TEMP/previous-sitemap.xml"

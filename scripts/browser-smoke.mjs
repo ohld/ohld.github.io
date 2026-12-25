@@ -42,7 +42,7 @@ const viewports = [
 ]
 
 const clickChecks = [
-  { start: '/ru/blog/', selector: '.article-preview-hitarea', label: 'blog first card', expectedHref: '/karta-postov-telegram/', expectedThumbnail: '/assets/blog/karta-postov-telegram/telegram-posts-map-cover-20260720.webp' },
+  { start: '/ru/blog/', selector: '.article-preview-hitarea', label: 'blog first card' },
   { start: '/en/blog/', selector: '.article-preview-hitarea', label: 'en blog first card' },
   { start: '/', selector: '.home-latest-section .article-preview-hitarea', label: 'home latest card' },
   { start: '/en/', selector: '.home-latest-section .article-preview-hitarea', label: 'en home latest card' },

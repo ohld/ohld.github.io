@@ -1,13 +1,16 @@
-import legacyRedirects from '../content/articles/legacy-redirects.json'
-import topicHubConfig from '../content/topic-hubs.json'
-import type { BlogListItem } from './blog'
-import { englishArticleItems, englishBlogItems, russianArticleItems, russianBlogItems } from './blog'
-import { getImportedArticles } from './importedArticles'
+import legacyRedirects from '../content/articles/legacy-redirects.json' with { type: 'json' }
+import topicHubConfig from '../content/topic-hubs.json' with { type: 'json' }
+import type { BlogListItem } from './blog.ts'
+import { englishArticleItems, englishBlogItems, russianArticleItems, russianBlogItems } from './blog.ts'
+import { getImportedArticles, importedArticleToListItem } from './importedArticles.ts'
 
 export interface TopicDefinition {
   slug: string
   label: string
   enLabel?: string
+  // Set only where the home page words the topic differently from its title or label.
+  homeLabel?: string
+  homeEnLabel?: string
   title: string
   description: string
   aliases: string[]
@@ -50,18 +53,6 @@ function byNewest(a: BlogListItem, b: BlogListItem) {
   return b.publishedAt.localeCompare(a.publishedAt)
 }
 
-function importedArticleToListItem(article: ReturnType<typeof getImportedArticles>[number]): BlogListItem {
-  return {
-    path: article.path,
-    title: article.title,
-    description: article.description,
-    publishedAt: article.publishedAt,
-    readingTime: article.readingTime,
-    tags: article.tags,
-    thumbnail: article.heroImage,
-  }
-}
-
 function uniqueItems(items: BlogListItem[]) {
   const byPath = new Map<string, BlogListItem>()
   for (const item of items) {
@@ -92,13 +83,10 @@ function configuredItemsForTopic(topic: TopicDefinition) {
     .filter((item): item is BlogListItem => Boolean(item))
 }
 
+// A whole tag, never a substring of the title or description.
 function itemMatchesTopic(item: BlogListItem, topic: TopicDefinition) {
-  const haystack = [
-    item.title,
-    item.description,
-    ...item.tags,
-  ].join(' ').toLowerCase()
-  return topic.aliases.some((alias) => haystack.includes(alias.toLowerCase()))
+  const names = new Set([topic.label, topic.enLabel, ...topic.aliases].map((name) => name?.toLowerCase()))
+  return item.tags.some((tag) => names.has(tag.toLowerCase()))
 }
 
 export function getTopic(slug: string | undefined) {
@@ -118,12 +106,17 @@ export function getTopicItems(slug: string | undefined) {
   const topic = getTopic(slug)
   if (!topic) return []
 
+  // Listed articlePaths first, in their order; then everything tagged with the topic, newest first.
+  // Chinese articles join only when listed by hand.
   const configuredItems = configuredItemsForTopic(topic)
-  if (configuredItems.length) return configuredItems
-
-  return getAllArticleItems()
-    .filter((item) => itemMatchesTopic(item, topic))
-    .sort(byNewest)
+  const skipped = new Set([
+    ...configuredItems.map((item) => listItemKey(item.path)),
+    ...getImportedArticles().filter((article) => article.lang === 'zh').map((article) => listItemKey(article.path)),
+  ])
+  return [
+    ...configuredItems,
+    ...getAllArticleItems().filter((item) => !skipped.has(listItemKey(item.path)) && itemMatchesTopic(item, topic)),
+  ]
 }
 
 export function getPrimaryTopicForItem(item: BlogListItem) {
@@ -135,8 +128,7 @@ export function getPrimaryTopicForItem(item: BlogListItem) {
   return topicDefinitions.find((topic) => itemMatchesTopic(item, topic)) || null
 }
 
-const homeTopicSlugs = config.homeTopicSlugs || []
-export const homeTopics = topicDefinitions.filter((topic) => homeTopicSlugs.includes(topic.slug))
+export const homeTopics = (config.homeTopicSlugs || []).flatMap((slug) => getTopic(slug) || [])
 
 export function topicPath(slug: string) {
   return `/topics/${slug}/`

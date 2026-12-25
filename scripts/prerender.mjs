@@ -15,6 +15,8 @@ import path from 'node:path'
 import { articleEndingHtml, articleEndingMarkdown } from '../src/articleEnding.mts'
 import { withSectionLinks } from '../src/articleSections.mts'
 import { articleHeroSource } from '../src/imageMetadata.ts'
+import { englishArticleItems, englishBlogItems, latestUniqueItems, russianArticleItems, russianBlogItems } from '../src/blog.ts'
+import { getAllArticleItems, getPrimaryTopicForItem, getTopicItems, homeTopics, isTopicIndexable, topicDefinitions, topicPath } from '../src/topics.ts'
 import { htmlToMarkdown } from './html-to-markdown.mjs'
 import { chatPages } from './chat/pages.mjs'
 
@@ -31,7 +33,6 @@ const IMPORTED_ARTICLES_CONTENT = path.join('content', 'articles', 'imported-con
 const LOCALIZED_GROUPS_PATH = path.join('content', 'articles', 'localized-groups.json')
 const ARTICLE_SEO_ENHANCEMENTS_PATH = path.join('content', 'articles', 'seo-enhancements.json')
 const LEGACY_REDIRECTS_PATH = path.join('content', 'articles', 'legacy-redirects.json')
-const TOPIC_HUBS_PATH = path.join('content', 'topic-hubs.json')
 const BOT_REVOLUTION_IMAGE = '/assets/drafts/bot-revolution/bot-weather-map.webp'
 const BOT_REVOLUTION_IMAGE_SIZES = '(min-width: 1100px) 500px, (min-width: 760px) 46vw, calc(100vw - 44px)'
 
@@ -50,9 +51,6 @@ function readJsonFile(filePath, fallback) {
 
 const ARTICLE_SEO_ENHANCEMENTS = readJsonFile(ARTICLE_SEO_ENHANCEMENTS_PATH, {})
 const LEGACY_REDIRECTS = readJsonFile(LEGACY_REDIRECTS_PATH, [])
-const TOPIC_HUB_CONFIG = readJsonFile(TOPIC_HUBS_PATH, { minItemsForIndex: 2, hubs: [] })
-const TOPIC_HUBS = TOPIC_HUB_CONFIG.hubs || []
-const MIN_TOPIC_ITEMS_FOR_INDEX = TOPIC_HUB_CONFIG.minItemsForIndex || 2
 
 const NAV_LINKS_BY_SHELL_LANG = {
   ru: [
@@ -193,11 +191,6 @@ function importedArticleAlternates(pathname, lang) {
 }
 
 const telegramMapMeta = JSON.parse(fs.readFileSync('content/telegram-map/meta.json', 'utf8'))
-const TELEGRAM_MAP_FALLBACK_ITEM = {
-  path: '/karta-postov-telegram/',
-  title: telegramMapMeta.title,
-  description: telegramMapMeta.description,
-}
 
 // Same six answers as the homepage block in src/pages/Home.tsx (src/generatedChatQuestions.ts).
 const HOME_CHAT_MD = JSON.parse(fs.readFileSync('content/chat/questions.json', 'utf8'))
@@ -206,24 +199,24 @@ const HOME_CHAT_MD = JSON.parse(fs.readFileSync('content/chat/questions.json', '
   .map((q) => `- [${q.h1}](/ru/chat/q/${q.slug}/)`)
   .join('\n')
 
+// The same six cards as React's home page: the lead one with its picture, then plain links.
+function homeLatestMarkdown(blogItems, articleItems) {
+  const [lead, ...rest] = latestUniqueItems([...blogItems, ...articleItems], 6)
+  const image = lead.thumbnail ? `![${lead.title}](${lead.thumbnail})\n\n` : ''
+  return `${image}${[lead, ...rest].map((item) => `- [${item.title}](${item.path})`).join('\n')}`
+}
+
+function homeTopicsMarkdown(label) {
+  return homeTopics.map((topic) => `- [${label(topic)}](${topicPath(topic.slug)})`).join('\n')
+}
+
 const HOME_FALLBACK_MD = `# Даниил Охлопков
 
 > Пишу про AI-агентов, данные TON и Telegram. Инструменты проверяю на своих проектах. [Обо мне](/about/)
 
 ## Свежие материалы
 
-- [The Bot Revolution](/ru/blog/bot-revolution/)
-
-- [Карта моих постов в Telegram](/karta-postov-telegram/)
-
-![Мой AI-сетап 2026](/assets/blog/my-ai-setup-2026-claude-code-cursor-spokenly-ghostty/phone-agent-meme.webp)
-
-- [Hermes Agent vs OpenClaw: что выбрать для AI-агента](/ru/articles/hermes-agent-vs-openclaw/)
-- [AI-рилзы для SEO: как собрать video pipeline из Telegram-трендов](/ru/articles/ai-reels-seo-pipeline-telegram-claude-code/)
-- [Мой AI-сетап 2026: Claude Code, Cursor, Ghostty, Spokenly и база всех чатов](/ru/blog/my-ai-setup-2026-claude-code-cursor-spokenly-ghostty/)
-- [Telegram Mini App с Claude Code: llms.txt, крестики-нолики и деплой без чтения доков](/ru/blog/vibecoding-telegram-mini-app-claude-code/)
-- [AI-агенты ведут проект, пока я в отпуске: Claude Code, Paperclip и GStack без магии](/ru/blog/business-on-ai-agent-claude-code-paperclip-gstack/)
-- [AI-инструменты для дизайнеров: design engineering, агенты и Figma-to-code](/ru/articles/ai-tools-for-designers-design-engineering-agents/)
+${homeLatestMarkdown(russianBlogItems, russianArticleItems)}
 
 ## Вопросы из чата @ohld_chat
 
@@ -233,14 +226,7 @@ ${HOME_CHAT_MD}
 
 ## Темы
 
-- [AI-агенты](/topics/ai-agents/)
-- [AI-инструменты](/topics/ai-tools/)
-- [Claude Code](/topics/claude-code/)
-- [Codex](/topics/codex/)
-- [Web scraping](/topics/web-scraping/)
-- [Данные TON](/topics/ton-data/)
-- [Автоматизация Telegram](/topics/telegram-automation/)
-- [Second brain](/topics/second-brain/)
+${homeTopicsMarkdown((topic) => topic.homeLabel || topic.title)}
 `
 
 const EN_HOME_FALLBACK_MD = `# Daniil Okhlopkov
@@ -249,24 +235,11 @@ const EN_HOME_FALLBACK_MD = `# Daniil Okhlopkov
 
 ## Latest Writing
 
-![My Claude Code setup](/assets/site/article-fallback.webp)
-
-- [Claude Code /compact vs New Session: What Compaction Loses](/claude-code-compaction-explained/)
-- [Claude Code Setup 2026: MCP Servers, Hooks, Skills](/claude-code-setup-mcp-hooks-skills-2026/)
-- [Web Scraping AI Agents: What Actually Works in 2026](/web-scraping-ai-agents-2026/)
-- [My AI Dev Tools in 2026: What I Actually Use Daily](/ai-tools-setup-january-2026/)
-- [Show Me Your AI Setup #1: Ghostty, ownyourchat, Descript, Spokenly](/en-show-me-ai-setup-ghostty-ownyourchat-descript/)
+${homeLatestMarkdown(englishBlogItems, englishArticleItems)}
 
 ## Topics
 
-- [AI agents](/topics/ai-agents/)
-- [AI tools](/topics/ai-tools/)
-- [Claude Code](/topics/claude-code/)
-- [Codex](/topics/codex/)
-- [Web scraping](/topics/web-scraping/)
-- [TON data](/topics/ton-data/)
-- [Telegram automation](/topics/telegram-automation/)
-- [Second brain](/topics/second-brain/)
+${homeTopicsMarkdown((topic) => topic.homeEnLabel || topic.enLabel || topic.label)}
 `
 
 function parseFrontmatter(raw, filename = 'markdown file') {
@@ -606,50 +579,17 @@ function indexableArticleRoutes() {
     .sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''))
 }
 
-function routesByPath() {
-  return new Map(indexableArticleRoutes().map((route) => [routePathname(route), route]))
-}
-
-function configuredTopicRoutes(topic) {
-  const byPath = routesByPath()
-  return (topic.articlePaths || [])
-    .map((pathname) => byPath.get(canonicalPathname(pathname)))
-    .filter(Boolean)
-}
-
-function routeMatchesTopic(route, topic) {
-  const haystack = [
-    route.title,
-    route.description,
-    ...(route.tags || []),
-  ].join(' ').toLowerCase()
-  return (topic.aliases || []).some((alias) => haystack.includes(alias.toLowerCase()))
-}
-
-function topicRoutes(topic) {
-  const configured = configuredTopicRoutes(topic)
-  if (configured.length) return configured
-  return indexableArticleRoutes().filter((route) => routeMatchesTopic(route, topic))
-}
-
-function isTopicIndexable(topic) {
-  return configuredTopicRoutes(topic).length >= MIN_TOPIC_ITEMS_FOR_INDEX
-}
-
 function primaryTopicForRoute(route) {
   const pathname = routePathname(route)
-  const configuredTopic = TOPIC_HUBS.find((topic) =>
-    (topic.articlePaths || []).some((topicPath) => canonicalPathname(topicPath) === pathname),
-  )
-  if (configuredTopic) return configuredTopic
+  // The list item carries the tags; imported article routes do not.
+  const item = getAllArticleItems().find((candidate) => candidate.path === pathname) || { path: pathname, tags: route.tags || [] }
+  const topic = getPrimaryTopicForItem(item)
+  if (topic) return topic
   const other = !route.lang || route.lang === 'ru' ? 'Другое' : 'Other'
-  return TOPIC_HUBS.find((topic) => routeMatchesTopic(route, topic)) || {
-    slug: 'other',
-    label: other,
-    title: other,
-  }
+  return { slug: 'other', label: other, title: other }
 }
 
+// Takes prerender routes or the shared list items.
 function articleRoutesMarkdown(routes) {
   if (!routes.length) return '- [Полный архив](/archive/)'
   return routes
@@ -661,8 +601,8 @@ function articleRoutesMarkdown(routes) {
 }
 
 function topicLinksMarkdown({ lang = 'ru', exceptSlug } = {}) {
-  return TOPIC_HUBS
-    .filter((topic) => topic.slug !== exceptSlug && isTopicIndexable(topic))
+  return topicDefinitions
+    .filter((topic) => topic.slug !== exceptSlug && isTopicIndexable(topic.slug))
     .map((topic) => `[${(lang === 'en' && topic.enLabel) || topic.label}](/topics/${topic.slug}/)`)
     .join(' · ')
 }
@@ -681,7 +621,7 @@ ${topicLinksMarkdown({ lang })}
 }
 
 function topicMarkdown(topic) {
-  const items = topicRoutes(topic)
+  const items = getTopicItems(topic.slug)
   const itemPaths = new Set(items.map(routePathname))
   const extraLinks = (topic.featuredLinks || []).filter((link) => !itemPaths.has(link.href))
   const extraMarkdown = extraLinks.map((link) => `- [${link.label}](${link.href})\n`).join('')
@@ -726,8 +666,7 @@ function archiveMarkdown() {
 
     for (const [key, topicItems] of [...byTopic.entries()].sort(([a], [b]) => a.localeCompare(b))) {
       const [topicSlug, topicLabel] = key.split('::')
-      const topic = TOPIC_HUBS.find((candidate) => candidate.slug === topicSlug)
-      const topicHeading = topic && isTopicIndexable(topic)
+      const topicHeading = isTopicIndexable(topicSlug)
         ? `[${topicLabel}](/topics/${topicSlug}/)`
         : topicLabel
       sections.push(`### ${topicHeading}`)
@@ -752,28 +691,11 @@ ${sections.join('\n\n')}`
 }
 
 function assignCollectionFallbackMarkdown() {
-  const allArticles = indexableArticleRoutes()
-  const generatedRuBlog = allArticles.filter((route) => route.kind === 'generated-blog-post' && (route.lang || 'ru') === 'ru')
-  const ruArticles = allArticles.filter((route) => (route.lang || 'ru') === 'ru' && route.kind !== 'generated-blog-post')
-  const enArticles = allArticles.filter((route) => route.lang === 'en' && route.kind !== 'generated-blog-post')
-  const enBlog = allArticles.filter((route) => route.lang === 'en' && route.kind === 'generated-blog-post')
-  const latestEn = allArticles.filter((route) => route.lang === 'en').slice(0, 24)
-
   const fallbacks = new Map([
-    ['ru-blog', collectionMarkdown({
-      items: [TELEGRAM_MAP_FALLBACK_ITEM, ...generatedRuBlog],
-    })],
-    ['ru-articles', collectionMarkdown({
-      items: ruArticles,
-    })],
-    ['en-blog', collectionMarkdown({
-      items: enBlog.length ? enBlog : latestEn,
-      lang: 'en',
-    })],
-    ['en-articles', collectionMarkdown({
-      items: enArticles,
-      lang: 'en',
-    })],
+    ['ru-blog', collectionMarkdown({ items: russianBlogItems })],
+    ['ru-articles', collectionMarkdown({ items: russianArticleItems })],
+    ['en-blog', collectionMarkdown({ items: englishBlogItems, lang: 'en' })],
+    ['en-articles', collectionMarkdown({ items: englishArticleItems, lang: 'en' })],
   ])
 
   for (const [slug, markdown] of fallbacks) {
@@ -784,20 +706,32 @@ function assignCollectionFallbackMarkdown() {
 
 assignCollectionFallbackMarkdown()
 
-for (const topic of TOPIC_HUBS) {
+// A list page changes when its newest article appears. This date is its lastmod, and IndexNow compares lastmod.
+const newestDate = (items) => items.map((item) => item.publishedAt.slice(0, 10)).sort().at(-1)
+for (const [slug, items] of [
+  ['home', [...russianBlogItems, ...russianArticleItems]],
+  ['en', [...englishBlogItems, ...englishArticleItems]],
+  ['ru-blog', russianBlogItems],
+  ['ru-articles', russianArticleItems],
+  ['en-blog', englishBlogItems],
+  ['en-articles', englishArticleItems],
+]) ROUTES.find((route) => route.slug === slug).updatedAt = newestDate(items)
+
+for (const topic of topicDefinitions) {
   ROUTES.push({
     path: `/topics/${topic.slug}`,
     slug: `topic-${topic.slug}`,
     title: `${topic.title} — Даниил Охлопков`,
     description: topic.description,
     lang: 'ru',
-    robots: isTopicIndexable(topic) ? 'index, follow' : 'noindex, follow',
+    robots: isTopicIndexable(topic.slug) ? 'index, follow' : 'noindex, follow',
     alternates: {
       ru: `${SITE_URL}/topics/${topic.slug}/`,
       'x-default': `${SITE_URL}/topics/${topic.slug}/`,
     },
     kind: 'topic-page',
     topicTitle: topic.title,
+    updatedAt: newestDate(getTopicItems(topic.slug)),
     markdown: topicMarkdown(topic),
   })
 }
@@ -813,6 +747,7 @@ ROUTES.push({
     'x-default': `${SITE_URL}/archive/`,
   },
   kind: 'archive-page',
+  updatedAt: newestDate(getAllArticleItems()),
   markdown: archiveMarkdown(),
 })
 
@@ -1747,8 +1682,7 @@ for (const r of REDIRECTS) {
   <title>Redirecting…</title>
   <meta name="description" content="${escape(redirectDescription)}" />
   <link rel="canonical" href="${targetUrl}" />
-${alternateTags ? `${alternateTags}\n` : ''}  <meta name="robots" content="noindex, follow" />
-  <meta http-equiv="refresh" content="0; url=${r.to}" />
+${alternateTags ? `${alternateTags}\n` : ''}  <meta http-equiv="refresh" content="0; url=${r.to}" />
   <script>window.location.replace(${JSON.stringify(r.to)} + window.location.search + window.location.hash)</script>
 </head>
 <body>

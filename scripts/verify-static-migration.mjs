@@ -260,8 +260,6 @@ const noindexPages = [
   '/private-channel/',
 ]
 
-const indexableCanonicalizingRedirects = new Set([])
-
 const blogArticleChecks = [
   {
     path: '/ru/articles/ai-tools-for-designers-design-engineering-agents/',
@@ -286,9 +284,7 @@ const generatedBlogChecks = generatedBlogPosts.map((post) => {
       ? ['Всё не засунуть', 'Не один супер-агент', 'В Telegram уже есть почти все примитивы', 'Следующая революция']
       : post.slug === 'bot-revolution' && lang === 'en'
       ? ['You can’t cram everything', 'Not one super-agent', 'Telegram already has almost all the primitives', 'The next revolution']
-      : lang === 'en'
-      ? ['Short version:', 'Read next']
-      : ['Что добавилось из обсуждений', 'Читать ещё'],
+      : [lang === 'en' ? 'Read next' : 'Читать ещё'],
   }
 })
 
@@ -327,9 +323,10 @@ const generatedSeoArticleChecks = generatedSeoArticles.map((article) => ({
     ? ['Quick Answer', 'Identifying Real Users', 'Calculating TVL and Balances', 'Related TON Data Guides']
     : article.slug === 'ton-on-chain-data-analysis-dune'
     ? ['Quick Answer', 'TON Blockchain: architectural features', 'Querying TON transactions', 'Related TON Data Guides']
-    : article.lang === 'en'
-    ? ['Quick answer', 'The wrong way to choose', 'Read next']
-    : ['Суть пайплайна', 'SEO-теги', 'Источники'],
+    : article.slug === 'ai-reels-seo-pipeline-telegram-claude-code'
+    ? ['Суть пайплайна', 'SEO-теги', 'Источники']
+    // A new article needs no entry here: it must only carry the shared article ending.
+    : [article.lang === 'en' ? 'Read next' : 'Читать ещё'],
 }))
 
 function canonicalPathname(pathname) {
@@ -676,6 +673,17 @@ async function verifyAnalyticsEventBundle() {
   console.log('✓ analytics event bundle')
 }
 
+function ruPages(entries, pathFor) {
+  return entries
+    .filter((entry) => (entry.lang || 'ru') === 'ru')
+    .map((entry) => ({ path: pathFor(entry), publishedAt: entry.publishedAt }))
+}
+
+function assertNewestLink(page, href, pages) {
+  const newest = pages.map((entry) => entry.publishedAt).sort().at(-1)
+  assert(pages.some((entry) => entry.path === href && entry.publishedAt === newest), `${page}: first static link should be the newest item (${newest}), got ${href || '<empty>'}`)
+}
+
 async function verifyHomepageBasics() {
   const res = await fetchManual('/')
   assert(res.status === 200, `/: expected 200 for homepage basics, got ${res.status}`)
@@ -683,7 +691,7 @@ async function verifyHomepageBasics() {
   const homeArticle = html.match(/<article[^>]*>([\s\S]*?)<\/article>/i)?.[1] || ''
   const latestSection = homeArticle.match(/<h2>Свежие материалы<\/h2>([\s\S]*)/i)?.[1] || ''
   const homeFirstHref = latestSection.match(/<a\b[^>]*href=["']([^"']+)["']/i)?.[1] || ''
-  assert(homeFirstHref === '/ru/blog/bot-revolution/', `/: first static latest-material link should be /ru/blog/bot-revolution/, got ${homeFirstHref || '<empty>'}`)
+  assertNewestLink('/', homeFirstHref, [...ruPages(generatedBlogPosts, generatedBlogPath), ...ruPages(generatedSeoArticles, generatedArticlePath), ...ruPages(loadImportedArticles(), (article) => article.path)])
   assert(/<meta\s+name=["']viewport["'][^>]+width=device-width[^>]+initial-scale=1/i.test(html), '/: missing responsive viewport')
   verifyImageAltText(html, '/')
 
@@ -844,7 +852,7 @@ async function verifyStaticPage({ path, title, lang = 'ru', ogLocale = 'ru_RU', 
   if (path === '/ru/blog/') {
     const article = html.match(/<article[^>]*>([\s\S]*?)<\/article>/i)?.[1] || ''
     const firstHref = article.match(/<a\b[^>]*href=["']([^"']+)["']/i)?.[1] || ''
-    assert(firstHref === '/karta-postov-telegram/', `${path}: first static fallback link should be /karta-postov-telegram/, got ${firstHref || '<empty>'}`)
+    assertNewestLink(path, firstHref, ruPages(generatedBlogPosts, generatedBlogPath))
   }
   assert(html.includes(`<title>${title}</title>`), `${path}: title mismatch`)
   assert(readHtmlLang(html) === lang, `${path}: html lang mismatch`)
@@ -952,11 +960,8 @@ async function verifyRedirect([from, to, options = {}]) {
   assert(!requireRealRedirects || options.allowStaticFallback, `${from}: expected real permanent redirect to ${to}, got ${res.status}`)
   assert(res.status === 200, `${from}: expected 3xx or static fallback 200, got ${res.status}`)
   const html = await res.text()
-  if (indexableCanonicalizingRedirects.has(canonicalPathname(from))) {
-    assert(readMeta(html, 'robots') !== 'noindex, follow', `${from}: canonicalizing fallback should not carry noindex`)
-  } else {
-    assert(readMeta(html, 'robots') === 'noindex, follow', `${from}: fallback robots mismatch`)
-  }
+  // Google advises against noindex for choosing a canonical URL.
+  assert(!readMeta(html, 'robots'), `${from}: redirect fallback should carry no robots meta`)
   assert(readMeta(html, 'description'), `${from}: fallback missing description`)
   assert(readMeta(html, 'canonical') === canonicalUrl(to), `${from}: fallback canonical mismatch`)
   assert(html.includes(`url=${to}`), `${from}: fallback refresh target mismatch`)
@@ -1037,6 +1042,7 @@ async function verifySitemap(migrationRows) {
       ...chatPages().map((page) => [canonicalUrl(page.path), page.updatedAt]),
     ]
   )
+  const newestLastmod = [...expectedLastmodByLoc.values()].map((date) => date?.slice(0, 10) || '').sort().at(-1)
   const expectedLocs = new Set(
     migrationRows
       .filter((row) => row.expected_status === '200' && row.robots === 'index, follow' && row.new_path)
@@ -1049,6 +1055,11 @@ async function verifySitemap(migrationRows) {
   for (const loc of expectedLocs) {
     assert(actualLocs.has(loc), `/sitemap.xml: missing ${loc}`)
     const actualLastmod = lastmodByLoc.get(loc)
+    if (/^\/((ru|en)\/(blog|articles)\/|en\/|archive\/|topics\/[^/]+\/)?$/.test(new URL(loc).pathname)) {
+      // A list page is dated by its newest article.
+      assert(/^\d{4}-\d{2}-\d{2}$/.test(actualLastmod) && actualLastmod <= newestLastmod, `/sitemap.xml: ${loc} list lastmod mismatch, got ${actualLastmod}`)
+      continue
+    }
     const expectedLastmod = expectedLastmodByLoc.get(loc) || expectedSitemapLastmod
     assert(actualLastmod === expectedLastmod, `/sitemap.xml: ${loc} lastmod mismatch`)
   }

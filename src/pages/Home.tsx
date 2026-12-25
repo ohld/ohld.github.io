@@ -4,6 +4,7 @@ import { absoluteUrl, SITE_DESCRIPTION } from '../site'
 import { useDocumentMeta } from '../useDocumentMeta'
 import { latestUniqueItems, russianArticleItems, russianBlogItems } from '../blog'
 import { latestChatQuestions } from '../generatedChatQuestions'
+import { homeTopics, topicPath } from '../topics'
 
 const latestWritingItems = latestUniqueItems([...russianBlogItems, ...russianArticleItems], 6)
 
@@ -55,14 +56,9 @@ export function Home() {
         <section aria-labelledby="home-topics">
           <h2 id="home-topics">Темы</h2>
           <ul className="home-links home-links-topics">
-            <li><a href="/topics/ai-agents/">AI-агенты</a></li>
-            <li><a href="/topics/ai-tools/">AI-инструменты</a></li>
-            <li><a href="/topics/claude-code/">Claude Code</a></li>
-            <li><a href="/topics/codex/">Codex</a></li>
-            <li><a href="/topics/web-scraping/">Web scraping</a></li>
-            <li><a href="/topics/ton-data/">Данные TON</a></li>
-            <li><a href="/topics/telegram-automation/">Автоматизация Telegram</a></li>
-            <li><a href="/topics/second-brain/">Second brain</a></li>
+            {homeTopics.map((topic) => (
+              <li key={topic.slug}><a href={topicPath(topic.slug)}>{topic.homeLabel || topic.title}</a></li>
+            ))}
           </ul>
         </section>
       </main>
