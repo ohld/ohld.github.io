@@ -688,7 +688,7 @@ async function verifyHomepageBasics() {
   verifyImageAltText(html, '/')
 
   const words = stripHtmlText(html).split(/\s+/).filter((word) => word.length > 1).length
-  assert(words >= 500, `/: homepage crawlable text should be at least 500 words, got ${words}`)
+  assert(words >= 100, `/: homepage crawlable text should be at least 100 words, got ${words}`)
   verifyPublicCopyBoundaries(html, '/')
 
   const cssPaths = [...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']([^"']+)["']/g)]
@@ -700,7 +700,7 @@ async function verifyHomepageBasics() {
     return cssRes.text()
   }))).join('\n')
   assert(css.includes('min-height:44px'), 'mobile CSS: missing 44px tap target rule')
-  assert(css.includes('home-detail-section'), 'mobile CSS: missing homepage detail section styling')
+  assert(css.includes('home-latest-section'), 'mobile CSS: missing homepage latest section styling')
   console.log(`✓ homepage basics (${words} homepage words)`)
 }
 

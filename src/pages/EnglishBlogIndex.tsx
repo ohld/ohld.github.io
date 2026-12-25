@@ -30,7 +30,7 @@ export function EnglishBlogIndex() {
 
       <main className="blog-list blog-preview-grid" aria-label="English blog articles">
         {englishBlogItems.map((article) => (
-          <ArticlePreviewCard article={article} tagsLabel="Tags" key={article.path} />
+          <ArticlePreviewCard article={article} lang="en" key={article.path} />
         ))}
       </main>
 
