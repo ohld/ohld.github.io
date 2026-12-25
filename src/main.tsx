@@ -91,6 +91,14 @@ window.__openUrl__ = (url: string) => {
   window.open(url, '_blank')
 }
 
+// A deploy removes the old page chunks. A tab opened before it reloads once and gets the new page.
+window.addEventListener('vite:preloadError', () => {
+  const last = Number(sessionStorage.getItem('chunk-reload'))
+  if (Date.now() - last < 60_000) return
+  sessionStorage.setItem('chunk-reload', String(Date.now()))
+  window.location.reload()
+})
+
 const container = document.getElementById('root')!
 const app = (
   <StrictMode>

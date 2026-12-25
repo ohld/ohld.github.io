@@ -156,6 +156,11 @@ export function BlogArticle() {
                   <td>Нужны продуктовая логика и responsive states.</td>
                 </tr>
                 <tr>
+                  <td><a href="https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Figma-MCP-server" target="_blank" rel="noopener noreferrer">Figma MCP</a></td>
+                  <td>Дать Claude Code доступ к выбранному фрейму, компонентам и layout-данным прямо из Figma.</td>
+                  <td>Нужен Dev Mode/доступ к файлу; нельзя тащить приватные клиентские макеты в агент без правил.</td>
+                </tr>
+                <tr>
                   <td><a href="https://mobbin.com/mcp" target="_blank" rel="noopener noreferrer">Mobbin MCP</a></td>
                   <td>Реальные UX-референсы для onboarding, paywall, checkout, settings.</td>
                   <td>Можно скопировать паттерн без понимания контекста.</td>
@@ -168,6 +173,27 @@ export function BlogArticle() {
               </tbody>
             </table>
           </div>
+        </section>
+
+        <section>
+          <h2>Figma MCP + Claude Code: когда это полезнее Figma-to-code</h2>
+          <p>
+            <strong>Figma MCP полезнее Figma-to-code, когда надо не «сконвертить экран», а дать агенту нормальный контекст.</strong> Claude
+            Code видит выбранный фрейм, имена слоёв, размеры, компоненты и может аккуратнее перенести intent в живой код.
+            И ХОБА: дизайнер остаётся владельцем вкуса, а агент перестаёт угадывать интерфейс по скриншоту.
+          </p>
+          <p>Минимальный сетап такой:</p>
+          <ol>
+            <li>Включить <a href="https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Figma-MCP-server" target="_blank" rel="noopener noreferrer">Figma MCP server</a> в Figma Dev Mode и открыть нужный файл/фрейм.</li>
+            <li>Подключить его в <a href="https://docs.anthropic.com/en/docs/claude-code/mcp" target="_blank" rel="noopener noreferrer">Claude Code MCP</a> как обычный MCP server.</li>
+            <li>Дать агенту задачу не «сделай красиво», а: вот фрейм, вот route, вот design tokens, вот forbidden slop.</li>
+            <li>После генерации прогнать mobile/desktop и руками проверить иерархию, states и privacy.</li>
+          </ol>
+          <p>
+            Главный caveat: Figma MCP — это мост к контексту, а не дизайнер в коробке. Если в макете хаос, агент просто
+            быстрее перенесёт хаос в код. Если файл клиентский или NDA-sensitive, сначала реши, какие фреймы и токены
+            можно отдавать агенту, а что надо вырезать.
+          </p>
         </section>
 
         <section>
@@ -195,6 +221,8 @@ export function BlogArticle() {
           <ul>
             <li><a href="https://www.youtube.com/watch?v=fIEMOzz0_AI" target="_blank" rel="noopener noreferrer">YouTube-запись стрима</a></li>
             <li><a href="https://paper.design/" target="_blank" rel="noopener noreferrer">Paper</a> и <a href="https://paper.design/docs/mcp" target="_blank" rel="noopener noreferrer">Paper MCP</a></li>
+            <li><a href="https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Figma-MCP-server" target="_blank" rel="noopener noreferrer">Figma MCP server</a></li>
+            <li><a href="https://docs.anthropic.com/en/docs/claude-code/mcp" target="_blank" rel="noopener noreferrer">Claude Code MCP docs</a></li>
             <li><a href="https://mobbin.com/mcp" target="_blank" rel="noopener noreferrer">Mobbin MCP</a></li>
             <li><a href="https://github.com/emilkowalski/skill" target="_blank" rel="noopener noreferrer">Agents with Taste skill</a></li>
           </ul>
