@@ -5,7 +5,6 @@ import { EnglishHome } from './pages/EnglishHome'
 import { NotFound } from './pages/NotFound'
 import { SiteHeader } from './components/SiteHeader'
 import { trackDocumentLinkClick, trackRouteView, useScrollDepth } from './analytics'
-import { enhanceCodeBlocks } from './codeBlocks'
 
 // Routes the bot can deep-link into via t.me/ohldbot/ooo?startapp=<slug>.
 // Old `closed` deeplinks remap to `private-channel` for backward compat.
@@ -20,69 +19,23 @@ const START_PARAM_REDIRECTS: Record<string, string> = {
   closed: '/private-channel/',
 }
 
-const blogIndexImport = () => import('./pages/BlogIndex').then(m => ({ default: m.BlogIndex }))
-const englishBlogIndexImport = () => import('./pages/EnglishBlogIndex').then(m => ({ default: m.EnglishBlogIndex }))
-const articlesIndexImport = () => import('./pages/ArticlesIndex').then(m => ({ default: m.ArticlesIndex }))
-const englishArticlesIndexImport = () => import('./pages/EnglishArticlesIndex').then(m => ({ default: m.EnglishArticlesIndex }))
-const articlePageImport = () => import('./pages/BlogArticle').then(m => ({ default: m.BlogArticle }))
-const generatedBlogPostImport = () => import('./pages/GeneratedBlogPost').then(m => ({ default: m.GeneratedBlogPost }))
-const topicPageImport = () => import('./pages/TopicPage').then(m => ({ default: m.TopicPage }))
-const closedImport = () => import('./pages/ClosedChannel').then(m => ({ default: m.ClosedChannel }))
-const aboutImport = () => import('./pages/About').then(m => ({ default: m.About }))
-const englishAboutImport = () => import('./pages/EnglishAbout').then(m => ({ default: m.EnglishAbout }))
-const mvhImport = () => import('./pages/MarkdownVsHtml').then(m => ({ default: m.MarkdownVsHtml }))
-const privacyImport = () => import('./pages/Privacy').then(m => ({ default: m.Privacy }))
-const archiveImport = () => import('./pages/Archive').then(m => ({ default: m.Archive }))
-const telegramMapImport = () => import('./pages/TelegramMap').then(m => ({ default: m.TelegramMap }))
-const importedArticleImport = () => import('./pages/ImportedArticle').then(m => ({ default: m.ImportedArticle }))
-const botRevolutionArticleImport = () => import('./pages/BotRevolutionDraft').then(m => ({ default: m.BotRevolutionArticle }))
-const englishBotRevolutionArticleImport = () => import('./pages/EnglishBotRevolution').then(m => ({ default: m.EnglishBotRevolutionArticle }))
-
-const BlogIndex = lazy(blogIndexImport)
-const EnglishBlogIndex = lazy(englishBlogIndexImport)
-const ArticlesIndex = lazy(articlesIndexImport)
-const EnglishArticlesIndex = lazy(englishArticlesIndexImport)
-const ArticlePage = lazy(articlePageImport)
-const GeneratedBlogPost = lazy(generatedBlogPostImport)
-const TopicPage = lazy(topicPageImport)
-const ClosedChannel = lazy(closedImport)
-const About = lazy(aboutImport)
-const EnglishAbout = lazy(englishAboutImport)
-const MarkdownVsHtml = lazy(mvhImport)
-const Privacy = lazy(privacyImport)
-const Archive = lazy(archiveImport)
-const TelegramMap = lazy(telegramMapImport)
-const ImportedArticle = lazy(importedArticleImport)
-const BotRevolutionArticle = lazy(botRevolutionArticleImport)
-const EnglishBotRevolutionArticle = lazy(englishBotRevolutionArticleImport)
-
-// Preload all chunks after home page renders so subpages open instantly
-function usePreloadChunks() {
-  useEffect(() => {
-    const preload = () => {
-      blogIndexImport()
-      englishBlogIndexImport()
-      articlesIndexImport()
-      englishArticlesIndexImport()
-      topicPageImport()
-      closedImport()
-      aboutImport()
-      englishAboutImport()
-      privacyImport()
-      archiveImport()
-      telegramMapImport()
-    }
-    // requestIdleCallback not available in Telegram WebView (iOS)
-    const id = typeof requestIdleCallback !== 'undefined'
-      ? requestIdleCallback(preload, { timeout: 3000 })
-      : setTimeout(preload, 1600)
-    return () => {
-      typeof cancelIdleCallback !== 'undefined'
-        ? cancelIdleCallback(id as number)
-        : clearTimeout(id as number)
-    }
-  }, [])
-}
+const BlogIndex = lazy(() => import('./pages/BlogIndex').then(m => ({ default: m.BlogIndex })))
+const EnglishBlogIndex = lazy(() => import('./pages/EnglishBlogIndex').then(m => ({ default: m.EnglishBlogIndex })))
+const ArticlesIndex = lazy(() => import('./pages/ArticlesIndex').then(m => ({ default: m.ArticlesIndex })))
+const EnglishArticlesIndex = lazy(() => import('./pages/EnglishArticlesIndex').then(m => ({ default: m.EnglishArticlesIndex })))
+const ArticlePage = lazy(() => import('./pages/BlogArticle').then(m => ({ default: m.BlogArticle })))
+const GeneratedBlogPost = lazy(() => import('./pages/GeneratedBlogPost').then(m => ({ default: m.GeneratedBlogPost })))
+const TopicPage = lazy(() => import('./pages/TopicPage').then(m => ({ default: m.TopicPage })))
+const ClosedChannel = lazy(() => import('./pages/ClosedChannel').then(m => ({ default: m.ClosedChannel })))
+const About = lazy(() => import('./pages/About').then(m => ({ default: m.About })))
+const EnglishAbout = lazy(() => import('./pages/EnglishAbout').then(m => ({ default: m.EnglishAbout })))
+const MarkdownVsHtml = lazy(() => import('./pages/MarkdownVsHtml').then(m => ({ default: m.MarkdownVsHtml })))
+const Privacy = lazy(() => import('./pages/Privacy').then(m => ({ default: m.Privacy })))
+const Archive = lazy(() => import('./pages/Archive').then(m => ({ default: m.Archive })))
+const TelegramMap = lazy(() => import('./pages/TelegramMap').then(m => ({ default: m.TelegramMap })))
+const ImportedArticle = lazy(() => import('./pages/ImportedArticle').then(m => ({ default: m.ImportedArticle })))
+const BotRevolutionArticle = lazy(() => import('./pages/BotRevolutionDraft').then(m => ({ default: m.BotRevolutionArticle })))
+const EnglishBotRevolutionArticle = lazy(() => import('./pages/EnglishBotRevolution').then(m => ({ default: m.EnglishBotRevolutionArticle })))
 
 function usePageTracking() {
   const location = useLocation()
@@ -144,15 +97,6 @@ function useDocumentLinkTracking() {
   }, [])
 }
 
-function useCodeBlockEnhancement() {
-  const location = useLocation()
-
-  useEffect(() => {
-    const id = window.requestAnimationFrame(() => enhanceCodeBlocks(document))
-    return () => window.cancelAnimationFrame(id)
-  }, [location.pathname])
-}
-
 function useStartParamNavigation() {
   const navigate = useNavigate()
   useEffect(() => {
@@ -198,10 +142,8 @@ function LegacyBotRevolutionRedirect() {
 }
 
 function App() {
-  usePreloadChunks()
   usePageTracking()
   useDocumentLinkTracking()
-  useCodeBlockEnhancement()
   useStartParamNavigation()
 
   return (

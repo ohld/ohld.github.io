@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useSyncExternalStore } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ChevronLeftIcon } from './Icons'
 import { trackBackNavigation } from '../analytics'
@@ -8,8 +8,16 @@ interface BackButtonProps {
   label?: string
 }
 
+function onTelegramReady(update: () => void) {
+  window.addEventListener('telegram-webapp-ready', update)
+  return () => window.removeEventListener('telegram-webapp-ready', update)
+}
+
 export function BackButton({ to = '/', label }: BackButtonProps = {}) {
   const navigate = useNavigate()
+  // False on the server and while hydrating, so both render the same button.
+  // The page can hydrate before the Telegram SDK arrives, hence the subscription.
+  const isTma = useSyncExternalStore(onTelegramReady, () => Boolean(window.__IS_TMA__), () => false)
   const visibleLabel = label || (to.startsWith('/en') ? 'Back' : 'Назад')
 
   const goBack = useCallback(() => {
@@ -47,10 +55,10 @@ export function BackButton({ to = '/', label }: BackButtonProps = {}) {
       tg.BackButton.offClick(handler)
       tg.BackButton.hide()
     }
-  }, [goBack])
+  }, [goBack, isTma])
 
   // In TMA — native back button handles it, hide the HTML one
-  if (window.__IS_TMA__) return null
+  if (isTma) return null
 
   return (
     <button className="back-nav" onClick={goBack}>
