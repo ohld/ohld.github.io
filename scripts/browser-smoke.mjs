@@ -351,8 +351,7 @@ async function main() {
     if (result.status !== 200) issues.push(`status ${result.status}`)
     if (!result.hasHeader) issues.push('missing header')
     if (!result.hasFooter) issues.push('missing footer')
-    // A card index may hold a single post (/en/blog/); the card checks below cover an empty one.
-    if (result.bodyChars < 500 && !(result.expectCardThumbnails && result.cardCount)) issues.push(`short body ${result.bodyChars}`)
+    if (result.bodyChars < 500) issues.push(`short body ${result.bodyChars}`)
     if (result.overflowX > 2) issues.push(`horizontal overflow ${result.overflowX}`)
     if (result.headerMainOverlap) issues.push('header/main overlap')
     if (result.expectCardThumbnails) {

@@ -134,10 +134,8 @@ export const englishArticleItems: BlogListItem[] = liveItems([
   ...importedItems('en'),
 ])
 
-// Without a single English post /en/blog/ shows the latest English articles instead of an empty page.
-export const englishBlogItems: BlogListItem[] = generatedEnglishBlogItems.length
-  ? liveItems(generatedEnglishBlogItems)
-  : englishArticleItems.slice(0, 24)
+// There are few English posts, so /en/blog/ shows all the latest English writing.
+export const englishBlogItems: BlogListItem[] = liveItems([...generatedEnglishBlogItems, ...englishArticleItems]).slice(0, 24)
 
 export function blogPath(slug: string) {
   return `/ru/blog/${slug}/`
