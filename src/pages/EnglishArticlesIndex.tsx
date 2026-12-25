@@ -1,6 +1,7 @@
 import { BackButton } from '../components/BackButton'
 import { ArticlePreviewCard } from '../components/ArticlePreviewCard'
 import { Footer } from '../components/Footer'
+import { TopicNav } from '../components/TopicNav'
 import { englishArticleItems } from '../blog'
 import { absoluteUrl } from '../site'
 import { useDocumentMeta } from '../useDocumentMeta'
@@ -23,9 +24,7 @@ export function EnglishArticlesIndex() {
       <div className="subpage-header">
         <BackButton to="/en/" />
         <h1 className="subpage-title">Articles</h1>
-        <p className="subpage-subtitle">
-          English tutorials and evergreen explainers about AI agents, automation, data workflows and Telegram tools.
-        </p>
+        <TopicNav lang="en" />
       </div>
 
       <main className="blog-list blog-preview-grid" aria-label="English articles">

@@ -642,10 +642,11 @@ function primaryTopicForRoute(route) {
     (topic.articlePaths || []).some((topicPath) => canonicalPathname(topicPath) === pathname),
   )
   if (configuredTopic) return configuredTopic
+  const other = !route.lang || route.lang === 'ru' ? 'Другое' : 'Other'
   return TOPIC_HUBS.find((topic) => routeMatchesTopic(route, topic)) || {
     slug: 'other',
-    label: 'Other',
-    title: 'Other',
+    label: other,
+    title: other,
   }
 }
 
@@ -659,10 +660,8 @@ function articleRoutesMarkdown(routes) {
     .join('\n')
 }
 
-function collectionMarkdown({ intro, items, archiveLabel = 'Полный архив' }) {
-  return `${intro}
-
-## Материалы
+function collectionMarkdown({ items, archiveLabel = 'Полный архив' }) {
+  return `## Материалы
 
 ${articleRoutesMarkdown(items)}
 
@@ -671,18 +670,16 @@ ${articleRoutesMarkdown(items)}
 
 function topicMarkdown(topic) {
   const items = topicRoutes(topic)
-  const featuredLinks = topic.featuredLinks || []
-  const featuredMarkdown = featuredLinks.length
-    ? `\n\n## Featured links\n\n${featuredLinks.map((link) => `- [${link.label}](${link.href}) — ${link.description}`).join('\n')}`
-    : ''
+  const itemPaths = new Set(items.map(routePathname))
+  const extraLinks = (topic.featuredLinks || []).filter((link) => !itemPaths.has(link.href))
+  const extraMarkdown = extraLinks.map((link) => `- [${link.label}](${link.href})\n`).join('')
   const relatedTopics = TOPIC_HUBS
     .filter((candidate) => candidate.slug !== topic.slug && isTopicIndexable(candidate))
     .slice(0, 10)
     .map((candidate) => `[${candidate.label}](/topics/${candidate.slug}/)`)
     .join(' · ')
 
-  return `${topic.description}${featuredMarkdown}
-
+  return `${extraMarkdown}
 ## Материалы
 
 ${articleRoutesMarkdown(items)}
@@ -742,9 +739,7 @@ function archiveMarkdown() {
     }
   }
 
-  return `Полная карта сайта: язык, тема, год. Без промо, просто быстрые входы в тексты.
-
-[Открыть карту моих 1 556 постов в Telegram →](/karta-postov-telegram/)
+  return `[Открыть карту моих 1 556 постов в Telegram](/karta-postov-telegram/)
 
 ${sections.join('\n\n')}`
 }
@@ -759,20 +754,16 @@ function assignCollectionFallbackMarkdown() {
 
   const fallbacks = new Map([
     ['ru-blog', collectionMarkdown({
-      intro: 'Рабочие заметки про AI-агентов, инструменты, контекст и рабочие флоу.',
       items: [TELEGRAM_MAP_FALLBACK_ITEM, ...generatedRuBlog],
     })],
     ['ru-articles', collectionMarkdown({
-      intro: 'Гайды, сравнения и старые полезные статьи. Канонические URL сохраняются, даже если материал приехал из старого блога.',
       items: ruArticles,
     })],
     ['en-blog', collectionMarkdown({
-      intro: 'English notes and imported posts about AI agents, Claude Code, data and Telegram.',
       items: enBlog.length ? enBlog : latestEn,
       archiveLabel: 'Full archive',
     })],
     ['en-articles', collectionMarkdown({
-      intro: 'English tutorials, evergreen explainers and preserved articles.',
       items: enArticles,
       archiveLabel: 'Full archive',
     })],

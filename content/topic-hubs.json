@@ -5,11 +5,12 @@
     {
       "slug": "ai-agents",
       "label": "AI-агенты",
+      "enLabel": "AI agents",
       "title": "AI-агенты",
       "description": "Практические материалы про агентные флоу, Claude Code, Codex, skills, ревью и рабочий контекст.",
       "aliases": ["ai agents", "agents", "ai coding", "ai"],
       "articlePaths": ["/ru/blog/ai-agents-s-chego-nachat/", "/ru/articles/ai-agent-v-telegram-rabochiy-interfeis/", "/ru/blog/business-on-ai-agent-claude-code-paperclip-gstack/", "/ru/articles/hermes-agent-vs-openclaw/", "/claude-code-nastrojka-mcp-hooks-skills-2026/", "/claude-codex-dual-review/", "/web-scraping-ai-agents-2026/", "/21-question-ai-agent/", "/21-questions-ai-agent-knowledge-gaps/"],
-      "featuredLinks": [{ "href": "/web-scraping-ai-agents-2026/", "label": "AI agents for web scraping", "description": "Когда агенту хватит API/XHR, а когда нужен Playwright или browser agent." }]
+      "featuredLinks": [{ "href": "/web-scraping-ai-agents-2026/", "label": "AI-агенты для сбора данных с сайтов", "description": "Когда агенту хватит API/XHR, а когда нужен Playwright или browser agent." }]
     },
     {
       "slug": "claude-code",
@@ -18,7 +19,7 @@
       "description": "Сетап, skills, MCP, compaction, workflow и реальные ограничения Claude Code.",
       "aliases": ["claude code", "skills"],
       "articlePaths": ["/claude-code-nastrojka-mcp-hooks-skills-2026/", "/claude-code-setup-mcp-hooks-skills-2026/", "/claude-code-compaction-kak-rabotaet/", "/claude-code-compaction-explained/", "/ru/blog/claude-code-vs-codex-perehod/", "/ru/articles/kak-pravilno-pisat-skilly-claude-code-7-oshibok/"],
-      "featuredLinks": [{ "href": "/web-scraping-ai-agents-2026/", "label": "browser agents for data extraction", "description": "Практический пример, где Claude Code выбирает между API, XHR и browser automation." }]
+      "featuredLinks": [{ "href": "/web-scraping-ai-agents-2026/", "label": "Как браузерные агенты собирают данные с сайтов", "description": "Практический пример, где Claude Code выбирает между API, XHR и browser automation." }]
     },
     {
       "slug": "codex",
@@ -35,7 +36,7 @@
       "description": "MCP-серверы, agent-browser, Telegram/Coolify интеграции и практическое расширение агентных инструментов.",
       "aliases": ["mcp"],
       "articlePaths": ["/luchshie-skills-mcp-claude-code-agent-browser/", "/telegram-mcp-server-kak-sdelat/", "/telegram-mcp-server-guide/", "/ru/articles/ai-agent-v-telegram-rabochiy-interfeis/", "/claude-code-nastrojka-mcp-hooks-skills-2026/"],
-      "featuredLinks": [{ "href": "/web-scraping-ai-agents-2026/", "label": "AI agents for web scraping", "description": "Где agent-browser помогает, а где лучше оставить прямой JSON/API слой." }]
+      "featuredLinks": [{ "href": "/web-scraping-ai-agents-2026/", "label": "AI-агенты для сбора данных с сайтов", "description": "Где agent-browser помогает, а где лучше оставить прямой JSON/API слой." }]
     },
     {
       "slug": "gstack",
@@ -52,7 +53,7 @@
       "description": "Инструменты для агентного рабочего флоу: что пробовать, что выкидывать, где реальная польза.",
       "aliases": ["ai tools", "dev setup", "productivity"],
       "articlePaths": ["/ru/blog/my-ai-setup-2026-claude-code-cursor-spokenly-ghostty/", "/claude-code-setup-mcp-hooks-skills-2026/", "/web-scraping-ai-agents-2026/", "/ai-tools-setup-january-2026/", "/ai-tools-march-2026-honest-review/", "/ai-tools-march-2026-review/", "/ru/articles/hermes-agent-vs-openclaw/", "/ru/articles/ai-tools-for-designers-design-engineering-agents/", "/cn-ai-tools-march-2026/"],
-      "featuredLinks": [{ "href": "/web-scraping-ai-agents-2026/", "label": "AI agents for web scraping", "description": "Практический тест: где агент помогает с API/XHR, Playwright и LLM extraction." }]
+      "featuredLinks": [{ "href": "/web-scraping-ai-agents-2026/", "label": "AI-агенты для сбора данных с сайтов", "description": "Практический тест: где агент помогает с API/XHR, Playwright и LLM extraction." }]
     },
     {
       "slug": "second-brain",
@@ -69,11 +70,12 @@
       "description": "Browser automation, agent-browser и новые способы доставать данные из сайтов.",
       "aliases": ["web scraping", "browser automation", "parsing"],
       "articlePaths": ["/web-scraping-ai-agents-2026/", "/how-to-parse-any-website/", "/how-to-get-a-telegram-channel-subscribers-list-in-python/"],
-      "featuredLinks": [{ "href": "/web-scraping-ai-agents-2026/", "label": "AI agents for web scraping", "description": "Обновленная 2026-иерархия: API/XHR, embedded JSON, Playwright/browser agent, LLM extraction." }]
+      "featuredLinks": [{ "href": "/web-scraping-ai-agents-2026/", "label": "AI-агенты для сбора данных с сайтов", "description": "Обновленная 2026-иерархия: API/XHR, embedded JSON, Playwright/browser agent, LLM extraction." }]
     },
     {
       "slug": "ton-data",
       "label": "TON-данные",
+      "enLabel": "TON data",
       "title": "TON-данные",
       "description": "On-chain analytics, TON research, Dune, EVAA, USDT и AI-ассистенты для анализа данных.",
       "aliases": ["ton", "data", "analytics", "dune"],
@@ -86,7 +88,7 @@
       "description": "Telegram bots, Mini Apps, voice workflows, AI-агенты в чатах и автоматизация через Telegram.",
       "aliases": ["telegram", "telegram automation", "telegram mini apps", "telegram stars"],
       "articlePaths": ["/ru/blog/vibecoding-telegram-mini-app-claude-code/", "/ru/articles/ai-agent-v-telegram-rabochiy-interfeis/", "/telegram-mcp-server-kak-sdelat/", "/telegram-mcp-server-guide/", "/183-ai-bots-telegram-44m-users/", "/how-to-get-a-telegram-channel-subscribers-list-in-python/"],
-      "featuredLinks": [{ "href": "/web-scraping-ai-agents-2026/", "label": "browser agents for data extraction", "description": "Что делать, когда Telegram-задача упирается в данные с внешнего сайта." }]
+      "featuredLinks": [{ "href": "/web-scraping-ai-agents-2026/", "label": "Как браузерные агенты собирают данные с сайтов", "description": "Что делать, когда Telegram-задача упирается в данные с внешнего сайта." }]
     },
     {
       "slug": "dokku",

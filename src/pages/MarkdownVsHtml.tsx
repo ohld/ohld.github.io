@@ -9,8 +9,9 @@ const COVER_ALT = 'Мем-обложка HTML > Markdown: исходная Pinte
 
 const ARTICLE_HTML = `
 <div class="mvh-meta">
-  Адаптация статьи Tariq из команды Claude Code · перевод и комментарии Дана Охлопкова<br>
-  Оригинал: <a href="https://x.com/trq212/status/2052809885763747935" target="_blank" rel="noopener">x.com/trq212</a> · примеры автора: <a href="https://thariqs.github.io/html-effectiveness" target="_blank" rel="noopener">thariqs.github.io/html-effectiveness</a>
+  Адаптация статьи Tariq из команды Claude Code, перевод и комментарии Дана Охлопкова<br>
+  Оригинал: <a href="https://x.com/trq212/status/2052809885763747935" target="_blank" rel="noopener">x.com/trq212</a><br>
+  Примеры автора: <a href="https://thariqs.github.io/html-effectiveness" target="_blank" rel="noopener">thariqs.github.io/html-effectiveness</a>
 </div>
 
 <figure class="mvh-cover">
@@ -325,79 +326,64 @@ const ARTICLE_HTML = `
 <p>Финальная мысль автора, которая мне зашла больше всего: реальная причина любви к HTML — это <strong>ощущение, что ты в курсе того, что делает агент</strong>. Когда я перестал читать длинные markdown-планы, у меня появился страх, что я отдал управление и просто доверяю Claude. С HTML я снова в loop'е — потому что артефакт читать действительно интересно.</p>
 
 <div class="mvh-signature">
-  Адаптация: Дан Охлопков (<a href="https://t.me/+klIZiMe4w30zZTgy" target="_blank" rel="noopener">@danokhlopkov</a>) · 2026-05-09<br>
+  Адаптация: Дан Охлопков (<a href="https://t.me/+klIZiMe4w30zZTgy" target="_blank" rel="noopener">@danokhlopkov</a>), 9 мая 2026<br>
   Оригинал: Tariq, Claude Code team · <a href="https://x.com/trq212/status/2052809885763747935" target="_blank" rel="noopener">x.com/trq212</a>
 </div>
 `
 
 const ARTICLE_CSS = `
 .mvh-page {
-  --mvh-bg: #fafaf7;
-  --mvh-fg: #1a1a1a;
-  --mvh-muted: #555;
-  --mvh-accent: #c0392b;
-  --mvh-soft: #f5f1e8;
-  --mvh-border: #e0dccc;
-  --mvh-pro: #2d7a3e;
-  --mvh-con: #b03a2e;
-  font-family: -apple-system, "SF Pro Text", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
-  color: var(--mvh-fg);
-  background: var(--mvh-bg);
+  --mvh-soft: rgba(26, 26, 26, 0.04);
+  width: 100%;
   max-width: 760px;
   margin: 0 auto;
-  padding: 24px 24px 80px;
   line-height: 1.65;
   font-size: 17px;
 }
 .mvh-page * { box-sizing: border-box; }
 .mvh-page > * { max-width: 100%; }
 .mvh-page h1 { font-size: 38px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.02em; }
-.mvh-page h2 { font-size: 26px; margin: 48px 0 12px; letter-spacing: -0.01em; border-bottom: 2px solid var(--mvh-border); padding-bottom: 6px; }
-.mvh-page h3 { font-size: 19px; margin: 28px 0 8px; color: var(--mvh-accent); }
+.mvh-page h2 { font-size: 24px; line-height: 1.2; margin: 40px 0 12px; }
+.mvh-page h3 { font-size: 19px; margin: 28px 0 8px; }
 .mvh-page p { margin: 12px 0; }
-.mvh-page a { color: var(--mvh-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.mvh-page a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .mvh-page a:hover { text-decoration-thickness: 2px; }
-.mvh-page .mvh-meta { color: var(--mvh-muted); font-size: 14px; margin-bottom: 32px; border-bottom: 1px solid var(--mvh-border); padding-bottom: 16px; }
-.mvh-page .mvh-meta a { color: var(--mvh-muted); }
+.mvh-page .mvh-meta { color: var(--accent); font-size: 14px; margin-bottom: 24px; }
+.mvh-page .mvh-meta a { color: var(--accent); }
 .mvh-page .mvh-cover { margin: 0 0 28px; }
-.mvh-page .mvh-cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 6px; border: 1px solid var(--mvh-border); background: #111; }
-.mvh-page blockquote { margin: 20px 0; padding: 14px 20px; background: var(--mvh-soft); border: 1px solid var(--mvh-border); border-radius: 6px; font-style: italic; color: var(--mvh-muted); }
+.mvh-page .mvh-cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 4px; background: #111; }
+.mvh-page blockquote { margin: 20px 0; padding: 12px 16px; background: var(--mvh-soft); border-radius: 4px; }
 .mvh-page blockquote p { margin: 4px 0; }
-.mvh-page .mvh-answer { margin: 20px 0; padding: 16px 20px; border-left: 4px solid var(--mvh-accent); background: #fff; font-size: 16px; }
-.mvh-page code { font-family: "SF Mono", "Menlo", "Consolas", monospace; font-size: 14px; background: var(--mvh-soft); padding: 2px 6px; border-radius: 3px; }
+.mvh-page .mvh-answer { margin: 20px 0; }
+.mvh-page code { font-family: var(--mono); font-size: 14px; background: var(--mvh-soft); padding: 2px 5px; border-radius: 3px; }
 .mvh-page table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15px; }
-.mvh-page th, .mvh-page td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--mvh-border); vertical-align: top; }
-.mvh-page th { background: var(--mvh-soft); font-weight: 500; }
-.mvh-page .mvh-callout { background: var(--mvh-soft); border: 1px solid var(--mvh-border); border-radius: 6px; padding: 16px 20px; margin: 20px 0; }
-.mvh-page .mvh-callout-title { font-weight: 500; margin-bottom: 6px; color: var(--mvh-accent); }
+.mvh-page th, .mvh-page td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.mvh-page th { font-weight: 600; }
+.mvh-page .mvh-callout { background: var(--mvh-soft); border-radius: 4px; padding: 12px 16px; margin: 20px 0; }
+.mvh-page .mvh-callout-title { font-weight: 600; margin-bottom: 6px; }
 .mvh-page .mvh-pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
-.mvh-page .mvh-pros, .mvh-page .mvh-cons { padding: 16px 20px; border-radius: 6px; background: var(--mvh-soft); }
-.mvh-page .mvh-pros { border: 1px solid rgba(45, 122, 62, 0.26); }
-.mvh-page .mvh-cons { border: 1px solid rgba(176, 58, 46, 0.26); }
 .mvh-page .mvh-pros h4, .mvh-page .mvh-cons h4 { margin: 0 0 10px; font-size: 15px; }
-.mvh-page .mvh-pros h4 { color: var(--mvh-pro); }
-.mvh-page .mvh-cons h4 { color: var(--mvh-con); }
 .mvh-page .mvh-pros ul, .mvh-page .mvh-cons ul { margin: 0; padding-left: 18px; }
 .mvh-page .mvh-pros li, .mvh-page .mvh-cons li { margin: 4px 0; font-size: 15px; }
-.mvh-page .mvh-prompt-box { background: #fff; border: 1px solid var(--mvh-border); border-radius: 6px; padding: 14px 18px; margin: 14px 0; font-size: 15px; }
-.mvh-page .mvh-prompt-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mvh-accent); font-weight: 500; margin-bottom: 6px; }
-.mvh-page .mvh-prompt-box code { background: none; padding: 0; font-style: italic; color: var(--mvh-fg); font-family: inherit; font-size: 15px; }
+.mvh-page .mvh-prompt-box { background: var(--mvh-soft); border-radius: 4px; padding: 12px 16px; margin: 14px 0; font-size: 15px; }
+.mvh-page .mvh-prompt-label { font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+.mvh-page .mvh-prompt-box code { background: none; padding: 0; color: var(--text); font-family: inherit; font-size: 15px; }
 .mvh-page ul.mvh-bullets { list-style: none; padding-left: 0; }
 .mvh-page ul.mvh-bullets li { padding-left: 22px; position: relative; margin: 8px 0; }
-.mvh-page ul.mvh-bullets li::before { content: "▪"; position: absolute; left: 4px; color: var(--mvh-accent); font-weight: 500; }
-.mvh-page .mvh-toc { background: var(--mvh-soft); border-radius: 6px; padding: 16px 24px; margin: 24px 0 40px; font-size: 15px; }
-.mvh-page .mvh-toc-title { font-weight: 500; margin-bottom: 8px; text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; color: var(--mvh-muted); }
+.mvh-page ul.mvh-bullets li::before { content: "▪"; position: absolute; left: 4px; color: var(--accent); }
+.mvh-page .mvh-toc { margin: 24px 0 40px; font-size: 15px; }
+.mvh-page .mvh-toc-title { font-weight: 600; margin-bottom: 8px; }
 .mvh-page .mvh-toc ol { margin: 0; padding-left: 20px; }
 .mvh-page .mvh-toc li { margin: 4px 0; }
-.mvh-page .mvh-toc a { color: var(--mvh-fg); text-decoration: none; }
-.mvh-page .mvh-toc a:hover { color: var(--mvh-accent); }
-.mvh-page .mvh-diagram { background: #fff; border: 1px solid var(--mvh-border); border-radius: 6px; padding: 20px; margin: 24px 0; text-align: center; }
+.mvh-page .mvh-toc a { color: var(--text); text-decoration: none; }
+.mvh-page .mvh-toc a:hover { color: var(--link); }
+.mvh-page .mvh-diagram { margin: 24px 0; text-align: center; }
 .mvh-page .mvh-diagram svg { max-width: 100%; height: auto; }
-.mvh-page .mvh-diagram-caption { font-size: 13px; color: var(--mvh-muted); margin-top: 8px; font-style: italic; }
-.mvh-page .mvh-signature { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--mvh-border); color: var(--mvh-muted); font-size: 14px; }
-.mvh-page hr { border: none; border-top: 1px solid var(--mvh-border); margin: 32px 0; }
+.mvh-page .mvh-diagram-caption { font-size: 14px; color: var(--accent); margin-top: 8px; }
+.mvh-page .mvh-signature { margin-top: 48px; color: var(--accent); font-size: 14px; }
+.mvh-page hr { border: none; margin: 40px 0; }
 @media (max-width: 600px) {
-  .mvh-page { font-size: 16px; padding: 16px 16px 60px; }
+  .mvh-page { font-size: 16px; }
   .mvh-page h1 { font-size: 30px; }
   .mvh-page h2 { font-size: 22px; }
   .mvh-page table { table-layout: fixed; white-space: normal; }
@@ -442,9 +428,6 @@ export function MarkdownVsHtml() {
       <div className="subpage-header">
         <BackButton />
         <h1 className="subpage-title">Markdown мёртв — да здравствует HTML</h1>
-        <p className="subpage-subtitle">
-          Из курса · перевод поста Tariq из команды Claude Code, с моими примерами
-        </p>
       </div>
       <article id="article-content" className="mvh-page" dangerouslySetInnerHTML={{ __html: ARTICLE_HTML }} />
       <Footer />

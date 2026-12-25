@@ -149,7 +149,7 @@ export function articleEndingHtml(path: string) {
     <div class="article-ending-author">
       <img src="/assets/drafts/bot-revolution/telegram-cards/dan-channel-96.webp" alt="${text.author}" width="48" height="48" loading="lazy" />
       <div>
-        <a href="${text.about}"><strong>${text.author}</strong></a> ·
+        <a href="${text.about}"><strong>${text.author}</strong></a>
         <a href="https://www.linkedin.com/in/danokhlopkov/">LinkedIn</a>
         <p>${text.bio}</p>
       </div>

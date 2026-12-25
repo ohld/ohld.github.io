@@ -17,8 +17,8 @@ export function NotFound() {
       <div className="subpage-header">
         <h1 className="subpage-title">404 — Страница не найдена</h1>
         <p className="subpage-subtitle">Страница недоступна. This page is unavailable.</p>
-        <nav aria-label="Навигация / Navigation">
-          <a href="/ru/blog/">Блог</a>{' · '}<a href="/en/blog/">Blog in English</a>
+        <nav className="inline-links" aria-label="Навигация / Navigation">
+          <a href="/ru/blog/">Блог</a><a href="/en/blog/">Blog in English</a>
         </nav>
       </div>
     </main>

@@ -7,6 +7,7 @@ import { getImportedArticles } from './importedArticles'
 export interface TopicDefinition {
   slug: string
   label: string
+  enLabel?: string
   title: string
   description: string
   aliases: string[]
@@ -140,13 +141,4 @@ export const homeTopics = topicDefinitions.filter((topic) => homeTopicSlugs.incl
 
 export function topicPath(slug: string) {
   return `/topics/${slug}/`
-}
-
-export function slugifyTopicTag(tag: string) {
-  const normalized = tag.trim().toLowerCase()
-  return topicDefinitions.find((topic) => topic.aliases.includes(normalized) || topic.label.toLowerCase() === normalized)?.slug
-    || normalized
-      .replace(/&/g, 'and')
-      .replace(/[^a-z0-9а-яё]+/gi, '-')
-      .replace(/^-+|-+$/g, '')
 }

@@ -57,6 +57,7 @@ body.atlas-map-active {
 }
 
 .atlas-notes pre {
+  font-family: var(--mono);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   padding: 1em;
@@ -136,7 +137,7 @@ body.atlas-map-active {
 
 .atlas-play-button {
   border-color: rgba(104, 206, 255, 0.38);
-  background: linear-gradient(135deg, rgba(30, 121, 160, 0.72), rgba(84, 58, 170, 0.74));
+  background: #1d5f7e;
   font-weight: 650;
 }
 
@@ -278,7 +279,6 @@ body.atlas-map-active {
 
 .atlas-topic-filters .atlas-topic-share {
   color: rgba(244, 244, 241, 0.48);
-  font-family: var(--mono);
   font-size: 0.59rem;
   font-variant-numeric: tabular-nums;
 }
@@ -298,7 +298,6 @@ body.atlas-map-active {
   align-items: center;
   gap: 11px;
   color: rgba(244, 244, 241, 0.38);
-  font-family: var(--mono);
   font-size: 0.66rem;
 }
 
@@ -318,7 +317,7 @@ body.atlas-map-active {
 .atlas-timeline input[type='range']::-webkit-slider-runnable-track {
   height: 2px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #47cbef, #8f6bea 48%, #f35da8);
+  background: rgba(255, 255, 255, 0.24);
 }
 
 .atlas-timeline input[type='range']::-webkit-slider-thumb {
@@ -329,13 +328,13 @@ body.atlas-map-active {
   border: 2px solid #09090b;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.46), 0 0 12px rgba(77, 203, 239, 0.48);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.46);
 }
 
 .atlas-timeline input[type='range']::-moz-range-track {
   height: 2px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #47cbef, #8f6bea 48%, #f35da8);
+  background: rgba(255, 255, 255, 0.24);
 }
 
 .atlas-timeline input[type='range']::-moz-range-thumb {
@@ -396,7 +395,6 @@ body.atlas-map-active {
 
 .atlas-search-results small {
   color: #6fd6f5;
-  font-family: var(--mono);
   font-size: 0.64rem;
 }
 
@@ -481,7 +479,6 @@ body.atlas-map-active {
   margin-left: auto;
   color: rgba(244, 244, 241, 0.42);
   content: '+';
-  font-family: var(--mono);
   font-size: 0.86rem;
   transition: transform 140ms ease;
 }
@@ -493,7 +490,6 @@ body.atlas-map-active {
 .atlas-filter-panel summary small {
   overflow: hidden;
   color: rgba(244, 244, 241, 0.4);
-  font-family: var(--mono);
   font-size: 0.6rem;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -529,10 +525,7 @@ body.atlas-map-active {
 .atlas-insight-card small {
   width: 44px;
   color: rgba(255, 255, 255, 0.38);
-  font-family: var(--mono);
   font-size: 0.56rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   white-space: nowrap;
   grid-column: 1;
 }
@@ -562,7 +555,6 @@ body.atlas-map-active {
 
 .atlas-insight-card strong em {
   color: #75ddfb;
-  font-family: var(--mono);
   font-size: 0.61rem;
   font-style: normal;
   font-weight: 650;
@@ -668,7 +660,6 @@ body.atlas-map-active {
 
 .atlas-detail-meta time {
   color: #77d6f2;
-  font-family: var(--mono);
   font-size: 0.66rem;
   white-space: nowrap;
 }
@@ -707,7 +698,6 @@ body.atlas-map-active {
 .atlas-metrics {
   display: flex;
   color: rgba(244, 244, 241, 0.52);
-  font-family: var(--mono);
   font-size: 0.65rem;
   flex-wrap: wrap;
   gap: 8px 12px;
@@ -793,7 +783,6 @@ body.atlas-map-active {
 
 .atlas-neighbors small {
   color: #ee73b3;
-  font-family: var(--mono);
   font-size: 0.62rem;
 }
 
@@ -806,7 +795,6 @@ body.atlas-map-active {
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   background: #0d0f13;
   color: #7ad9f5;
-  font-family: var(--mono);
   font-size: 0.76rem;
 }
 

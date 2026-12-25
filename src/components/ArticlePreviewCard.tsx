@@ -1,14 +1,5 @@
 import type { BlogListItem } from '../blog'
-import { SITE_THUMBNAIL } from '../site'
-
-function formatDate(isoDate: string, lang: 'ru' | 'en') {
-  const dayAndMonth = new Date(isoDate).toLocaleDateString(lang === 'en' ? 'en-GB' : 'ru', {
-    day: 'numeric',
-    month: 'long',
-    timeZone: 'UTC',
-  })
-  return `${dayAndMonth} ${isoDate.slice(0, 4)}`
-}
+import { SITE_THUMBNAIL, formatDate } from '../site'
 
 export function ArticlePreviewCard({
   article,
