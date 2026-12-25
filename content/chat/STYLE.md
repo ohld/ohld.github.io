@@ -19,6 +19,6 @@ Ownership: this file owns the page rules 7-11. The general answer rules 1-6 mirr
 8. The only visible date is «Обновлено <дата>». No «Опубликовано», no «свежее обсуждение». `datePublished`/`dateModified` stay in JSON-LD and the sitemap.
 9. No «Собрал и проверил Дэн Охлопков · ответ подготовлен с помощью ИИ…» line; the author stays in JSON-LD.
 10. No «Источники в чате» block at the bottom.
-11. MCP card titled «Спроси у нашего AI» with one copyable line: «Подключи мне этот MCP: https://okhlopkov.com/mcp/». The agent reads /mcp/ for the rest.
+11. MCP block titled «Спроси у нашего AI» with one copyable line: «Подключи мне этот MCP: https://okhlopkov.com/mcp/». The agent reads /mcp/ for the rest.
 
 Facts stay exact when you rephrase around a link: numbers, dates, quotes and who said what do not change.
