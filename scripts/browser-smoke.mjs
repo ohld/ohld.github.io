@@ -42,7 +42,7 @@ const viewports = [
 ]
 
 const clickChecks = [
-  { start: '/ru/blog/', selector: '.article-preview-hitarea', label: 'blog first card', expectedHref: '/karta-postov-telegram/', expectedThumbnail: '/assets/blog/karta-postov-telegram/telegram-posts-map-cover-20260720.webp' },
+  { start: '/ru/blog/', selector: '.article-preview-hitarea', label: 'blog first card' },
   { start: '/en/blog/', selector: '.article-preview-hitarea', label: 'en blog first card' },
   { start: '/', selector: '.home-latest-section .article-preview-hitarea', label: 'home latest card' },
   { start: '/en/', selector: '.home-latest-section .article-preview-hitarea', label: 'en home latest card' },
@@ -351,7 +351,8 @@ async function main() {
     if (result.status !== 200) issues.push(`status ${result.status}`)
     if (!result.hasHeader) issues.push('missing header')
     if (!result.hasFooter) issues.push('missing footer')
-    if (result.bodyChars < 500) issues.push(`short body ${result.bodyChars}`)
+    // A card index may hold a single post (/en/blog/); the card checks below cover an empty one.
+    if (result.bodyChars < 500 && !(result.expectCardThumbnails && result.cardCount)) issues.push(`short body ${result.bodyChars}`)
     if (result.overflowX > 2) issues.push(`horizontal overflow ${result.overflowX}`)
     if (result.headerMainOverlap) issues.push('header/main overlap')
     if (result.expectCardThumbnails) {

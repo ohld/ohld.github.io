@@ -1,6 +1,6 @@
-import importedIndex from '../content/articles/imported-index.json'
-import localizedGroups from '../content/articles/localized-groups.json'
-import { getEnhancedArticleDescription, getEnhancedArticleTitle } from './articleSeoEnhancements'
+import importedIndex from '../content/articles/imported-index.json' with { type: 'json' }
+import localizedGroups from '../content/articles/localized-groups.json' with { type: 'json' }
+import { getEnhancedArticleDescription, getEnhancedArticleTitle } from './articleSeoEnhancements.ts'
 import type { BlogListItem } from './blog'
 
 type ArticleLang = 'ru' | 'en' | 'zh'
@@ -46,9 +46,7 @@ export function getImportedArticles() {
   return importedArticles
 }
 
-export function importedArticleListItem(pathname: string): BlogListItem | null {
-  const article = getImportedArticleByPath(pathname)
-  if (!article) return null
+export function importedArticleToListItem(article: ImportedArticle): BlogListItem {
   return {
     path: article.path,
     title: article.title,
@@ -58,10 +56,6 @@ export function importedArticleListItem(pathname: string): BlogListItem | null {
     tags: article.tags,
     thumbnail: article.heroImage,
   }
-}
-
-export function importedArticleListItems(paths: string[]) {
-  return paths.map(importedArticleListItem).filter((item): item is BlogListItem => Boolean(item))
 }
 
 export function importedArticleAlternates(pathname: string) {

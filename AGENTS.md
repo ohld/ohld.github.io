@@ -21,6 +21,8 @@ Update an existing page before creating a new one (Dan, 2026-12-01). An indexed 
 
 Use the canonical route `/ru/blog/<slug>/` or `/en/blog/<slug>/`. A React route by itself is not a published page on GitHub Pages: the build must emit `dist/<lang>/blog/<slug>/index.html`, otherwise a direct production visit can fall through to the homepage/404 shell.
 
+Home, blog, article and topic lists, their static HTML and Markdown copies and the sitemap are automatic (`src/blog.ts`, `src/topics.ts`; the build syncs the registries and the deploy sends IndexNow the changed URLs): never list a new article by hand. Give it correct `tags`, because a topic takes an article whose whole tag equals its label or an alias in `content/topic-hubs.json`.
+
 Write the post, then register and check it:
 
 ```sh

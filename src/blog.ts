@@ -1,12 +1,15 @@
-import mapMeta from '../content/telegram-map/meta.json'
+import legacyRedirects from '../content/articles/legacy-redirects.json' with { type: 'json' }
+import mapMeta from '../content/telegram-map/meta.json' with { type: 'json' }
 import {
   generatedEnglishArticleItems,
   generatedEnglishBlogItems,
   generatedRussianArticleItems,
   generatedRussianBlogItems,
   generatedArticlePath,
-} from './generatedBlogMetadata'
-import { importedArticleListItems } from './importedArticles'
+} from './generatedBlogMetadata.ts'
+import { getImportedArticles, importedArticleToListItem } from './importedArticles.ts'
+
+// These lists are also the static ones: scripts/prerender.mjs imports this module, so keep it Node-importable.
 
 export interface BlogArticle {
   slug: string
@@ -59,12 +62,18 @@ export function latestUniqueItems(items: BlogListItem[], limit: number): BlogLis
     .map(({ item }) => item)
 }
 
-function withoutItemPaths(items: BlogListItem[], excludedItems: BlogListItem[]): BlogListItem[] {
-  const excluded = new Set(excludedItems.map((item) => listItemKey(item.path)))
-  return items.filter((item) => !excluded.has(listItemKey(item.path)))
+const redirectedPaths = new Set(legacyRedirects.map((redirect) => listItemKey(redirect.from)))
+
+// Every list is newest first and never links to a redirected address.
+function liveItems(items: BlogListItem[]) {
+  return latestUniqueItems(items.filter((item) => !redirectedPaths.has(listItemKey(item.path))), Infinity)
 }
 
-export const russianBlogItems: BlogListItem[] = [
+function importedItems(lang: 'ru' | 'en') {
+  return getImportedArticles().filter((article) => article.lang === lang).map(importedArticleToListItem)
+}
+
+export const russianBlogItems: BlogListItem[] = liveItems([
   {
     path: '/karta-postov-telegram/',
     title: mapMeta.title,
@@ -75,15 +84,7 @@ export const russianBlogItems: BlogListItem[] = [
     thumbnail: '/assets/blog/karta-postov-telegram/telegram-posts-map-cover-20260720.webp',
   },
   ...generatedRussianBlogItems,
-  ...importedArticleListItems([
-    '/claude-code-nastrojka-mcp-hooks-skills-2026/',
-    '/vtoroj-mozg-ai-assistent-obsidian-claude-code/',
-    '/luchshie-skills-mcp-claude-code-agent-browser/',
-    '/claude-code-compaction-kak-rabotaet/',
-    '/claude-codex-dual-review/',
-    '/ai-agent-forum-telegram-chat-agenty/',
-  ]),
-]
+])
 
 export const seoArticles: BlogArticle[] = [
   {
@@ -105,7 +106,7 @@ export const seoArticles: BlogArticle[] = [
   },
 ]
 
-export const russianArticleItems: BlogListItem[] = [
+export const russianArticleItems: BlogListItem[] = liveItems([
   ...generatedRussianArticleItems,
   ...seoArticles.map((article) => ({
     path: articlePath(article.slug),
@@ -125,26 +126,18 @@ export const russianArticleItems: BlogListItem[] = [
     tags: ['AI Agents', 'HTML', 'Markdown', 'Claude Code'],
     thumbnail: '/assets/articles/markdown-vs-html/html-vs-markdown-cover.webp',
   },
-]
+  ...importedItems('ru'),
+])
 
-export const englishArticleItems: BlogListItem[] = [
+export const englishArticleItems: BlogListItem[] = liveItems([
   ...generatedEnglishArticleItems,
-  ...importedArticleListItems([
-    '/web-scraping-ai-agents-2026/',
-    '/claude-code-compaction-explained/',
-  ]),
-]
+  ...importedItems('en'),
+])
 
-export const englishBlogItems: BlogListItem[] = withoutItemPaths([
-  ...generatedEnglishBlogItems,
-  ...importedArticleListItems([
-    '/claude-code-setup-mcp-hooks-skills-2026/',
-    '/second-brain-obsidian-claude-code/',
-    '/web-scraping-ai-agents-2026/',
-    '/en-show-me-ai-setup-ghostty-ownyourchat-descript/',
-    '/ai-tools-setup-january-2026/',
-  ]),
-], englishArticleItems)
+// Without a single English post /en/blog/ shows the latest English articles instead of an empty page.
+export const englishBlogItems: BlogListItem[] = generatedEnglishBlogItems.length
+  ? liveItems(generatedEnglishBlogItems)
+  : englishArticleItems.slice(0, 24)
 
 export function blogPath(slug: string) {
   return `/ru/blog/${slug}/`

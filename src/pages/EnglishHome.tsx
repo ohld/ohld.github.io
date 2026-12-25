@@ -3,6 +3,7 @@ import { Footer } from '../components/Footer'
 import { absoluteUrl } from '../site'
 import { useDocumentMeta } from '../useDocumentMeta'
 import { englishArticleItems, englishBlogItems, latestUniqueItems } from '../blog'
+import { homeTopics, topicPath } from '../topics'
 
 const latestWritingItems = latestUniqueItems([...englishBlogItems, ...englishArticleItems], 6)
 
@@ -45,14 +46,9 @@ export function EnglishHome() {
         <section aria-labelledby="home-topics">
           <h2 id="home-topics">Topics</h2>
           <ul className="home-links home-links-topics">
-            <li><a href="/topics/ai-agents/">AI agents</a></li>
-            <li><a href="/topics/ai-tools/">AI tools</a></li>
-            <li><a href="/topics/claude-code/">Claude Code</a></li>
-            <li><a href="/topics/codex/">Codex</a></li>
-            <li><a href="/topics/web-scraping/">Web scraping</a></li>
-            <li><a href="/topics/ton-data/">TON data</a></li>
-            <li><a href="/topics/telegram-automation/">Telegram automation</a></li>
-            <li><a href="/topics/second-brain/">Second brain</a></li>
+            {homeTopics.map((topic) => (
+              <li key={topic.slug}><a href={topicPath(topic.slug)}>{topic.homeEnLabel || topic.enLabel || topic.label}</a></li>
+            ))}
           </ul>
         </section>
       </main>

@@ -4,6 +4,7 @@
 // emits the static page, sitemap entry, cards and .md mirror. Never commits or pushes.
 //   npm run publish:blog -- --file content/blog-posts/<name>.md
 //   npm run check:blog-registry        (fails when a registry differs from the Markdown files)
+// `npm run build` runs --sync, so the React lists always match the Markdown files.
 import fs from 'node:fs'
 import path from 'node:path'
 import ts from 'typescript'
@@ -151,6 +152,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       const stale = staleRegistries(root).map(([file]) => file)
       assert(!stale.length, `${stale.join(', ')} out of sync with content Markdown; run npm run publish:blog -- --file <path.md>`)
       console.log('✓ blog registries match content Markdown')
+    } else if (args[0] === '--sync' && args.length === 1) {
+      writeRegistries(root)
     } else {
       assert(args[0] === '--file' && args[1] && args.length === 2, 'Usage: npm run publish:blog -- --file content/blog-posts/<name>.md')
       console.log(JSON.stringify(publish(root, path.resolve(args[1])), null, 2))

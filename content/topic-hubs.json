@@ -1,6 +1,6 @@
 {
   "minItemsForIndex": 2,
-  "homeTopicSlugs": ["ai-agents", "ai-tools", "claude-code", "codex", "mcp", "web-scraping", "gstack", "openclaw", "hermes-agent", "ton-data", "telegram-automation"],
+  "homeTopicSlugs": ["ai-agents", "ai-tools", "claude-code", "codex", "web-scraping", "ton-data", "telegram-automation", "second-brain"],
   "hubs": [
     {
       "slug": "ai-agents",
@@ -8,7 +8,7 @@
       "enLabel": "AI agents",
       "title": "AI-агенты",
       "description": "Практические материалы про агентные флоу, Claude Code, Codex, skills, ревью и рабочий контекст.",
-      "aliases": ["ai agents", "agents", "ai coding", "ai"],
+      "aliases": ["ai agents", "agents", "ai coding"],
       "articlePaths": ["/ru/blog/ai-agents-s-chego-nachat/", "/ru/articles/ai-agent-v-telegram-rabochiy-interfeis/", "/ru/blog/business-on-ai-agent-claude-code-paperclip-gstack/", "/ru/articles/hermes-agent-vs-openclaw/", "/claude-code-nastrojka-mcp-hooks-skills-2026/", "/claude-codex-dual-review/", "/web-scraping-ai-agents-2026/", "/21-question-ai-agent/", "/21-questions-ai-agent-knowledge-gaps/"],
       "featuredLinks": [{ "href": "/web-scraping-ai-agents-2026/", "label": "AI-агенты для сбора данных с сайтов" }]
     },
@@ -17,7 +17,7 @@
       "label": "Claude Code",
       "title": "Claude Code",
       "description": "Сетап, skills, MCP, compaction, workflow и реальные ограничения Claude Code.",
-      "aliases": ["claude code", "skills"],
+      "aliases": ["claude code"],
       "articlePaths": ["/claude-code-nastrojka-mcp-hooks-skills-2026/", "/claude-code-setup-mcp-hooks-skills-2026/", "/claude-code-compaction-kak-rabotaet/", "/claude-code-compaction-explained/", "/ru/blog/claude-code-vs-codex-perehod/", "/ru/articles/kak-pravilno-pisat-skilly-claude-code-7-oshibok/"],
       "featuredLinks": [{ "href": "/web-scraping-ai-agents-2026/", "label": "Как браузерные агенты собирают данные с сайтов" }]
     },
@@ -49,6 +49,7 @@
     {
       "slug": "ai-tools",
       "label": "AI Tools",
+      "homeEnLabel": "AI tools",
       "title": "AI-инструменты",
       "description": "Инструменты для агентного рабочего флоу: что пробовать, что выкидывать, где реальная польза.",
       "aliases": ["ai tools", "dev setup", "productivity"],
@@ -58,14 +59,17 @@
     {
       "slug": "second-brain",
       "label": "Second Brain",
+      "homeLabel": "Second brain",
+      "homeEnLabel": "Second brain",
       "title": "Second Brain",
       "description": "Obsidian, markdown vaults, wiki-ссылки, raw notes и персональный рабочий контекст для агентов.",
-      "aliases": ["second brain", "obsidian", "gbrain"],
+      "aliases": ["second brain", "obsidian"],
       "articlePaths": ["/vtoroj-mozg-ai-assistent-obsidian-claude-code/", "/second-brain-obsidian-claude-code/", "/ru/blog/ai-transformaciya-kompanii-obshchiy-kontekst-skills-gbrain/"]
     },
     {
       "slug": "web-scraping",
       "label": "Web Scraping",
+      "homeEnLabel": "Web scraping",
       "title": "Web scraping",
       "description": "Browser automation, agent-browser и новые способы доставать данные из сайтов.",
       "aliases": ["web scraping", "browser automation", "parsing"],
@@ -76,17 +80,20 @@
       "slug": "ton-data",
       "label": "TON-данные",
       "enLabel": "TON data",
+      "homeLabel": "Данные TON",
       "title": "TON-данные",
       "description": "On-chain analytics, TON research, Dune, EVAA, USDT и AI-ассистенты для анализа данных.",
-      "aliases": ["ton", "data", "analytics", "dune"],
+      "aliases": ["ton", "dune"],
       "articlePaths": ["/en/articles/ton-on-chain-data-analysis-dune/", "/en/articles/how-to-analyze-ton-users-and-token-flows-on-dune/", "/evaa-strategies-onchain-research/", "/ru/articles/gde-deshevle-kupit-telegram-stars/"]
     },
     {
       "slug": "telegram-automation",
       "label": "Telegram",
+      "homeLabel": "Автоматизация Telegram",
+      "homeEnLabel": "Telegram automation",
       "title": "Telegram-автоматизация",
       "description": "Telegram bots, Mini Apps, voice workflows, AI-агенты в чатах и автоматизация через Telegram.",
-      "aliases": ["telegram", "telegram automation", "telegram mini apps", "telegram stars"],
+      "aliases": ["telegram", "telegram automation", "telegram mini apps"],
       "articlePaths": ["/ru/blog/vibecoding-telegram-mini-app-claude-code/", "/ru/articles/ai-agent-v-telegram-rabochiy-interfeis/", "/telegram-mcp-server-kak-sdelat/", "/telegram-mcp-server-guide/", "/183-ai-bots-telegram-44m-users/", "/how-to-get-a-telegram-channel-subscribers-list-in-python/"],
       "featuredLinks": [{ "href": "/web-scraping-ai-agents-2026/", "label": "Как браузерные агенты собирают данные с сайтов" }]
     },

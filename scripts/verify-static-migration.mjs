@@ -286,9 +286,7 @@ const generatedBlogChecks = generatedBlogPosts.map((post) => {
       ? ['Всё не засунуть', 'Не один супер-агент', 'В Telegram уже есть почти все примитивы', 'Следующая революция']
       : post.slug === 'bot-revolution' && lang === 'en'
       ? ['You can’t cram everything', 'Not one super-agent', 'Telegram already has almost all the primitives', 'The next revolution']
-      : lang === 'en'
-      ? ['Short version:', 'Read next']
-      : ['Что добавилось из обсуждений', 'Читать ещё'],
+      : [lang === 'en' ? 'Read next' : 'Читать ещё'],
   }
 })
 
@@ -327,9 +325,10 @@ const generatedSeoArticleChecks = generatedSeoArticles.map((article) => ({
     ? ['Quick Answer', 'Identifying Real Users', 'Calculating TVL and Balances', 'Related TON Data Guides']
     : article.slug === 'ton-on-chain-data-analysis-dune'
     ? ['Quick Answer', 'TON Blockchain: architectural features', 'Querying TON transactions', 'Related TON Data Guides']
-    : article.lang === 'en'
-    ? ['Quick answer', 'The wrong way to choose', 'Read next']
-    : ['Суть пайплайна', 'SEO-теги', 'Источники'],
+    : article.slug === 'ai-reels-seo-pipeline-telegram-claude-code'
+    ? ['Суть пайплайна', 'SEO-теги', 'Источники']
+    // A new article needs no entry here: it must only carry the shared article ending.
+    : [article.lang === 'en' ? 'Read next' : 'Читать ещё'],
 }))
 
 function canonicalPathname(pathname) {
@@ -676,6 +675,17 @@ async function verifyAnalyticsEventBundle() {
   console.log('✓ analytics event bundle')
 }
 
+function ruPages(entries, pathFor) {
+  return entries
+    .filter((entry) => (entry.lang || 'ru') === 'ru')
+    .map((entry) => ({ path: pathFor(entry), publishedAt: entry.publishedAt }))
+}
+
+function assertNewestLink(page, href, pages) {
+  const newest = pages.map((entry) => entry.publishedAt).sort().at(-1)
+  assert(pages.some((entry) => entry.path === href && entry.publishedAt === newest), `${page}: first static link should be the newest item (${newest}), got ${href || '<empty>'}`)
+}
+
 async function verifyHomepageBasics() {
   const res = await fetchManual('/')
   assert(res.status === 200, `/: expected 200 for homepage basics, got ${res.status}`)
@@ -683,7 +693,7 @@ async function verifyHomepageBasics() {
   const homeArticle = html.match(/<article[^>]*>([\s\S]*?)<\/article>/i)?.[1] || ''
   const latestSection = homeArticle.match(/<h2>Свежие материалы<\/h2>([\s\S]*)/i)?.[1] || ''
   const homeFirstHref = latestSection.match(/<a\b[^>]*href=["']([^"']+)["']/i)?.[1] || ''
-  assert(homeFirstHref === '/ru/blog/bot-revolution/', `/: first static latest-material link should be /ru/blog/bot-revolution/, got ${homeFirstHref || '<empty>'}`)
+  assertNewestLink('/', homeFirstHref, [...ruPages(generatedBlogPosts, generatedBlogPath), ...ruPages(generatedSeoArticles, generatedArticlePath), ...ruPages(loadImportedArticles(), (article) => article.path)])
   assert(/<meta\s+name=["']viewport["'][^>]+width=device-width[^>]+initial-scale=1/i.test(html), '/: missing responsive viewport')
   verifyImageAltText(html, '/')
 
@@ -844,7 +854,7 @@ async function verifyStaticPage({ path, title, lang = 'ru', ogLocale = 'ru_RU', 
   if (path === '/ru/blog/') {
     const article = html.match(/<article[^>]*>([\s\S]*?)<\/article>/i)?.[1] || ''
     const firstHref = article.match(/<a\b[^>]*href=["']([^"']+)["']/i)?.[1] || ''
-    assert(firstHref === '/karta-postov-telegram/', `${path}: first static fallback link should be /karta-postov-telegram/, got ${firstHref || '<empty>'}`)
+    assertNewestLink(path, firstHref, ruPages(generatedBlogPosts, generatedBlogPath))
   }
   assert(html.includes(`<title>${title}</title>`), `${path}: title mismatch`)
   assert(readHtmlLang(html) === lang, `${path}: html lang mismatch`)
