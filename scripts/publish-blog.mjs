@@ -110,6 +110,7 @@ export function validatePost(root, contentFile) {
   }
   length(meta.seoTitle || meta.title, 55, 65, meta.seoTitle ? 'seoTitle' : 'title')
   length(meta.seoDescription || meta.description, 140, 160, meta.seoDescription ? 'seoDescription' : 'description')
+  if (!meta.tags) warnings.push('no tags: the post will be in no topic')
   return { canonical_path: self.canonical_path, warnings }
 }
 

@@ -706,6 +706,17 @@ function assignCollectionFallbackMarkdown() {
 
 assignCollectionFallbackMarkdown()
 
+// A list page changes when its newest article appears. This date is its lastmod, and IndexNow compares lastmod.
+const newestDate = (items) => items.map((item) => item.publishedAt.slice(0, 10)).sort().at(-1)
+for (const [slug, items] of [
+  ['home', [...russianBlogItems, ...russianArticleItems]],
+  ['en', [...englishBlogItems, ...englishArticleItems]],
+  ['ru-blog', russianBlogItems],
+  ['ru-articles', russianArticleItems],
+  ['en-blog', englishBlogItems],
+  ['en-articles', englishArticleItems],
+]) ROUTES.find((route) => route.slug === slug).updatedAt = newestDate(items)
+
 for (const topic of topicDefinitions) {
   ROUTES.push({
     path: `/topics/${topic.slug}`,
@@ -720,6 +731,7 @@ for (const topic of topicDefinitions) {
     },
     kind: 'topic-page',
     topicTitle: topic.title,
+    updatedAt: newestDate(getTopicItems(topic.slug)),
     markdown: topicMarkdown(topic),
   })
 }
@@ -735,6 +747,7 @@ ROUTES.push({
     'x-default': `${SITE_URL}/archive/`,
   },
   kind: 'archive-page',
+  updatedAt: newestDate(getAllArticleItems()),
   markdown: archiveMarkdown(),
 })
 
