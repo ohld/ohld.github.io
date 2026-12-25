@@ -1,6 +1,5 @@
 import { BackButton } from '../components/BackButton'
 import { Footer } from '../components/Footer'
-import { ArrowRightUpIcon } from '../components/Icons'
 import { openUrl } from '../openUrl'
 import { absoluteUrl, socialLinks } from '../site'
 import { useDocumentMeta } from '../useDocumentMeta'
@@ -98,10 +97,7 @@ export function EnglishAbout() {
         </p>
       </div>
 
-      <div className="section-label">
-        <span>Experience</span>
-        <div className="section-label-line" />
-      </div>
+      <h2 className="section-title">Experience</h2>
 
       {experience.map((role) => (
         <div key={`${role.company}-${role.title}`} className="experience-card">
@@ -122,7 +118,7 @@ export function EnglishAbout() {
               onClick={() => openUrl(role.link, 'about_en', role.linkLabel || role.company)}
               role="link"
             >
-              {role.linkLabel} <ArrowRightUpIcon size={12} />
+              {role.linkLabel}
             </span>
           )}
         </div>
@@ -134,7 +130,6 @@ export function EnglishAbout() {
         role="link"
       >
         <span>Full profile on LinkedIn</span>
-        <ArrowRightUpIcon size={20} />
       </div>
 
       <Footer />

@@ -4,7 +4,7 @@ import { BackButton } from './BackButton'
 import { Footer } from './Footer'
 import { enhanceCodeBlocks } from '../codeBlocks'
 import { articleHeroSource, imageDimensionsForUrl } from '../imageMetadata'
-import { absoluteUrl } from '../site'
+import { absoluteUrl, formatDate } from '../site'
 import { buildArticleStructuredData, faqItemsFromHtml, htmlToPlainText } from '../structuredData'
 import { useArticleSectionLinks } from '../useArticleSectionLinks'
 import { useDocumentMeta } from '../useDocumentMeta'
@@ -104,12 +104,12 @@ export function ArticleLayout({
       <article ref={bodyHtml ? articleRef : undefined} id="article-content" className="blog-article generated-blog-post article-engine" data-article-engine="article">
         <div className="subpage-header">
           <BackButton to={backTo} />
-          <div className="blog-article-meta">
-            <span>{date}</span>
-            <span>{readingTime}</span>
-          </div>
           <h1 className="subpage-title">{title}</h1>
           {description && <p className="subpage-subtitle">{description}</p>}
+          <div className="blog-article-meta">
+            <time dateTime={date}>{formatDate(date, lang)}</time>
+            <span>{readingTime}</span>
+          </div>
         </div>
 
         {heroImage && (

@@ -89,3 +89,10 @@ export function absoluteUrl(path = '/') {
   const cleanPath = path.startsWith('/') ? path : `/${path}`
   return `${SITE_URL}${cleanPath}`
 }
+
+export function formatDate(isoDate: string, lang: string = 'ru') {
+  const date = new Date(isoDate)
+  if (lang === 'zh') return date.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
+  const dayAndMonth = date.toLocaleDateString(lang === 'en' ? 'en-GB' : 'ru', { day: 'numeric', month: 'long', timeZone: 'UTC' })
+  return `${dayAndMonth} ${isoDate.slice(0, 4)}`
+}

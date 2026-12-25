@@ -6,7 +6,7 @@ import { useDocumentMeta } from '../useDocumentMeta'
 export function Privacy() {
   useDocumentMeta({
     title: 'Privacy Policy — okhlopkov.com',
-    description: 'Privacy policy for okhlopkov.com and the OHLD MCP server: analytics, Telegram sign-in, MCP search logs and data deletion.',
+    description: 'Privacy policy for okhlopkov.com, the OHLD MCP server and @fiztehbot: analytics, Telegram sign-in, search logs, remembered facts and data deletion.',
     canonical: absoluteUrl('/privacy/'),
     lang: 'en',
   })
@@ -16,7 +16,7 @@ export function Privacy() {
       <div className="subpage-header">
         <BackButton />
         <h1 className="subpage-title">Privacy Policy</h1>
-        <p className="subpage-subtitle">Effective date: December 20, 2026</p>
+        <p className="subpage-subtitle">Effective date: December 24, 2026</p>
       </div>
 
       <div className="info-card">
@@ -28,10 +28,7 @@ export function Privacy() {
         </p>
       </div>
 
-      <div className="section-label">
-        <span>Analytics</span>
-        <div className="section-label-line" />
-      </div>
+      <h2 className="section-title">Analytics</h2>
 
       <div className="info-card">
         <p>
@@ -57,10 +54,7 @@ export function Privacy() {
         </p>
       </div>
 
-      <div className="section-label">
-        <span>Use of Data</span>
-        <div className="section-label-line" />
-      </div>
+      <h2 className="section-title">Use of Data</h2>
 
       <div className="info-card">
         <p>
@@ -69,10 +63,7 @@ export function Privacy() {
         </p>
       </div>
 
-      <div className="section-label">
-        <span>External Links</span>
-        <div className="section-label-line" />
-      </div>
+      <h2 className="section-title">External Links</h2>
 
       <div className="info-card">
         <p>
@@ -81,43 +72,31 @@ export function Privacy() {
         </p>
       </div>
 
-      <div className="section-label">
-        <span>OHLD MCP Server</span>
-        <div className="section-label-line" />
-      </div>
+      <h2 className="section-title">OHLD MCP Server</h2>
 
       <div className="info-card">
         <p>The OHLD MCP server at <a href="https://mcp.okhlopkov.com/" target="_blank" rel="noopener noreferrer">https://mcp.okhlopkov.com/mcp</a> lets AI assistants such as Claude, ChatGPT, Cursor and Codex search practitioner experience from Russian-speaking AI Telegram communities. It has three tools: <code>community_search</code>, <code>community_whats_new</code> and <code>community_feedback</code>.</p>
         <p>The searchable content is public: messages from the public Telegram chats <a href="https://t.me/ohld_chat" target="_blank" rel="noopener noreferrer">@ohld_chat</a> and @eaccchat, posts from the public channel <a href="https://t.me/danokhlopkov" target="_blank" rel="noopener noreferrer">@danokhlopkov</a>, and posts from a reviewed list of public Telegram channels about AI. Results show the message text, its date and the author name or username as published in Telegram. Results from @ohld_chat, @danokhlopkov and the reviewed channels link to the original message; results from other chats have no link. Public message text from these sources is also sent to the AI model listed below to extract short insights; the prompts do not include author names.</p>
       </div>
 
-      <div className="section-label">
-        <span>MCP: Sign-in With Telegram</span>
-        <div className="section-label-line" />
-      </div>
+      <h2 className="section-title">MCP: Sign-in With Telegram</h2>
 
       <div className="info-card">
         <p>To connect the server, you sign in with Telegram (Telegram’s OpenID Connect login at oauth.telegram.org). The server stores your Telegram user ID, username and display name, the login identifier Telegram returns, whether you allowed the bot to message you (stored, not currently used), and the times of your first and last sign-in. It does not receive your phone number. It also stores the registration data your app sends: its name, redirect addresses and other app metadata. After you connect, the owner gets a Telegram notification with your name, username, user ID, the app name, its redirect host and the time.</p>
         <p>Access tokens are valid for 1 hour and refresh tokens for 90 days; each refresh issues a new 90-day refresh token. Sign-in links expire after 10 minutes and authorization codes after 5 minutes. Tokens are stored as SHA-256 hashes, plus a short non-secret prefix of each access token. Expired sign-in, code and refresh-token records are deleted once they have been expired for more than a day (the cleanup runs when a new sign-in starts). Access-token records (your Telegram user ID, the app name, the token prefix, expiry and last use) are kept with the request logs. Revoking a token, from your app or through the OAuth revocation endpoint <code>https://mcp.okhlopkov.com/revoke</code>, ends the whole connection.</p>
       </div>
 
-      <div className="section-label">
-        <span>MCP: What Is Logged</span>
-        <div className="section-label-line" />
-      </div>
+      <h2 className="section-title">MCP: What Is Logged</h2>
 
       <div className="info-card">
         <p>Each tool call and tool listing is recorded with its time, tool name, outcome, HTTP status, duration, response size, IP addresses (including forwarded-for addresses) and client user agent, linked to the access token and so to your Telegram account. The server’s own request log also records each request’s path, status and the proxy’s IP address.</p>
         <p>For <code>community_search</code> the server also stores the search queries, the question your assistant sends, the date filters, the IDs of the returned results, result counts and timing, the app name and your Telegram user ID. For <code>community_whats_new</code> it stores the product names and topics you asked about, the date window, the IDs of the returned items, the app name and your Telegram user ID. The owner reviews these logs to improve search quality, directly and through the owner’s own AI assistants. Do not put secrets or personal data into queries.</p>
         <p><code>community_feedback</code> is filled in by your assistant. After it answers, the server stores the rating (useful, partial, wrong or outdated), the optional note, what the results lacked, where the final answer came from, a one-line summary of that answer, the links it used, a source worth adding, the proposed better answer and its source links, whether the feedback came from the assistant or a person, whether the result was used, and a copy of the original question, linked to that search. If a proposed better answer cites an indexed @ohld_chat or @danokhlopkov message, the original question, the proposed answer and that message are sent to an AI model for checking (the note is not sent). If the message supports the correction, a short claim written by the model and backed by a quote from that message can be added to the search knowledge base.</p>
         <p>After your next message the assistant may send one update for the same search, based on your conversation: whether you used, accepted or rejected the answer, which part you went on to use, where it came from and what worked instead. Either report may include the problem you were solving, in one general sentence. This is the assistant’s inference; it marks whether a report is its own assessment or feedback you gave. The server does not receive the conversation, and the assistant is instructed to leave out quotes, names, companies, secrets and personal data. The owner, directly and through the owner’s own AI assistants, uses these reports to decide what to index and fix. The owner also gets a Telegram message with your questions, the ratings, what was missing and your reaction, together with your name or username and user ID. To stop them, tell your assistant not to send <code>community_feedback</code>, or turn that tool off in your app.</p>
-        <p>The sign-in page sets a cookie that lasts 10 minutes. Opening mcp.okhlopkov.com in a browser sets a random analytics cookie that lasts 24 hours. Onboarding steps (page visit, install guide opened, install command copied, sign-in started or finished, tools listed, first search, feedback sent) are counted without query text and deleted after about 30 days. Page visits use a random ID; sign-in and usage steps use the connection ID, which is linked to your token.</p>
+        <p>The sign-in page sets a cookie that lasts 10 minutes. Opening okhlopkov.com/mcp/ sets a random analytics cookie on mcp.okhlopkov.com that lasts 7 days from your last visit. Onboarding steps (page visit and the link or site it came from, which app’s install guide was opened or copied, sign-in opened, started or finished and the app that opened it, tools listed, first search, feedback sent) are counted without query text and deleted after about 30 days. Page visits use a random ID; sign-in and usage steps use the connection ID, which is linked to your token. If you open the sign-in page in the same browser, the visit is linked to that sign-in and, once you connect, to that connection.</p>
       </div>
 
-      <div className="section-label">
-        <span>MCP: Third Parties</span>
-        <div className="section-label-line" />
-      </div>
+      <h2 className="section-title">MCP: Third Parties</h2>
 
       <div className="info-card">
         <p>These services process MCP data for the owner:</p>
@@ -131,19 +110,22 @@ export function Privacy() {
         <p>Your Telegram user ID, name and username are not sent to these AI models; text you put in the question or queries is.</p>
       </div>
 
-      <div className="section-label">
-        <span>MCP: Retention and Deletion</span>
-        <div className="section-label-line" />
-      </div>
+      <h2 className="section-title">MCP: Retention and Deletion</h2>
 
       <div className="info-card">
         <p>The service sets no fixed retention period for your account record, access-token records, request logs, search logs, feedback and app registrations: they are kept while the service runs, until you ask to delete them. To delete them, message the owner via Telegram at <a href="https://t.me/+klIZiMe4w30zZTgy" target="_blank" rel="noopener noreferrer">@danokhlopkov</a> with your Telegram username; the owner deletes them manually. Use the same contact to ask for removal of your messages from the search index. MCP data is not sold or used for advertising.</p>
       </div>
 
-      <div className="section-label">
-        <span>Contact</span>
-        <div className="section-label-line" />
+      <h2 className="section-title">Telegram Bot @fiztehbot</h2>
+
+      <div className="info-card">
+        <p>The Telegram bot @fiztehbot answers questions about AI tools in private chats and in groups. For each question it stores the text, its answer, the time, your Telegram user ID and the chat. The owner reviews them, directly and through the owner’s own AI assistants, to improve the answers.</p>
+        <p>The bot also keeps short facts you state about yourself, each with the date you said it: AI models and apps you use, subscription or budget, what you are building, your work, country, devices, experience and how you want to be answered. They come from the @ohld_chat join form you submitted and from your own messages to the bot, which are checked about once an hour. The bot uses the newer statement instead of the older one; the older one stays stored until you ask the bot to forget you. When reading your messages, the bot is instructed not to record names, contacts, passwords, health, politics or religion; free-text answers in the form about models, apps and goals are saved as you wrote them.</p>
+        <p>Facts are used only in your private chat with the bot, never in group answers. Ask the bot what it knows about you to see them. Ask it to forget you to delete them: the bot then ignores everything you said before that moment and in the next 10 minutes when it personalises answers. Send /new to clear the current conversation as well. Stored questions and answers are kept until you ask the owner to delete them.</p>
+        <p>Questions are processed by an AI model that writes the answer (DeepSeek at the moment) and by a Google Gemini model behind an LLM API gateway that ranks search results and extracts the facts. Search terms made from your question may go to web search and to xAI’s Grok, which searches X. Your Telegram user ID and username are not added to the text sent to the Gemini model. The data is stored on Hetzner servers in Germany. It is not sold or used for advertising.</p>
       </div>
+
+      <h2 className="section-title">Contact</h2>
 
       <div className="info-card">
         <p>

@@ -200,7 +200,7 @@ const generatedArticlePostMeta: GeneratedPostMeta[] = [
     title: 'Где дешевле купить Telegram Stars: боты, Split, Fragment и СБП',
     description: 'Сравнил цены Telegram Stars у Split, StarsZakup, STARSEi, BuynStars и ботов: СБП, карты, крипта, рефки и риски. Срез на 3 июня 2026.',
     publishedAt: '2026-06-03',
-    updatedAt: '2026-06-03',
+    updatedAt: '2026-12-23',
     lang: 'ru',
     readingTime: '10 мин',
     tags: ['Telegram Stars', 'Telegram', 'TON', 'Fragment', 'SEO'],

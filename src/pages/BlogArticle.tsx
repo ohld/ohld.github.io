@@ -1,6 +1,5 @@
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { ArticleLayout } from '../components/ArticleLayout'
-import { ArrowRightUpIcon } from '../components/Icons'
 import { articlePath, getBlogArticle } from '../blog'
 import { getGeneratedArticlePost } from '../generatedBlogPosts'
 import { importedArticleAlternates } from '../importedArticles'
@@ -93,7 +92,7 @@ export function BlogArticle() {
             <img src={youtubeThumbnail} alt={article.youtube.title} fetchPriority="high" />
             <div>
               <strong>{article.youtube.title}</strong>
-              <span>Открыть на YouTube <ArrowRightUpIcon size={14} /></span>
+              <span>Открыть на YouTube</span>
             </div>
           </a>
         )}
