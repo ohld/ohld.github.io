@@ -168,5 +168,41 @@
     "to": "/ru/chat/q/codex-vs-claude-code/",
     "source": "chat_merge",
     "note": "GPT-6.2 answer page merged into the Codex vs Claude Code page."
+  },
+  {
+    "from": "/cn-claude-codex-dual-review/",
+    "to": "/cn-claude-code-setup-mcp-hooks-skills-2026/",
+    "source": "search_404",
+    "note": "The Chinese Claude Code setup guide covers the Claude Code and Codex dual review."
+  },
+  {
+    "from": "/en-telegram-mini-app-llms-txt-claude-code-stream/",
+    "to": "/ru/blog/vibecoding-telegram-mini-app-claude-code/",
+    "source": "search_404",
+    "note": "Same stream; only the Russian write-up is maintained."
+  },
+  {
+    "from": "/cn-second-brain-obsidian-claude-code-assistant/",
+    "to": "/second-brain-obsidian-claude-code/",
+    "source": "search_404",
+    "note": "No Chinese version is maintained; same topic in English."
+  },
+  {
+    "from": "/cn-183-ai-bots-telegram/",
+    "to": "/183-ai-bots-telegram-44m-users/",
+    "source": "search_404",
+    "note": "No Chinese version is maintained; same research in English."
+  },
+  {
+    "from": "/cn-beads-gastown-framework-ai-agents/",
+    "to": "/beads-gastown-framework-ai-agenty/",
+    "source": "search_404",
+    "note": "No Chinese version is maintained; the Russian page is the one covering Beads and Gastown."
+  },
+  {
+    "from": "/en/articles/hermes-agent-vs-openclaw/",
+    "to": "/ru/articles/hermes-agent-vs-openclaw/",
+    "source": "search_404",
+    "note": "The Russian article was first published under /en/ and moved."
   }
 ]

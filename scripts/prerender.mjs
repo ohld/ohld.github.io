@@ -1669,8 +1669,7 @@ for (const r of REDIRECTS) {
   <title>Redirecting…</title>
   <meta name="description" content="${escape(redirectDescription)}" />
   <link rel="canonical" href="${targetUrl}" />
-${alternateTags ? `${alternateTags}\n` : ''}  <meta name="robots" content="noindex, follow" />
-  <meta http-equiv="refresh" content="0; url=${r.to}" />
+${alternateTags ? `${alternateTags}\n` : ''}  <meta http-equiv="refresh" content="0; url=${r.to}" />
   <script>window.location.replace(${JSON.stringify(r.to)} + window.location.search + window.location.hash)</script>
 </head>
 <body>
