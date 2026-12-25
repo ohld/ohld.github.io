@@ -107,7 +107,7 @@ Claude.ai или ChatGPT: подскажи, как добавить этот а�
 </main>
 <footer><a href="/ru/chat/">Вопросы из чата</a><a href="/about/">Дэн Охлопков</a><a href="/">okhlopkov.com</a></footer>
 <script>
-document.querySelectorAll('[data-copy]').forEach(function(b){var l=b.innerHTML;b.onclick=function(){var t=document.getElementById(b.dataset.copy),v=(t.value||t.textContent).trim(),ok=function(){b.innerHTML=b.classList.contains('cp')?'✓':'Скопировано';setTimeout(function(){b.innerHTML=l},2000)};
+document.querySelectorAll('[data-copy]').forEach(function(b){var l=b.innerHTML,a=b.getAttribute('aria-label');b.onclick=function(){var t=document.getElementById(b.dataset.copy),v=(t.value||t.textContent).trim(),ok=function(){b.innerHTML=b.classList.contains('cp')?'✓':'Скопировано';a&&b.setAttribute('aria-label','Скопировано');setTimeout(function(){b.innerHTML=l;a&&b.setAttribute('aria-label',a)},2000)};
 navigator.clipboard&&isSecureContext?navigator.clipboard.writeText(v).then(ok,fb):fb();function fb(){var x=document.createElement('textarea');x.value=v;x.className='sr';document.body.appendChild(x);x.select();try{document.execCommand('copy')&&ok()}catch(e){}x.remove()}}});
 var T=[].slice.call(document.querySelectorAll('[role=tab]'));T.forEach(function(t,i){t.onclick=function(){T.forEach(function(u){var s=u===t;u.setAttribute('aria-selected',s);u.tabIndex=s?0:-1;document.getElementById(u.getAttribute('aria-controls')).hidden=!s})};
 t.onkeydown=function(e){var d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(d){var n=T[(i+d+T.length)%T.length];n.focus();n.click()}}});

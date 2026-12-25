@@ -264,7 +264,7 @@ def build():
  <p class="links" style="margin:18px 0 0"><a href="kto-v-chate/">Кто в чате: модели, агенты и цели участников →</a></p>
  <div class="about">
   <p>@ohld_chat — Telegram-чат 1500 практиков AI-агентов. Каждый день: Claude Code, Codex, Cursor, MCP — что работает, что сломалось, на что уходят лимиты. Ведёт Дэн Охлопков.</p>
-  <div class="ctas"><a class="btn" href="{CHAT_JOIN}" data-goal="chat_join">Вступить в чат →</a></div>
+  {ctas()}
  </div>
  {mcp_box()}
 </main>
@@ -434,7 +434,8 @@ def kto():
 {charts}
  {pending}
  <section class="q"><h2>По месяцам</h2><p class="dim">% от новых участников месяца — каждый месяц это разные люди</p>
- {monthly}</section>
+ {monthly}
+ <p class="note">Под месяцем — сколько человек заполнили анкету. «&lt;{d["minCell"]}» — меньше {d["minCell"]} человек.</p></section>
  <section class="q"><h2>Провайдеры LLM по кварталам</h2><p class="dim">% от новых участников квартала</p>
  {quarterly}
  <p class="note">Квартал считается по дате анкеты: Q2 — только июнь, текущий квартал ещё не закончился.</p></section>
