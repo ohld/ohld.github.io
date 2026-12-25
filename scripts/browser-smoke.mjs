@@ -258,7 +258,11 @@ async function main() {
         const footerSelector = location.pathname.replace(/\/+$/, '').endsWith('/blog/bot-revolution')
           ? '.bot-revolution-footer'
           : '.footer'
-        return Boolean(document.querySelector(footerSelector)) && bodyChars >= 500
+        // The old page stays on screen until the next one is ready: wait for its canonical.
+        const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || ''
+        const trim = (value) => value.replace(/\/+$/, '')
+        const arrived = Boolean(canonical) && trim(new URL(canonical).pathname) === trim(location.pathname)
+        return arrived && Boolean(document.querySelector(footerSelector)) && bodyChars >= 500
       }, { timeout: 4000 }).catch(() => {})
       const data = await page.evaluate(() => {
         const footerSelector = location.pathname.replace(/\/+$/, '').endsWith('/blog/bot-revolution')
