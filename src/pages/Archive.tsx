@@ -72,7 +72,7 @@ function groupArchive() {
                 .map(([year, yearItems]) => ({ year, items: yearItems })),
             }
           })
-          .sort((a, b) => a.topicLabel.localeCompare(b.topicLabel)),
+          .sort((a, b) => a.topicLabel.localeCompare(b.topicLabel, 'ru')),
       }
     })
     .filter((group) => group.topics.length)

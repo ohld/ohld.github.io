@@ -30,8 +30,9 @@ export function normalizePlainText(text = '') {
   return text.replace(/\s+/g, ' ').trim()
 }
 
+// Both HTML readers feed JSON-LD that an effect writes, so the server render has no use for them.
 export function htmlToPlainText(html = '') {
-  if (!html) return ''
+  if (!html || import.meta.env.SSR) return ''
   const doc = new DOMParser().parseFromString(html, 'text/html')
   return normalizePlainText(doc.body.textContent || '')
 }
@@ -47,7 +48,7 @@ export function markdownToPlainText(markdown = '') {
 }
 
 export function faqItemsFromHtml(html = ''): FaqItem[] {
-  if (!html) return []
+  if (!html || import.meta.env.SSR) return []
   const doc = new DOMParser().parseFromString(html, 'text/html')
   const items: FaqItem[] = []
 

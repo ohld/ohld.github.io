@@ -117,8 +117,13 @@ export async function checkArticleTemplates(browser, baseUrl, viewport) {
       }
       await control.focus()
       await assertControlVisible(livePage, id, `${check.route} focused`)
-      await control.press('Enter')
-      await livePage.waitForFunction((expected) => window.__SMOKE_SECTION_COPY__ === expected, fragmentUrl)
+      // The button is in the page before React takes it over, so press until the handler answers.
+      const copied = () => livePage.evaluate(() => window.__SMOKE_SECTION_COPY__)
+      for (let attempt = 0; attempt < 50 && await copied() !== fragmentUrl; attempt += 1) {
+        await control.press('Enter')
+        await delay(100)
+      }
+      assert.equal(await copied(), fragmentUrl, `${check.route}: section link was not copied`)
       const feedback = await control.evaluate((node) => node.parentElement.querySelector('[role="status"]')?.textContent || '')
       assert.match(feedback.toLowerCase(), check.lang === 'ru' ? /скопировано/ : /copied/)
       console.log(`OK ${viewport.name} ${check.route} article anchors, ending and Markdown mirror`)

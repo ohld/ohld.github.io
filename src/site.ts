@@ -24,7 +24,7 @@ export const navLinks = [
   { path: '/', enPath: '/en/', ru: 'Главная', en: 'Home' },
   { path: '/ru/blog/', enPath: '/en/blog/', ru: 'Блог', en: 'Blog' },
   { path: '/ru/articles/', enPath: '/en/articles/', ru: 'Статьи', en: 'Articles' },
-  { path: '/about', enPath: '/en/about/', ru: 'Обо мне', en: 'About' },
+  { path: '/about/', enPath: '/en/about/', ru: 'Обо мне', en: 'About' },
 ]
 
 export const sectionNavLinks = navLinks.filter((link) => link.path !== '/ru/' && link.path !== '/')

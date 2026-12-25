@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, type RefObject } from 'react'
 import { useLocation } from 'react-router-dom'
-import { createHeadingIdAssigner, sectionControlHtml, sectionLabels } from './articleSections.mts'
+import { sectionLabels } from './articleSections.mts'
 import { copyToClipboard } from './codeBlocks'
 
 export function useArticleSectionLinks(
@@ -14,23 +14,8 @@ export function useArticleSectionLinks(
   useLayoutEffect(() => {
     const article = articleRef.current
     if (!article) return
-    const assignId = createHeadingIdAssigner([
-      article.id,
-      ...Array.from(article.querySelectorAll('[id]'), (element) => element.id),
-    ])
-    const controlHtml = sectionControlHtml(lang)
     const labels = sectionLabels(lang)
-    const controls: Element[] = []
-    const assignedIds: HTMLElement[] = []
     const timers = new Map<HTMLElement, number>()
-    for (const heading of article.querySelectorAll<HTMLElement>('h2, h3')) {
-      if (!heading.id) {
-        heading.id = assignId(heading.innerHTML)
-        assignedIds.push(heading)
-      }
-      heading.insertAdjacentHTML('beforeend', controlHtml)
-      controls.push(heading.lastElementChild!)
-    }
 
     async function copySectionLink(event: MouseEvent) {
       const button = event.target instanceof Element
@@ -60,8 +45,6 @@ export function useArticleSectionLinks(
     return () => {
       article.removeEventListener('click', copySectionLink)
       timers.forEach((timer) => window.clearTimeout(timer))
-      controls.forEach((control) => control.remove())
-      assignedIds.forEach((heading) => heading.removeAttribute('id'))
     }
   }, [articleRef, path, lang, bodyHtml])
 

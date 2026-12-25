@@ -130,12 +130,8 @@ export function prepareUpdate(root, target, draft) {
   assert(meta.publishedAt === target.publishedAt, 'Update must preserve publishedAt')
   assert(meta.updatedAt >= target.updatedAt, 'Update cannot move updatedAt backwards')
 
-  const runtime = sourceFile(originals[runtimePath], runtimePath)
-  const imports = runtime.statements.filter(ts.isImportDeclaration).filter((node) => node.moduleSpecifier.text === `../${bodyPath}?raw`)
-  assert(imports.length === 1, 'Article must have exactly one runtime body import')
-  const binding = imports[0].importClause?.name?.text
-  const runtimeArray = arrayDeclaration(runtime, target.section === 'blog' ? 'sources' : 'articleSources')
-  assert(binding && runtimeArray.elements.filter((x) => ts.isIdentifier(x) && x.text === binding).length === 1, 'Article must appear exactly once in the runtime body registry')
+  const bodyImport = `'${target.canonical_path}': () => import('../${bodyPath}?raw')`
+  assert(originals[runtimePath].split(bodyImport).length === 2, 'Article must appear exactly once in the runtime body registry')
 
   const file = sourceFile(originals[metadataPath], metadataPath)
   const metadataArray = arrayDeclaration(file, target.section === 'blog' ? 'generatedBlogPostMeta' : 'generatedArticlePostMeta')

@@ -688,9 +688,9 @@ async function verifyHomepageBasics() {
   const res = await fetchManual('/')
   assert(res.status === 200, `/: expected 200 for homepage basics, got ${res.status}`)
   const html = await res.text()
-  const homeArticle = html.match(/<article[^>]*>([\s\S]*?)<\/article>/i)?.[1] || ''
-  const latestSection = homeArticle.match(/<h2>Свежие материалы<\/h2>([\s\S]*)/i)?.[1] || ''
-  const homeFirstHref = latestSection.match(/<a\b[^>]*href=["']([^"']+)["']/i)?.[1] || ''
+  // The HTML is the app's home: newest cards first.
+  const latestSection = html.match(/<section class="home-latest-section"[^>]*>([\s\S]*?)<\/section>/)?.[1] || ''
+  const homeFirstHref = latestSection.match(/<a class="article-preview-hitarea" href="([^"]+)"/)?.[1] || ''
   assertNewestLink('/', homeFirstHref, [...ruPages(generatedBlogPosts, generatedBlogPath), ...ruPages(generatedSeoArticles, generatedArticlePath), ...ruPages(loadImportedArticles(), (article) => article.path)])
   assert(/<meta\s+name=["']viewport["'][^>]+width=device-width[^>]+initial-scale=1/i.test(html), '/: missing responsive viewport')
   verifyImageAltText(html, '/')
@@ -788,20 +788,25 @@ async function verifyImportedArticle({ path, title, seoTitle, seoDescription, la
   if (verbose) console.log(`✓ imported article ${path}`)
 }
 
+// The header the app renders, so anchors carry classes and router attributes.
+function hasNavLink(html, href, label) {
+  return new RegExp(`<a\\b[^>]*\\shref="${escapeRegExp(href)}"[^>]*>${escapeRegExp(label)}</a>`).test(html)
+}
+
 function verifyImportedArticleShell(html, path, lang) {
   const expectsEnglishShell = lang === 'en' || lang === 'zh'
   if (expectsEnglishShell) {
-    assert(html.includes('<a href="/en/blog/">Blog</a>'), `${path}: imported non-RU page should link to English blog`)
-    assert(html.includes('<a href="/en/articles/">Articles</a>'), `${path}: imported non-RU page should link to English articles`)
-    assert(html.includes('<a href="/en/about/">About</a>'), `${path}: imported non-RU page should link to English about`)
-    assert(!html.includes('<a href="/blog/">Блог</a>'), `${path}: imported non-RU page leaked Russian blog nav`)
-    assert(!html.includes('<a href="/articles/">Статьи</a>'), `${path}: imported non-RU page leaked Russian articles nav`)
+    assert(hasNavLink(html, '/en/blog/', 'Blog'), `${path}: imported non-RU page should link to English blog`)
+    assert(hasNavLink(html, '/en/articles/', 'Articles'), `${path}: imported non-RU page should link to English articles`)
+    assert(hasNavLink(html, '/en/about/', 'About'), `${path}: imported non-RU page should link to English about`)
+    assert(!hasNavLink(html, '/ru/blog/', 'Блог'), `${path}: imported non-RU page leaked Russian blog nav`)
+    assert(!hasNavLink(html, '/ru/articles/', 'Статьи'), `${path}: imported non-RU page leaked Russian articles nav`)
     return
   }
 
-  assert(html.includes('<a href="/ru/blog/">Блог</a>'), `${path}: imported RU page should link to Russian blog`)
-  assert(html.includes('<a href="/ru/articles/">Статьи</a>'), `${path}: imported RU page should link to Russian articles`)
-  assert(!html.includes('<a href="/en/blog/">Blog</a>'), `${path}: imported RU page leaked English blog nav`)
+  assert(hasNavLink(html, '/ru/blog/', 'Блог'), `${path}: imported RU page should link to Russian blog`)
+  assert(hasNavLink(html, '/ru/articles/', 'Статьи'), `${path}: imported RU page should link to Russian articles`)
+  assert(!hasNavLink(html, '/en/blog/', 'Blog'), `${path}: imported RU page leaked English blog nav`)
 }
 
 async function verifyImportedArticles(importedArticles) {

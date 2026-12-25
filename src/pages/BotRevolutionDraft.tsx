@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { startArticleReadingTracking, trackCodeCopy } from '../analytics'
 import { ArticleEnding } from '../components/ArticleEnding'
+import { sectionHeading } from '../articleSections.mts'
 import { useArticleSectionLinks } from '../useArticleSectionLinks'
 import { absoluteUrl } from '../site'
 import { useDocumentMeta } from '../useDocumentMeta'
@@ -182,7 +183,7 @@ export function BotRevolutionArticle() {
       </section>
 
       <section className="bot-revolution-timeline" id="timeline" aria-label="Таймлайн AI-инструментов" data-analytics-section="evolution" data-analytics-title="Эволюция AI-инструментов">
-        <h2 className="bot-revolution-timeline-title">Короткий таймлайн AI-революций</h2>
+        <h2 className="bot-revolution-timeline-title" {...sectionHeading('Короткий таймлайн AI-революций', 'ru')} />
         {timeline.map(([year, tool, take], index) => (
           <article className={index === timeline.length - 1 ? 'is-next' : undefined} key={year}>
             <span className="bot-revolution-year">{year}</span>
@@ -204,7 +205,7 @@ export function BotRevolutionArticle() {
         </figure>
 
         <div className="bot-revolution-copy">
-          <h2>Всё не засунуть<br />в одну сессию</h2>
+          <h2 {...sectionHeading('Всё не засунуть<br>в одну сессию', 'ru')} />
           <p>
             Опытные AI-разработчики уже поняли:<br />
             данные всех проектов<br className="bot-revolution-mobile-break" /> не уместить в одном контексте.<br />
@@ -227,10 +228,7 @@ export function BotRevolutionArticle() {
       </section>
 
       <section className="bot-revolution-chapter bot-revolution-chapter-reverse bot-revolution-community-chapter" data-analytics-section="team_structure" data-analytics-title="Разделение труда между агентами">
-        <h2 className="bot-revolution-section-title">
-          <span>Не один супер-агент,</span>{' '}
-          <span>а нормальное разделение труда</span>
-        </h2>
+        <h2 className="bot-revolution-section-title" {...sectionHeading('<span>Не один супер-агент,</span> <span>а нормальное разделение труда</span>', 'ru')} />
 
         <div className="bot-revolution-copy">
           <p>
@@ -283,10 +281,7 @@ export function BotRevolutionArticle() {
       </section>
 
       <section className="bot-revolution-chapter bot-revolution-final-chapter" data-analytics-section="chief_model" data-analytics-title="Один Chief и команда агентов">
-        <h2 className="bot-revolution-section-title">
-          <span>Организовать это можно</span>{' '}
-          <span>как маленькую компанию.</span>
-        </h2>
+        <h2 className="bot-revolution-section-title" {...sectionHeading('<span>Организовать это можно</span> <span>как маленькую компанию.</span>', 'ru')} />
 
         <div className="bot-revolution-final-visual">
           <figure className="bot-revolution-art">
@@ -324,7 +319,7 @@ export function BotRevolutionArticle() {
 
       <section className="bot-revolution-telegram" data-analytics-section="telegram_primitives" data-analytics-title="Примитивы Telegram для AI-команды">
         <div>
-          <h2>В Telegram уже есть почти все примитивы</h2>
+          <h2 {...sectionHeading('В Telegram уже есть почти все примитивы', 'ru')} />
         </div>
         <div>
           <div className="bot-revolution-telegram-primitives" aria-label="Примитивы Telegram для AI-команды">
@@ -360,7 +355,7 @@ export function BotRevolutionArticle() {
           />
         </figure>
         <div className="bot-revolution-cost-copy">
-          <h2>А сколько это стоит?</h2>
+          <h2 {...sectionHeading('А сколько это стоит?', 'ru')} />
           <p>
             Ну а я планирую брать <ExternalLink href="https://x.ai/bot">SuperGrok Heavy за $300</ExternalLink>: <ExternalLink href="https://cursor.com/help/grok-bot/plans">максимальные лимиты Grok Bot идут в подарок</ExternalLink>. В итоге и прогать можно норм через Grok CLI, и операционку автоматизировать <span className="bot-revolution-keep-together">в знакомом чате.</span>
           </p>
@@ -372,7 +367,7 @@ export function BotRevolutionArticle() {
 
       <section className="bot-revolution-prompt bot-revolution-reflection" data-analytics-section="reflection" data-analytics-title="Нужна ли мне команда AI-сотрудников">
         <div className="bot-revolution-prompt-heading">
-          <h2>А я точно хочу такую команду?</h2>
+          <h2 {...sectionHeading('А я точно хочу такую команду?', 'ru')} />
         </div>
         <div className="bot-revolution-copy bot-revolution-reflection-copy">
           <p>
@@ -389,7 +384,7 @@ export function BotRevolutionArticle() {
 
       <section className="bot-revolution-prompt" data-analytics-section="personal_prompt" data-analytics-title="Промпт для настройки команды">
         <div className="bot-revolution-prompt-heading">
-          <h2>Спроси агента, который тебя знает</h2>
+          <h2 {...sectionHeading('Спроси агента, который тебя знает', 'ru')} />
         </div>
         <div className="bot-revolution-prompt-column">
           <div className="bot-revolution-prompt-box">

@@ -13,7 +13,7 @@ export function NotFound() {
   })
 
   return (
-    <main className="page">
+    <main data-not-found className="page">
       <div className="subpage-header">
         <h1 className="subpage-title">404 — Страница не найдена</h1>
         <p className="subpage-subtitle">Страница недоступна. This page is unavailable.</p>

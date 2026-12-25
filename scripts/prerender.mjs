@@ -3,24 +3,24 @@
  *
  * For each known route, writes:
  *  - dist/<route>/index.html with route-specific <title>, meta, og, canonical,
- *    optional type-specific schema.org JSON-LD, and a static HTML body fallback
- *    inside #root (replaced by React's createRoot on mount; visible to crawlers
- *    and noJS clients).
+ *    optional type-specific schema.org JSON-LD, and the page inside #root,
+ *    rendered by the app itself (src/entry-server.tsx) and hydrated by it in
+ *    the browser. The Telegram map is the one client-only page.
  *  - dist/<slug>.md — plain Markdown version of the page for LLM crawlers.
  *    Static-hosting equivalent of the
  *    "Markdown for Agents" Accept-negotiation pattern.
  */
 import fs from 'node:fs'
 import path from 'node:path'
-import { articleEndingHtml, articleEndingMarkdown } from '../src/articleEnding.mts'
-import { withSectionLinks } from '../src/articleSections.mts'
-import { articleHeroSource } from '../src/imageMetadata.ts'
+import { pathToFileURL } from 'node:url'
+import { articleEndingMarkdown } from '../src/articleEnding.mts'
 import { englishArticleItems, englishBlogItems, latestUniqueItems, russianArticleItems, russianBlogItems } from '../src/blog.ts'
 import { getAllArticleItems, getPrimaryTopicForItem, getTopicItems, homeTopics, isTopicIndexable, topicDefinitions, topicPath } from '../src/topics.ts'
 import { htmlToMarkdown } from './html-to-markdown.mjs'
 import { chatPages } from './chat/pages.mjs'
 
 const dist = 'dist'
+const { render } = await import(pathToFileURL(path.resolve('dist-ssr', 'entry-server.js')))
 const DEFAULT_SITE_URL = 'https://okhlopkov.com'
 const SITE_URL = (process.env.SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '')
 const indexHtml = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
@@ -52,24 +52,14 @@ function readJsonFile(filePath, fallback) {
 const ARTICLE_SEO_ENHANCEMENTS = readJsonFile(ARTICLE_SEO_ENHANCEMENTS_PATH, {})
 const LEGACY_REDIRECTS = readJsonFile(LEGACY_REDIRECTS_PATH, [])
 
-const NAV_LINKS_BY_SHELL_LANG = {
-  ru: [
-    ['/ru/blog/', 'Блог'],
-    ['/ru/articles/', 'Статьи'],
-    ['/about/', 'Обо мне'],
-    ['/archive/', 'Архив'],
-    ['/privacy/', 'Privacy'],
-    ['/en/', 'English'],
-  ],
-  en: [
-    ['/en/blog/', 'Blog'],
-    ['/en/articles/', 'Articles'],
-    ['/en/about/', 'About'],
-    ['/archive/', 'Archive'],
-    ['/privacy/', 'Privacy'],
-    ['/', 'RU'],
-  ],
-}
+const NAV_LINKS = [
+  ['/ru/blog/', 'Блог'],
+  ['/ru/articles/', 'Статьи'],
+  ['/about/', 'Обо мне'],
+  ['/archive/', 'Архив'],
+  ['/privacy/', 'Privacy'],
+  ['/en/', 'English'],
+]
 
 const TELEGRAM_CHANNEL_URL = 'https://t.me/+klIZiMe4w30zZTgy'
 
@@ -82,12 +72,8 @@ const SOCIAL_LINKS = [
   ['https://github.com/ohld', 'GitHub'],
 ]
 
-function navLinksForLang(lang = 'ru') {
-  return NAV_LINKS_BY_SHELL_LANG[lang === 'ru' ? 'ru' : 'en']
-}
-
-function fallbackNav(lang = 'ru') {
-  return navLinksForLang(lang).map(([href, label]) => `<a href="${href}">${label}</a>`).join(' · ')
+function fallbackNav() {
+  return NAV_LINKS.map(([href, label]) => `<a href="${href}">${label}</a>`).join(' · ')
 }
 
 function fallbackSocials() {
@@ -833,15 +819,12 @@ function imageMetadataForUrl(url = '') {
   return metadata
 }
 
-function imageHtmlAttributes(url = '', { priority = false, lazy = true } = {}) {
+function imageHtmlAttributes(url = '') {
   const metadata = imageMetadataForUrl(url)
   const attrs = ['decoding="async"']
   if (Number.isFinite(metadata.imageWidth)) attrs.push(`width="${metadata.imageWidth}"`)
   if (Number.isFinite(metadata.imageHeight)) attrs.push(`height="${metadata.imageHeight}"`)
-  const source = priority && articleHeroSource(url)
-  if (source) attrs.push(`srcset="${escape(source.srcSet)}"`, `sizes="${escape(source.sizes)}"`)
-  if (priority) attrs.push('fetchpriority="high"')
-  else if (lazy) attrs.push('loading="lazy"')
+  attrs.push('loading="lazy"')
   return attrs.join(' ')
 }
 
@@ -1082,7 +1065,7 @@ function mdToHtml(md) {
     let t = s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     t = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     t = t.replace(/`([^`]+)`/g, '<code>$1</code>')
-    t = t.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_m, alt, url) => `<img src="${url.replace(/"/g, '&quot;')}" alt="${alt.replace(/"/g, '&quot;')}" ${imageHtmlAttributes(url, { lazy: true })} />`)
+    t = t.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_m, alt, url) => `<img src="${url.replace(/"/g, '&quot;')}" alt="${alt.replace(/"/g, '&quot;')}" ${imageHtmlAttributes(url)} />`)
     t = t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, txt, url) => `<a href="${url.replace(/"/g, '&quot;')}">${txt}</a>`)
     return t
   }
@@ -1133,116 +1116,14 @@ function mdToHtml(md) {
   return out.join('\n')
 }
 
-function buildFallback(title, mdBody, withArticleContentId = false, lang = 'ru') {
-  const article = mdToHtml(mdBody)
-  const nav = fallbackNav(lang)
-  const socials = fallbackSocials()
+// Static text of the client-only page, for crawlers and visitors without JavaScript.
+function buildFallback(title, mdBody, withArticleContentId = false) {
   const articleId = withArticleContentId ? ' id="article-content"' : ''
-  return `<header><h1>${escape(title)}</h1></header><article${articleId}>${article}</article><nav>${nav}</nav><footer>${socials}</footer>`
-}
-
-function buildArticleFallback(route, bodyHtml) {
-  const nav = fallbackNav(route.lang)
-  const socials = fallbackSocials()
-  const imageAlt = route.imageAlt || route.title
-  return `<article id="article-content" data-article-engine="article">
-    <header>
-      <h1>${escape(route.title)}</h1>
-      ${route.description ? `<p>${escape(route.description)}</p>` : ''}
-    </header>
-    ${route.heroImage ? `<figure class="article-hero-image"><img src="${escape(route.heroImage)}" alt="${escape(imageAlt)}" ${imageHtmlAttributes(route.heroImage, { priority: true })} /></figure>` : ''}
-    <section>${withSectionLinks(bodyHtml, route.lang)}</section>
-    ${articleEndingHtml(route.path)}
-  </article><nav>${nav}</nav><footer>${socials}</footer>`
+  return `<header><h1>${escape(title)}</h1></header><article${articleId}>${mdToHtml(mdBody)}</article><nav>${fallbackNav()}</nav><footer>${fallbackSocials()}</footer>`
 }
 
 function isBotRevolutionRoute(route) {
   return route.path === '/ru/blog/bot-revolution' || route.path === '/en/blog/bot-revolution'
-}
-
-function buildBotRevolutionHeader(lang) {
-  const english = lang === 'en'
-  const homePath = english ? '/en/' : '/'
-  const nav = english
-    ? [['/en/blog/', 'Blog'], ['/en/articles/', 'Articles'], ['/en/about/', 'About']]
-    : [['/ru/blog/', 'Блог'], ['/ru/articles/', 'Статьи'], ['/about', 'Обо мне']]
-  const ruPath = '/ru/blog/bot-revolution/'
-  const enPath = '/en/blog/bot-revolution/'
-  return `<header class="site-header">
-    <a class="site-header-brand" href="${homePath}"><span>okhlopkov.com</span></a>
-    <nav class="site-header-nav" aria-label="${english ? 'Primary navigation' : 'Основная навигация'}">
-      ${nav.map(([href, label]) => `<a class="site-header-link" href="${href}">${label}</a>`).join('')}
-    </nav>
-    <div class="site-header-actions">
-      <nav class="language-switcher" aria-label="${english ? 'Language' : 'Выбор языка'}">
-        <a${english ? '' : ' class="language-switcher-active" aria-current="page"'} href="${ruPath}">RU</a>
-        <a${english ? ' class="language-switcher-active" aria-current="page"' : ''} href="${enPath}">EN</a>
-      </nav>
-      <a class="site-header-cta" href="${TELEGRAM_CHANNEL_URL}" target="_blank" rel="noopener noreferrer">@danokhlopkov</a>
-    </div>
-  </header>`
-}
-
-function buildBotRevolutionFallback(route) {
-  const english = route.lang === 'en'
-  const nav = fallbackNav(route.lang)
-  const socials = fallbackSocials()
-  const firstChapter = english
-    ? '## You can’t cram everything into one session'
-    : '## Всё не засунуть в одну сессию'
-  const firstChapterIndex = (route.markdown || '').indexOf(firstChapter)
-  const articleMarkdown = firstChapterIndex >= 0
-    ? route.markdown.slice(firstChapterIndex)
-    : route.markdown || ''
-  const timelineTitle = english ? 'A short timeline of AI revolutions' : 'Короткий таймлайн AI-революций'
-  const timelineHeading = withSectionLinks(`<h2 class="bot-revolution-timeline-title">${timelineTitle}</h2>`, route.lang)
-  const article = withSectionLinks(mdToHtml(articleMarkdown), route.lang)
-  const image640 = BOT_REVOLUTION_IMAGE.replace(/\.webp$/i, '-640.webp')
-  const image768 = BOT_REVOLUTION_IMAGE.replace(/\.webp$/i, '-768.webp')
-  const image1024 = BOT_REVOLUTION_IMAGE.replace(/\.webp$/i, '-1024.webp')
-  const image1280 = BOT_REVOLUTION_IMAGE.replace(/\.webp$/i, '-1280.webp')
-  const imageSrcset = `${image640} 640w, ${image768} 768w, ${image1024} 1024w, ${image1280} 1280w, ${BOT_REVOLUTION_IMAGE} 2048w`
-  const timeline = english
-    ? [
-        ['2023', 'ChatGPT', 'AI searches better'],
-        ['2024', 'Cursor', 'AI helps you code'],
-        ['2025', 'Claude Code', 'AI codes better'],
-        ['2026', 'OpenClaw', 'AI plugs into services'],
-        ['2026.5', 'The Bot Revolution', 'AI becomes a team'],
-      ]
-    : [
-        ['2023', 'ChatGPT', 'AI лучше гуглит'],
-        ['2024', 'Cursor', 'AI помогает прогать'],
-        ['2025', 'Claude Code', 'AI лучше прогает'],
-        ['2026', 'OpenClaw', 'AI интегрируется с сервисами'],
-        ['2026.5', 'The Bot Revolution', 'AI становится командой'],
-      ]
-  const heroAlt = route.imageAlt || (english
-    ? 'The Bot Revolution — a weather map for a distributed team of AI bots'
-    : 'The Bot Revolution — карта с командой AI-ботов')
-
-  return `${buildBotRevolutionHeader(route.lang)}
-  <main class="bot-revolution-page" id="article-content" lang="${english ? 'en' : 'ru'}">
-    <section class="bot-revolution-hero" data-analytics-section="hook" data-analytics-title="The Bot Revolution">
-      <div class="bot-revolution-hero-copy">
-        <p class="bot-revolution-kicker">${english ? 'August 2026' : 'Август 2026'}</p>
-        <h1>The Bot<br /> Revolution</h1>
-        <p class="bot-revolution-lead">
-          <span>${english ? 'The long-awaited next step in AI evolution.' : 'Долгожданный следующий шаг эволюции ИИ.'}</span>
-          <strong>${english ? 'You don’t need one agent.<br />You need a whole team.' : 'Тебе нужен не один агент,<br />а целая команда.'}</strong>
-        </p>
-      </div>
-      <figure class="bot-revolution-art bot-revolution-hero-art">
-        <img src="${image640}" srcset="${imageSrcset}" sizes="${BOT_REVOLUTION_IMAGE_SIZES}" alt="${heroAlt}" width="2048" height="2048" fetchpriority="high" />
-      </figure>
-    </section>
-    <section class="bot-revolution-timeline" id="timeline" aria-label="${english ? 'AI tools timeline' : 'Таймлайн AI-инструментов'}" data-analytics-section="evolution">
-      ${timelineHeading}
-      ${timeline.map(([year, tool, take], index) => `<article${index === timeline.length - 1 ? ' class="is-next"' : ''}><span class="bot-revolution-year">${year}</span><strong>${tool}</strong><p>${take}</p></article>`).join('')}
-    </section>
-    <section class="generated-blog-body bot-revolution-static-fallback-body">${article}</section>
-    ${articleEndingHtml(route.path)}
-  </main><nav>${nav}</nav><footer>${socials}</footer>`
 }
 
 function getRouteMd(route) {
@@ -1424,7 +1305,7 @@ function buildArticleOgMeta(route) {
   return rows.map((row) => `  ${row}`).join('\n')
 }
 
-function rewrite(html, route) {
+function rewrite(html, route, body) {
   const { path: routePath, slug } = route
   const title = route.seoTitle || route.title
   const description = route.seoDescription || route.description
@@ -1443,15 +1324,10 @@ function rewrite(html, route) {
   const escapedTitle = escape(title)
   const escapedDescription = escape(description)
   const escapedImageAlt = escape(imageAlt)
-  const mdBody = getRouteMd(route)
   const botRevolutionRoute = isBotRevolutionRoute(route)
-  const fallback = botRevolutionRoute
-    ? buildBotRevolutionFallback(route)
-    : route.kind === 'article-page'
-    ? buildArticleFallback(route, route.bodyHtml || '')
-    : route.kind === 'generated-blog-post' || route.kind === 'generated-article-post'
-      ? buildArticleFallback(route, mdToHtml(route.markdown || ''))
-      : mdBody ? buildFallback(title, mdBody, articleRoute, lang) : buildFallback(title, '', articleRoute, lang)
+  const root = body === null
+    ? `<div id="root">${buildFallback(title, getRouteMd(route) || '', articleRoute)}</div>`
+    : `<div id="root" data-ssr>${body}</div>`
   let out = applySiteUrl(html)
     .replace(/<html lang="[^"]+">/, `<html lang="${lang}">`)
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escapedTitle}</title>`)
@@ -1483,7 +1359,7 @@ function rewrite(html, route) {
         return `${open}${json}${close}`
       }
     })
-    .replace('<!-- body-fallback -->', () => fallback)
+    .replace('<div id="root"><!-- body-fallback --></div>', () => root)
   if (botRevolutionRoute) {
     const image640 = BOT_REVOLUTION_IMAGE.replace(/\.webp$/i, '-640.webp')
     const image768 = BOT_REVOLUTION_IMAGE.replace(/\.webp$/i, '-768.webp')
@@ -1552,8 +1428,11 @@ function buildHreflang(route, canonicalUrl) {
 
 // ---- HTML prerender ----
 let htmlCount = 0
+// The map draws on a canvas from data it fetches, so the server has nothing of it to render.
+const CLIENT_ONLY_PATHS = new Set(['/karta-postov-telegram'])
 for (const route of ROUTES) {
-  const html = rewrite(indexHtml, route)
+  const body = CLIENT_ONLY_PATHS.has(route.path) ? null : await render(routePathname(route))
+  const html = rewrite(indexHtml, route, body)
   const dir = path.join(dist, route.path)
   fs.mkdirSync(dir, { recursive: true })
   fs.writeFileSync(path.join(dir, 'index.html'), html)

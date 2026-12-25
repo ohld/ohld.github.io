@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
+import { withSectionLinks } from '../articleSections.mts'
 import { ArticleEnding } from './ArticleEnding'
 import { BackButton } from './BackButton'
 import { Footer } from './Footer'
@@ -129,7 +130,7 @@ export function ArticleLayout({
         {bodyHtml ? (
           <div
             className="generated-blog-body article-body"
-            dangerouslySetInnerHTML={{ __html: bodyHtml }}
+            dangerouslySetInnerHTML={{ __html: withSectionLinks(bodyHtml, lang) }}
           />
         ) : children}
         {bodyHtml && <ArticleEnding path={canonical} />}
