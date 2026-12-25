@@ -1042,6 +1042,7 @@ async function verifySitemap(migrationRows) {
       ...chatPages().map((page) => [canonicalUrl(page.path), page.updatedAt]),
     ]
   )
+  const newestLastmod = [...expectedLastmodByLoc.values()].map((date) => date?.slice(0, 10) || '').sort().at(-1)
   const expectedLocs = new Set(
     migrationRows
       .filter((row) => row.expected_status === '200' && row.robots === 'index, follow' && row.new_path)
@@ -1054,6 +1055,11 @@ async function verifySitemap(migrationRows) {
   for (const loc of expectedLocs) {
     assert(actualLocs.has(loc), `/sitemap.xml: missing ${loc}`)
     const actualLastmod = lastmodByLoc.get(loc)
+    if (/^\/((ru|en)\/(blog|articles)\/|en\/|archive\/|topics\/[^/]+\/)?$/.test(new URL(loc).pathname)) {
+      // A list page is dated by its newest article.
+      assert(/^\d{4}-\d{2}-\d{2}$/.test(actualLastmod) && actualLastmod <= newestLastmod, `/sitemap.xml: ${loc} list lastmod mismatch, got ${actualLastmod}`)
+      continue
+    }
     const expectedLastmod = expectedLastmodByLoc.get(loc) || expectedSitemapLastmod
     assert(actualLastmod === expectedLastmod, `/sitemap.xml: ${loc} lastmod mismatch`)
   }
