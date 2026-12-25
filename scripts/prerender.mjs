@@ -208,7 +208,7 @@ const HOME_CHAT_MD = JSON.parse(fs.readFileSync('content/chat/questions.json', '
 
 const HOME_FALLBACK_MD = `# Даниил Охлопков
 
-> AI-native аналитика, on-chain данные, Telegram и агентские workflow. Здесь свежие тексты про инструменты, эксперименты и рабочие схемы. Бэкграунд, опыт и ссылки — на странице [обо мне](/about/).
+> Пишу про AI-агентов, данные TON и Telegram. Инструменты проверяю на своих проектах. [Обо мне](/about/)
 
 ## Свежие материалы
 
@@ -225,48 +225,27 @@ const HOME_FALLBACK_MD = `# Даниил Охлопков
 - [AI-агенты ведут проект, пока я в отпуске: Claude Code, Paperclip и GStack без магии](/ru/blog/business-on-ai-agent-claude-code-paperclip-gstack/)
 - [AI-инструменты для дизайнеров: design engineering, агенты и Figma-to-code](/ru/articles/ai-tools-for-designers-design-engineering-agents/)
 
-[Блог](/ru/blog/) · [Статьи](/ru/articles/)
-
 ## Вопросы из чата @ohld_chat
-
-Что практики AI-агентов спрашивают в моём Telegram-чате и что отвечают по своему опыту: лимиты, подписки, Claude Code, Codex, MCP.
 
 ${HOME_CHAT_MD}
 
 [Все вопросы](/ru/chat/)
 
-## Что здесь читать
+## Темы
 
-Главная — это карта свежих материалов, а не ещё одна версия резюме. Я оставляю здесь тексты, которые помогают быстро понять, какие инструменты и подходы сейчас проходят проверку практикой: AI-агенты, рабочие процессы вокруг Codex и Claude Code, on-chain аналитика, Telegram-автоматизация и личные системы для памяти проекта.
-
-В блог попадают тексты, которые выросли из моих Telegram-постов: исходная мысль остаётся узнаваемой, а вокруг неё добавляются контекст, ссылки, примеры и заметки из других источников. В статьи уходят отдельные поисковые темы, где нужен плотный гайд, сравнение, таблицы, промпты и выводы. Оба формата нужны: короткие посты дают контекст, длинные статьи помогают разобраться глубже.
-
-Часть заметок короткая и полезна как быстрый ориентир перед решением похожей задачи. Часть материалов длиннее: там я разбираю контекст, ограничения, альтернативы и практический результат. Общая идея простая: сайт должен быть не витриной, а рабочим архивом проверенных находок, к которым можно вернуться через неделю или отправить ссылку человеку с похожим вопросом. Всё это пишется для практики, а не отчётности.
-
-## Основные темы
-
-Если вы впервые на сайте, начните с материалов про мой AI-сетап, практику работы с агентами и разборы инструментов, которые уже прошли через реальные задачи. Я стараюсь оставлять не абстрактные впечатления, а конкретику: что ускорило работу, где пришлось менять процесс, какие настройки можно повторить и какие выводы лучше сохранить для следующего проекта.
-
-Дальше удобно идти по темам: AI-агенты для рабочих задач, AI tools для выбора рабочего стека, Codex и Claude Code для разработки, web scraping для добычи данных, TON-данные для исследований, Telegram-автоматизация для продуктов и каналов, second brain для личной памяти. Хороший материал здесь должен помогать сделать следующий шаг: проверить гипотезу, собрать прототип, настроить workflow или не повторить уже найденную ошибку.
-
-- [AI-агенты](/topics/ai-agents/) — практические сценарии, где агент не просто отвечает в чате, а читает контекст, работает с файлами, проверяет себя и доводит задачу до результата.
-- [AI-инструменты](/topics/ai-tools/) — Claude Code, Codex, OpenClaw, Hermes, GBrain, GStack и другие инструменты, которые стоит сравнивать по реальным задачам, а не по хайпу.
-- [Claude Code](/topics/claude-code/) и [Codex](/topics/codex/) — настройки, skills, MCP, hooks, browser smoke, ревью diff и длинные задачи, которые нужно держать в управляемом цикле.
-- [Web scraping](/topics/web-scraping/) — API/XHR, Playwright, browser agents, HTML parsing и практические границы между one-off extraction и продакшен-парсером.
-- [TON-данные](/topics/ton-data/) — on-chain аналитика, Dune, исследовательские запросы, метрики и способы превратить сырые данные в решение для продукта или команды.
-- [Telegram-автоматизация](/topics/telegram-automation/) — mini apps, боты, контентные пайплайны, каналы и рабочие интерфейсы, где Telegram становится частью операционной системы.
-- [Second brain](/topics/second-brain/) — Obsidian, GBrain, проектная память, raw notes и правила, которые помогают не терять решения после длинных agent-сессий.
-
-## Как пользоваться сайтом
-
-Если вы пришли из поиска на конкретную статью, лучше продолжать на языке этой страницы: русские материалы живут в разделе [Блог](/ru/blog/) и [Статьи](/ru/articles/), английские — в [Blog](/en/blog/) и [Articles](/en/articles/). Переключатель RU/EN в шапке не прячет страницы за автопереездом, поэтому поисковики и люди видят стабильные адреса.
-
-Я стараюсь писать не обзор ради обзора, а рабочие заметки после реального теста: что ускорило задачу, где инструмент сломался, какие настройки стоит повторить и какие выводы лучше сохранить в проектной памяти. Поэтому главная показывает последние материалы с картинками, а полный архив остаётся в разделах.
+- [AI-агенты](/topics/ai-agents/)
+- [AI-инструменты](/topics/ai-tools/)
+- [Claude Code](/topics/claude-code/)
+- [Codex](/topics/codex/)
+- [Web scraping](/topics/web-scraping/)
+- [Данные TON](/topics/ton-data/)
+- [Автоматизация Telegram](/topics/telegram-automation/)
+- [Second brain](/topics/second-brain/)
 `
 
 const EN_HOME_FALLBACK_MD = `# Daniil Okhlopkov
 
-> AI-native analytics, on-chain data, Telegram and agent workflows. This page is for fresh writing and practical notes from the tools I actually test. Background, work history and links live on [About](/en/about/).
+> I write about AI agents, TON data and Telegram. I test the tools on my own projects. [About me](/en/about/)
 
 ## Latest Writing
 
@@ -278,35 +257,16 @@ const EN_HOME_FALLBACK_MD = `# Daniil Okhlopkov
 - [My AI Dev Tools in 2026: What I Actually Use Daily](/ai-tools-setup-january-2026/)
 - [Show Me Your AI Setup #1: Ghostty, ownyourchat, Descript, Spokenly](/en-show-me-ai-setup-ghostty-ownyourchat-descript/)
 
-[Blog](/en/blog/) · [Articles](/en/articles/)
+## Topics
 
-## What to Read Here
-
-The homepage is a map of recent writing, not another copy of my resume. I keep it focused on tools and workflows that are being tested in actual work: AI agents, Codex and Claude Code operating loops, on-chain analytics, Telegram automation and personal systems for project memory.
-
-Blog posts are pieces that grew out of my Telegram writing: the original idea stays recognizable, then gets enriched with context, links, examples and notes from other sources. Articles are separate search-driven topics that need a denser guide, comparison, tables, prompts and takeaways. Both formats matter: shorter posts provide context, longer articles help unpack the subject in more depth.
-
-Some notes are short and useful as a quick reference before solving a similar task. Other pieces are longer: they unpack context, constraints, alternatives and the practical result. The simple idea is that the site should work as a useful archive of tested findings, not a display case, so a link is worth revisiting a week later or sending to someone with the same question. Everything is written for practice, not reporting.
-
-## Main Topics
-
-If this is your first visit, start with the pieces about my AI setup, agent workflows and tool reviews that already went through real work. I try to write down concrete takeaways rather than abstract impressions: what made the work faster, where the process had to change, which settings are worth copying and which lessons should be kept for the next project.
-
-From there, it is easiest to follow the topic pages: AI agents for practical work, AI tools for stack choices, Codex and Claude Code for development, web scraping for data extraction, TON data for research, Telegram automation for products and channels, second brain systems for personal memory. A useful article here should help with a next step: test a hypothesis, build a prototype, tune a workflow or avoid a mistake that already showed up in practice.
-
-- [AI agents](/topics/ai-agents/) — practical workflows where an agent reads context, works with files, checks its own output and carries a task through to a concrete result.
-- [AI tools](/topics/ai-tools/) — Claude Code, Codex, OpenClaw, Hermes, GBrain, GStack and other tools compared by real work instead of hype.
-- [Claude Code](/topics/claude-code/) and [Codex](/topics/codex/) — skills, MCP, hooks, browser smoke checks, diff review and long tasks that need a controlled operating loop.
-- [Web scraping](/topics/web-scraping/) — API/XHR, Playwright, browser agents, HTML parsing and the line between one-off extraction and production parsers.
-- [TON data](/topics/ton-data/) — on-chain analytics, Dune, research queries, product metrics and ways to turn raw blockchain data into a decision a team can use.
-- [Telegram automation](/topics/telegram-automation/) — mini apps, bots, content pipelines, channels and operational interfaces where Telegram becomes part of the work system.
-- [Second brain](/topics/second-brain/) — Obsidian, GBrain, project memory, raw notes and rules that keep decisions available after long agent sessions.
-
-## How to Use the Site
-
-If you arrive from search on a specific article, the best next step is usually to stay with that page language: Russian material lives in [Blog](/ru/blog/) and [Articles](/ru/articles/), English material lives in [Blog](/en/blog/) and [Articles](/en/articles/). The RU/EN switcher keeps those addresses stable instead of hiding them behind a forced redirect, which is better for readers and search crawlers.
-
-I try to publish notes after real use rather than writing abstract tool roundups: what sped up the task, where the tool broke, which settings are worth copying and which conclusions should be saved in project memory. That is why the homepage highlights the newest pieces with images, while the full archive stays in the section pages.
+- [AI agents](/topics/ai-agents/)
+- [AI tools](/topics/ai-tools/)
+- [Claude Code](/topics/claude-code/)
+- [Codex](/topics/codex/)
+- [Web scraping](/topics/web-scraping/)
+- [TON data](/topics/ton-data/)
+- [Telegram automation](/topics/telegram-automation/)
+- [Second brain](/topics/second-brain/)
 `
 
 function parseFrontmatter(raw, filename = 'markdown file') {
