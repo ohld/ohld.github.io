@@ -264,7 +264,7 @@ const topicStaticPages = (topicHubConfig.hubs || []).map((topic) => [
   `/topics/${topic.slug}/`,
   'new_static_page',
   'ru',
-  (topic.articlePaths || []).length >= minTopicItemsForIndex ? 'index, follow' : 'noindex, follow',
+  !topic.noindex && (topic.articlePaths || []).length >= minTopicItemsForIndex ? 'index, follow' : 'noindex, follow',
   `Topic collection for ${topic.title}`,
 ])
 

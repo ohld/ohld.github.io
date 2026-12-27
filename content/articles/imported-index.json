@@ -50,18 +50,6 @@
     "heroImage": "/content/images/2026/03/21-question-ai-agent.png"
   },
   {
-    "path": "/cn-21-questions-ai-agent/",
-    "slug": "cn-21-questions-ai-agent",
-    "title": "21个问题揭露你AI代理的知识盲区",
-    "description": "给Claude Code、Codex等AI编程代理的21个尖锐问题。每个答案都能暴露代理对你和项目理解中的盲区。",
-    "lang": "zh",
-    "publishedAt": "2026-03-31",
-    "updatedAt": "2026-05-25",
-    "readingTime": "2 min",
-    "tags": [],
-    "heroImage": "/content/images/2026/03/cn-21-questions-ai-agent.png"
-  },
-  {
     "path": "/ai-tools-march-2026-honest-review/",
     "slug": "ai-tools-march-2026-honest-review",
     "title": "AI Tools I Actually Tried in March 2026: Honest Review",

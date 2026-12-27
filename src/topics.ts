@@ -15,6 +15,8 @@ export interface TopicDefinition {
   description: string
   aliases: string[]
   articlePaths?: string[]
+  // Stays open for readers, leaves search and the sitemap.
+  noindex?: boolean
   featuredLinks?: Array<{
     href: string
     label: string
@@ -99,7 +101,7 @@ export function getConfiguredTopicItems(slug: string | undefined) {
 }
 
 export function isTopicIndexable(slug: string | undefined) {
-  return getConfiguredTopicItems(slug).length >= minTopicItemsForIndex
+  return !getTopic(slug)?.noindex && getConfiguredTopicItems(slug).length >= minTopicItemsForIndex
 }
 
 export function getTopicItems(slug: string | undefined) {

@@ -204,5 +204,11 @@
     "to": "/ru/articles/hermes-agent-vs-openclaw/",
     "source": "search_404",
     "note": "The Russian article was first published under /en/ and moved."
+  },
+  {
+    "from": "/cn-21-questions-ai-agent/",
+    "to": "/21-questions-ai-agent-knowledge-gaps/",
+    "source": "legacy_cn_url",
+    "note": "The Chinese copy had no search or human visits in 90 days; the English page is maintained."
   }
 ]
