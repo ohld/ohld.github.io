@@ -22,6 +22,7 @@ export const postBodies: Record<string, () => Promise<{ default: string }>> = {
   '/ru/articles/kak-pravilno-pisat-skilly-claude-code-7-oshibok/': () => import('../content/seo-articles/kak-pravilno-pisat-skilly-claude-code-7-oshibok.md?raw'),
   '/ru/articles/orca-t3-code-bb-multica-sravnenie/': () => import('../content/seo-articles/orca-t3-code-bb-multica-sravnenie.md?raw'),
   '/ru/articles/pamyat-hermes-codex/': () => import('../content/seo-articles/pamyat-hermes-codex.md?raw'),
+  '/ru/articles/t3-code-chto-eto-ustanovka/': () => import('../content/seo-articles/t3-code-chto-eto-ustanovka.md?raw'),
   '/en/articles/telegram-bot-api-vs-mtproto-methods/': () => import('../content/seo-articles/telegram-bot-api-vs-mtproto-methods.md?raw'),
   '/en/articles/telegram-bot-trends-august-2026/': () => import('../content/seo-articles/telegram-bots-mini-apps-trends-august-2026-en.md?raw'),
   '/ru/articles/telegram-bots-mini-apps-trends-august-2026/': () => import('../content/seo-articles/telegram-bots-mini-apps-trends-august-2026.md?raw'),
