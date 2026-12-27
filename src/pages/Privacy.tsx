@@ -28,10 +28,7 @@ export function Privacy() {
         </p>
       </div>
 
-      <div className="section-label">
-        <span>Analytics</span>
-        <div className="section-label-line" />
-      </div>
+      <h2 className="section-title">Analytics</h2>
 
       <div className="info-card">
         <p>
@@ -57,10 +54,7 @@ export function Privacy() {
         </p>
       </div>
 
-      <div className="section-label">
-        <span>Use of Data</span>
-        <div className="section-label-line" />
-      </div>
+      <h2 className="section-title">Use of Data</h2>
 
       <div className="info-card">
         <p>
@@ -69,10 +63,7 @@ export function Privacy() {
         </p>
       </div>
 
-      <div className="section-label">
-        <span>External Links</span>
-        <div className="section-label-line" />
-      </div>
+      <h2 className="section-title">External Links</h2>
 
       <div className="info-card">
         <p>
@@ -81,30 +72,21 @@ export function Privacy() {
         </p>
       </div>
 
-      <div className="section-label">
-        <span>OHLD MCP Server</span>
-        <div className="section-label-line" />
-      </div>
+      <h2 className="section-title">OHLD MCP Server</h2>
 
       <div className="info-card">
         <p>The OHLD MCP server at <a href="https://mcp.okhlopkov.com/" target="_blank" rel="noopener noreferrer">https://mcp.okhlopkov.com/mcp</a> lets AI assistants such as Claude, ChatGPT, Cursor and Codex search practitioner experience from Russian-speaking AI Telegram communities. It has three tools: <code>community_search</code>, <code>community_whats_new</code> and <code>community_feedback</code>.</p>
         <p>The searchable content is public: messages from the public Telegram chats <a href="https://t.me/ohld_chat" target="_blank" rel="noopener noreferrer">@ohld_chat</a> and @eaccchat, posts from the public channel <a href="https://t.me/danokhlopkov" target="_blank" rel="noopener noreferrer">@danokhlopkov</a>, and posts from a reviewed list of public Telegram channels about AI. Results show the message text, its date and the author name or username as published in Telegram. Results from @ohld_chat, @danokhlopkov and the reviewed channels link to the original message; results from other chats have no link. Public message text from these sources is also sent to the AI model listed below to extract short insights; the prompts do not include author names.</p>
       </div>
 
-      <div className="section-label">
-        <span>MCP: Sign-in With Telegram</span>
-        <div className="section-label-line" />
-      </div>
+      <h2 className="section-title">MCP: Sign-in With Telegram</h2>
 
       <div className="info-card">
         <p>To connect the server, you sign in with Telegram (Telegram’s OpenID Connect login at oauth.telegram.org). The server stores your Telegram user ID, username and display name, the login identifier Telegram returns, whether you allowed the bot to message you (stored, not currently used), and the times of your first and last sign-in. It does not receive your phone number. It also stores the registration data your app sends: its name, redirect addresses and other app metadata. After you connect, the owner gets a Telegram notification with your name, username, user ID, the app name, its redirect host and the time.</p>
         <p>Access tokens are valid for 1 hour and refresh tokens for 90 days; each refresh issues a new 90-day refresh token. Sign-in links expire after 10 minutes and authorization codes after 5 minutes. Tokens are stored as SHA-256 hashes, plus a short non-secret prefix of each access token. Expired sign-in, code and refresh-token records are deleted once they have been expired for more than a day (the cleanup runs when a new sign-in starts). Access-token records (your Telegram user ID, the app name, the token prefix, expiry and last use) are kept with the request logs. Revoking a token, from your app or through the OAuth revocation endpoint <code>https://mcp.okhlopkov.com/revoke</code>, ends the whole connection.</p>
       </div>
 
-      <div className="section-label">
-        <span>MCP: What Is Logged</span>
-        <div className="section-label-line" />
-      </div>
+      <h2 className="section-title">MCP: What Is Logged</h2>
 
       <div className="info-card">
         <p>Each tool call and tool listing is recorded with its time, tool name, outcome, HTTP status, duration, response size, IP addresses (including forwarded-for addresses) and client user agent, linked to the access token and so to your Telegram account. The server’s own request log also records each request’s path, status and the proxy’s IP address.</p>
@@ -114,10 +96,7 @@ export function Privacy() {
         <p>The sign-in page sets a cookie that lasts 10 minutes. Opening okhlopkov.com/mcp/ sets a random analytics cookie on mcp.okhlopkov.com that lasts 7 days from your last visit. Onboarding steps (page visit and the link or site it came from, which app’s install guide was opened or copied, sign-in opened, started or finished and the app that opened it, tools listed, first search, feedback sent) are counted without query text and deleted after about 30 days. Page visits use a random ID; sign-in and usage steps use the connection ID, which is linked to your token. If you open the sign-in page in the same browser, the visit is linked to that sign-in and, once you connect, to that connection.</p>
       </div>
 
-      <div className="section-label">
-        <span>MCP: Third Parties</span>
-        <div className="section-label-line" />
-      </div>
+      <h2 className="section-title">MCP: Third Parties</h2>
 
       <div className="info-card">
         <p>These services process MCP data for the owner:</p>
@@ -131,19 +110,13 @@ export function Privacy() {
         <p>Your Telegram user ID, name and username are not sent to these AI models; text you put in the question or queries is.</p>
       </div>
 
-      <div className="section-label">
-        <span>MCP: Retention and Deletion</span>
-        <div className="section-label-line" />
-      </div>
+      <h2 className="section-title">MCP: Retention and Deletion</h2>
 
       <div className="info-card">
         <p>The service sets no fixed retention period for your account record, access-token records, request logs, search logs, feedback and app registrations: they are kept while the service runs, until you ask to delete them. To delete them, message the owner via Telegram at <a href="https://t.me/+klIZiMe4w30zZTgy" target="_blank" rel="noopener noreferrer">@danokhlopkov</a> with your Telegram username; the owner deletes them manually. Use the same contact to ask for removal of your messages from the search index. MCP data is not sold or used for advertising.</p>
       </div>
 
-      <div className="section-label">
-        <span>Telegram Bot @fiztehbot</span>
-        <div className="section-label-line" />
-      </div>
+      <h2 className="section-title">Telegram Bot @fiztehbot</h2>
 
       <div className="info-card">
         <p>The Telegram bot @fiztehbot answers questions about AI tools in private chats and in groups. For each question it stores the text, its answer, the time, your Telegram user ID and the chat. The owner reviews them, directly and through the owner’s own AI assistants, to improve the answers.</p>
@@ -152,10 +125,7 @@ export function Privacy() {
         <p>Questions are processed by an AI model that writes the answer (DeepSeek at the moment) and by a Google Gemini model behind an LLM API gateway that ranks search results and extracts the facts. Search terms made from your question may go to web search and to xAI’s Grok, which searches X. Your Telegram user ID and username are not added to the text sent to the Gemini model. The data is stored on Hetzner servers in Germany. It is not sold or used for advertising.</p>
       </div>
 
-      <div className="section-label">
-        <span>Contact</span>
-        <div className="section-label-line" />
-      </div>
+      <h2 className="section-title">Contact</h2>
 
       <div className="info-card">
         <p>

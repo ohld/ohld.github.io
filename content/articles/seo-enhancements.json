@@ -50,11 +50,6 @@
     "summaryHtml": "<p><strong>快速答案：</strong>这不是AI工具新闻列表，而是我把几个工具放进真实工作流后的记录：哪些值得继续试，哪些只是demo好看，哪些能变成agent infrastructure。判断标准是能否节省时间、能否接进Codex/Claude Code、能否在项目里复用。</p><ul><li>paperclip适合任务追踪和agent可见状态。</li><li>gstack更像评审/office-hours工作流。</li><li>agent-browser和debug port对真实网页测试更有价值。</li></ul>",
     "faqHtml": "<h2>FAQ</h2><h3>这篇适合谁看？</h3><p>适合已经在用Claude Code、Codex、Cursor或其他AI coding agent的人。重点不是“哪个工具最火”，而是哪些能进入日常工作流。</p><h3>为什么要写取舍？</h3><p>AI工具太多，单纯罗列没有用。真正有价值的是保留、丢弃和下一步验证的理由。</p>"
   },
-  "/cn-21-questions-ai-agent/": {
-    "description": "给Claude Code、Codex等AI编程代理的21个尖锐问题：检查它是否懂你的项目、目标、限制、部署流程和历史决策。每个答案都能暴露上下文盲区，并变成下一步补文档的TODO。",
-    "summaryHtml": "<p><strong>快速答案：</strong>这21个问题的目的不是考倒AI代理，而是找出它不知道什么。代理答不上来的地方，通常就是项目文档、任务描述、部署说明或业务目标里的洞。把这些洞补进CLAUDE.md、README或ai-docs，下一次质量会更高。</p><ul><li>问题覆盖目标、用户、数据、风险和部署。</li><li>好答案应该引用项目事实，而不是泛泛而谈。</li><li>答不出来的点要转成文档或任务。</li></ul>",
-    "faqHtml": "<h2>FAQ</h2><h3>什么时候问这21个问题？</h3><p>适合在新项目启动、接手旧仓库、长会话质量下降或准备让代理做大改动前使用。</p><h3>代理答错了怎么办？</h3><p>先别骂模型。把正确事实写进项目文档或memory，再让代理复述，直到它能稳定引用。</p>"
-  },
   "/telegram-mcp-server-kak-sdelat/": {
     "description": "Как я собрал Telegram MCP Server на Python, Telethon и FastMCP для Claude Code: архитектура, 92 метода, async-паттерны, userbot-риски и server-agent use case.",
     "summaryHtml": "<p><strong>Коротко:</strong> Telegram MCP Server превращает Telegram в интерфейс для AI-агента: агент может читать чаты, отправлять сообщения и работать с контекстом через Telethon. Главный tradeoff — это userbot-доступ: мощнее Bot API, но требует аккуратной безопасности и понятных границ.</p><ul><li>FastMCP дает удобную обвязку для методов.</li><li>Telethon открывает доступ к userbot-сценариям.</li><li>Для продакшена нужны лимиты, allowlist и логирование действий.</li></ul>",

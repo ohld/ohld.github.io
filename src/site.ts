@@ -24,7 +24,7 @@ export const navLinks = [
   { path: '/', enPath: '/en/', ru: 'Главная', en: 'Home' },
   { path: '/ru/blog/', enPath: '/en/blog/', ru: 'Блог', en: 'Blog' },
   { path: '/ru/articles/', enPath: '/en/articles/', ru: 'Статьи', en: 'Articles' },
-  { path: '/about', enPath: '/en/about/', ru: 'Обо мне', en: 'About' },
+  { path: '/about/', enPath: '/en/about/', ru: 'Обо мне', en: 'About' },
 ]
 
 export const sectionNavLinks = navLinks.filter((link) => link.path !== '/ru/' && link.path !== '/')
@@ -88,4 +88,11 @@ export function absoluteUrl(path = '/') {
   if (/^https?:\/\//.test(path)) return path
   const cleanPath = path.startsWith('/') ? path : `/${path}`
   return `${SITE_URL}${cleanPath}`
+}
+
+export function formatDate(isoDate: string, lang: string = 'ru') {
+  const date = new Date(isoDate)
+  if (lang === 'zh') return date.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
+  const dayAndMonth = date.toLocaleDateString(lang === 'en' ? 'en-GB' : 'ru', { day: 'numeric', month: 'long', timeZone: 'UTC' })
+  return `${dayAndMonth} ${isoDate.slice(0, 4)}`
 }

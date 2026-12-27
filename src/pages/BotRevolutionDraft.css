@@ -55,11 +55,6 @@ body.bot-revolution-body .language-switcher a {
   text-transform: none;
 }
 
-body.bot-revolution-body .language-switcher,
-body.bot-revolution-body .language-switcher a + a {
-  border-color: var(--br-border);
-}
-
 body.bot-revolution-body .language-switcher-active {
   background: var(--br-accent-wash);
   color: var(--br-text) !important;

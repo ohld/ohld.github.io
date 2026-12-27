@@ -8,9 +8,9 @@
 
 ## Подписаться
 
-- ⭐ **Telegram Stars** — подписка через Telegram: https://t.me/+A-8hgEh5_7g3NTIy
-- ₿ **Крипта** (USDT, TON) через xRocket: https://t.me/xrocket?start=sb_RdKkdVaJ2vp44Cb
-- 💳 **Карта / Валюта** (RUB, USD, EUR) через Tribute: https://t.me/tribute/app?startapp=ssaB
+- **Telegram Stars** — подписка через Telegram: https://t.me/+A-8hgEh5_7g3NTIy
+- **Крипта** (USDT, TON) через xRocket: https://t.me/xrocket?start=sb_RdKkdVaJ2vp44Cb
+- **Карта / Валюта** (RUB, USD, EUR) через Tribute: https://t.me/tribute/app?startapp=ssaB
 
 Подробнее про канал: https://t.me/danokhlopkov/1575
 

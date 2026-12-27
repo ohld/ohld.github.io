@@ -75,9 +75,10 @@ function verifyCover({ filePath, meta, route }, errors) {
   assert(html.includes(`<meta name="twitter:image:alt" content="${escapedAlt}" />`), `${label}: missing twitter:image:alt`, errors)
   const renderedCover = [...html.matchAll(/<img\b[^>]*>/g)]
     .map((match) => match[0])
-    .find((tag) => tag.includes(coverImage) && tag.includes(`alt="${escapedAlt}"`))
+    // The rendered page escapes ' and > in attributes too.
+    .find((tag) => tag.includes(coverImage) && tag.includes(`alt="${escapedAlt.replace(/'/g, '&#x27;').replace(/>/g, '&gt;')}"`))
   assert(Boolean(renderedCover), `${label}: rendered hero/fallback img is missing cover alt`, errors)
-  const renderedSrcset = renderedCover?.match(/\ssrcset="([^"]+)"/)?.[1]
+  const renderedSrcset = renderedCover?.match(/\ssrcset="([^"]+)"/i)?.[1]
   if (renderedSrcset) {
     const responsiveCandidates = renderedSrcset
       .split(',')

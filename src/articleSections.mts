@@ -39,6 +39,11 @@ export function sectionControlHtml(lang: string) {
   return `<span class="article-section-control"><button type="button" class="article-section-link" aria-label="${sectionLabels(lang).copy}">#</button><span class="article-section-status" role="status"></span></span>`
 }
 
+// Props for a heading written in JSX: the same id and control as headings inside an HTML body.
+export function sectionHeading(html: string, lang: string) {
+  return { id: headingId(html), dangerouslySetInnerHTML: { __html: html + sectionControlHtml(lang) } }
+}
+
 export function withSectionLinks(html: string, lang: string) {
   const existingIds = [...html.matchAll(/<[a-z][^>]*>/gi)].flatMap(([tag]) => {
     const id = tag.match(idAttribute)

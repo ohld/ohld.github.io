@@ -1,6 +1,5 @@
 import { BackButton } from '../components/BackButton'
 import { Footer } from '../components/Footer'
-import { ArrowRightUpIcon } from '../components/Icons'
 import { openUrl } from '../openUrl'
 import { absoluteUrl } from '../site'
 import { useDocumentMeta } from '../useDocumentMeta'
@@ -17,7 +16,6 @@ export function ClosedChannel() {
       <div className="subpage-header">
         <BackButton />
         <h1 className="subpage-title">Закрытый канал</h1>
-        <p className="subpage-subtitle">Живое сообщество без AI-слопа</p>
       </div>
 
       <div className="info-card">
@@ -32,10 +30,7 @@ export function ClosedChannel() {
         </p>
       </div>
 
-      <div className="section-label">
-        <span>Подписаться</span>
-        <div className="section-label-line" />
-      </div>
+      <h2 className="section-title">Подписаться</h2>
 
       <div className="course-section">
         <div
@@ -43,7 +38,7 @@ export function ClosedChannel() {
           onClick={() => openUrl('https://t.me/+A-8hgEh5_7g3NTIy', 'subscribe', 'stars')}
           role="link"
         >
-          <p className="course-entry-quote">⭐ Telegram Stars</p>
+          <p className="course-entry-quote">Telegram Stars</p>
           <p className="course-entry-context">Подписка через Telegram</p>
         </div>
         <div
@@ -51,7 +46,7 @@ export function ClosedChannel() {
           onClick={() => openUrl('https://t.me/xrocket?start=sb_RdKkdVaJ2vp44Cb', 'subscribe', 'crypto')}
           role="link"
         >
-          <p className="course-entry-quote">₿ Крипта</p>
+          <p className="course-entry-quote">Крипта</p>
           <p className="course-entry-context">Через xRocket (USDT, TON)</p>
         </div>
         <div
@@ -59,7 +54,7 @@ export function ClosedChannel() {
           onClick={() => openUrl('https://t.me/tribute/app?startapp=ssaB', 'subscribe', 'card')}
           role="link"
         >
-          <p className="course-entry-quote">💳 Карта / Валюта</p>
+          <p className="course-entry-quote">Карта / Валюта</p>
           <p className="course-entry-context">Через Tribute (RUB, USD, EUR)</p>
         </div>
       </div>
@@ -70,7 +65,6 @@ export function ClosedChannel() {
         role="link"
       >
         <span>Подробнее про канал</span>
-        <ArrowRightUpIcon size={20} />
       </div>
 
       <Footer />

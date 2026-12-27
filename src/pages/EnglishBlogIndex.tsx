@@ -1,6 +1,7 @@
 import { BackButton } from '../components/BackButton'
 import { ArticlePreviewCard } from '../components/ArticlePreviewCard'
 import { Footer } from '../components/Footer'
+import { TopicNav } from '../components/TopicNav'
 import { englishBlogItems } from '../blog'
 import { absoluteUrl } from '../site'
 import { useDocumentMeta } from '../useDocumentMeta'
@@ -23,14 +24,12 @@ export function EnglishBlogIndex() {
       <div className="subpage-header">
         <BackButton to="/en/" />
         <h1 className="subpage-title">Blog</h1>
-        <p className="subpage-subtitle">
-          Notes and field reports about AI agents, Claude Code, Codex, MCP, data and Telegram workflows.
-        </p>
+        <TopicNav lang="en" />
       </div>
 
       <main className="blog-list blog-preview-grid" aria-label="English blog articles">
         {englishBlogItems.map((article) => (
-          <ArticlePreviewCard article={article} tagsLabel="Tags" key={article.path} />
+          <ArticlePreviewCard article={article} lang="en" key={article.path} />
         ))}
       </main>
 

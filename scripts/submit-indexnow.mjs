@@ -1,121 +1,75 @@
 #!/usr/bin/env node
+// Tells IndexNow which pages are new, changed (lastmod) or gone since the previous deploy.
+//   node scripts/submit-indexnow.mjs <previous-sitemap.xml> [current-sitemap.xml]
+// INDEXNOW_DRY_RUN=1 lists the URLs without any request.
 import fs from 'node:fs'
+import { setTimeout as delay } from 'node:timers/promises'
+import { pathToFileURL } from 'node:url'
 
-const INDEXNOW_KEY = process.env.INDEXNOW_KEY || '16f3585acc2f41a2b4ff657222850145'
-const host = process.env.INDEXNOW_HOST || 'okhlopkov.com'
-const siteUrl = (process.env.SITE_URL || `https://${host}`).replace(/\/+$/, '')
-const keyLocation = process.env.INDEXNOW_KEY_LOCATION || `${siteUrl}/${INDEXNOW_KEY}.txt`
-const endpoint = process.env.INDEXNOW_ENDPOINT || 'https://api.indexnow.org/indexnow'
-const sitemapUrl = process.env.INDEXNOW_SITEMAP_URL || `${siteUrl}/sitemap.xml`
-const sitemapFile = process.env.INDEXNOW_SITEMAP_FILE || ''
-const dryRun = process.env.INDEXNOW_DRY_RUN === '1'
-const skipKeyCheck = process.env.INDEXNOW_SKIP_KEY_CHECK === '1'
-const maxUrlsPerRequest = Number(process.env.INDEXNOW_BATCH_SIZE || 10000)
+const INDEXNOW_KEY = '16f3585acc2f41a2b4ff657222850145'
+const host = 'okhlopkov.com'
+const keyLocation = `https://${host}/${INDEXNOW_KEY}.txt`
+const endpoint = 'https://api.indexnow.org/indexnow'
 
-function assert(condition, message) {
-  if (!condition) throw new Error(message)
+function lastmodByUrl(xml) {
+  return new Map([...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, entry]) => [
+    entry.match(/<loc>([^<]*)<\/loc>/)?.[1].trim().replace(/&amp;/g, '&'),
+    entry.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1].trim() || '',
+  ]).filter(([url]) => url?.startsWith(`https://${host}/`)))
 }
 
-function xmlDecode(value = '') {
-  return value
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
+export function changedUrls(previousXml, currentXml) {
+  const before = lastmodByUrl(previousXml)
+  const after = lastmodByUrl(currentXml)
+  return [...new Set([...after.keys(), ...before.keys()])]
+    .filter((url) => !before.has(url) || !after.has(url) || before.get(url) !== after.get(url))
 }
 
-function chunk(items, size) {
-  const chunks = []
-  for (let index = 0; index < items.length; index += size) {
-    chunks.push(items.slice(index, index + size))
+async function request(url, init) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      const res = await fetch(url, init)
+      const body = (await res.text()).trim()
+      if (res.status === 200 || res.status === 202) return body
+      throw new Error(`${url}: ${res.status} ${res.statusText} ${body}`)
+    } catch (error) {
+      if (attempt === 3) throw error
+      await delay(attempt * 2000)
+    }
   }
-  return chunks
 }
 
-async function readSitemap() {
-  if (sitemapFile) {
-    assert(fs.existsSync(sitemapFile), `${sitemapFile}: sitemap file not found`)
-    return fs.readFileSync(sitemapFile, 'utf8')
-  }
-
-  const res = await fetch(sitemapUrl, {
-    headers: { 'user-agent': 'okhlopkov-indexnow-submit/1.0' },
-  })
-  assert(res.ok, `${sitemapUrl}: expected 200, got ${res.status}`)
-  return res.text()
-}
-
-function urlsFromSitemap(xml) {
-  const urls = [...xml.matchAll(/<loc>([\s\S]*?)<\/loc>/g)]
-    .map((match) => xmlDecode(match[1].trim()))
-    .filter(Boolean)
-
-  const seen = new Set()
-  return urls.filter((url) => {
-    if (seen.has(url)) return false
-    seen.add(url)
-    const parsed = new URL(url)
-    return parsed.hostname === host
-  })
-}
-
-async function verifyKeyFile() {
-  if (dryRun || skipKeyCheck) return
-  const res = await fetch(keyLocation, {
-    headers: { 'user-agent': 'okhlopkov-indexnow-submit/1.0' },
-  })
-  assert(res.ok, `${keyLocation}: expected 200, got ${res.status}`)
-  const body = (await res.text()).trim()
-  assert(body === INDEXNOW_KEY, `${keyLocation}: key file content mismatch`)
-}
-
-async function submitUrls(urlList) {
-  const body = {
-    host,
-    key: INDEXNOW_KEY,
-    keyLocation,
-    urlList,
-  }
-
-  if (dryRun) {
-    console.log(`[dry-run] would submit ${urlList.length} URLs to ${endpoint}`)
+async function main([previousFile, currentFile = 'dist/sitemap.xml']) {
+  const previousXml = previousFile && fs.existsSync(previousFile) ? fs.readFileSync(previousFile, 'utf8') : ''
+  // Without the previous sitemap every page would look new, so nothing is sent.
+  if (!lastmodByUrl(previousXml).size) {
+    console.log('::warning::IndexNow: no previous sitemap, nothing submitted')
     return
   }
-
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: {
-      'content-type': 'application/json; charset=utf-8',
-      'user-agent': 'okhlopkov-indexnow-submit/1.0',
-    },
-    body: JSON.stringify(body),
-  })
-  const responseText = await res.text()
-  assert(
-    res.status === 200 || res.status === 202,
-    `IndexNow submit failed: ${res.status} ${res.statusText}${responseText ? ` - ${responseText}` : ''}`,
-  )
-  console.log(`Submitted ${urlList.length} URLs to IndexNow (${res.status})`)
-}
-
-async function main() {
-  assert(/^[A-Za-z0-9-]{8,128}$/.test(INDEXNOW_KEY), 'INDEXNOW_KEY must be 8-128 alphanumeric/dash characters')
-  assert(maxUrlsPerRequest > 0 && maxUrlsPerRequest <= 10000, 'INDEXNOW_BATCH_SIZE must be between 1 and 10000')
-
-  const sitemap = await readSitemap()
-  const urls = urlsFromSitemap(sitemap)
-  assert(urls.length > 0, 'No submit-ready URLs found in sitemap')
-
-  await verifyKeyFile()
-  const batches = chunk(urls, maxUrlsPerRequest)
-  for (const batch of batches) {
-    await submitUrls(batch)
+  const currentXml = fs.readFileSync(currentFile, 'utf8')
+  if (!lastmodByUrl(currentXml).size) throw new Error(`${currentFile}: no URLs`)
+  const urlList = changedUrls(previousXml, currentXml)
+  if (!urlList.length) {
+    console.log('IndexNow: no new, changed or removed pages')
+    return
   }
-  console.log(`IndexNow complete: ${urls.length} URLs from ${sitemapFile || sitemapUrl}`)
+  console.log(urlList.join('\n'))
+  if (process.env.INDEXNOW_DRY_RUN === '1') {
+    console.log(`[dry-run] would submit ${urlList.length} URLs`)
+    return
+  }
+  if (await request(keyLocation) !== INDEXNOW_KEY) throw new Error(`${keyLocation}: key file content mismatch`)
+  await request(endpoint, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json; charset=utf-8' },
+    body: JSON.stringify({ host, key: INDEXNOW_KEY, keyLocation, urlList }),
+  })
+  console.log(`Submitted ${urlList.length} URLs to IndexNow`)
 }
 
-main().catch((error) => {
-  console.error(error.message)
-  process.exit(1)
-})
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main(process.argv.slice(2)).catch((error) => {
+    console.error(`::warning::${error.message}`)
+    process.exit(1)
+  })
+}

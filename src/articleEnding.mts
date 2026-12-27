@@ -5,6 +5,8 @@ import { getEnhancedArticleTitle } from './articleSeoEnhancements.ts'
 import { generatedArticleMeta, generatedArticlePath, generatedBlogMeta, generatedBlogPath } from './generatedBlogMetadata.ts'
 
 export const CHAT_JOIN_URL = 'https://t.me/+31ks9Iv9HbpkNDQy'
+// Tagged invite link: Telegram counts joins from the site by it.
+export const TELEGRAM_CHANNEL_URL = 'https://t.me/+klIZiMe4w30zZTgy'
 
 interface RelatedArticle {
   path: string
@@ -149,7 +151,7 @@ export function articleEndingHtml(path: string) {
     <div class="article-ending-author">
       <img src="/assets/drafts/bot-revolution/telegram-cards/dan-channel-96.webp" alt="${text.author}" width="48" height="48" loading="lazy" />
       <div>
-        <a href="${text.about}"><strong>${text.author}</strong></a> ·
+        <a href="${text.about}"><strong>${text.author}</strong></a>
         <a href="https://www.linkedin.com/in/danokhlopkov/">LinkedIn</a>
         <p>${text.bio}</p>
       </div>
@@ -159,7 +161,7 @@ export function articleEndingHtml(path: string) {
       <ul>${related.map((item) => `<li><a href="${escapeHtml(item.path)}">${escapeHtml(item.title)}</a></li>`).join('')}</ul>
     </nav>
     <div class="article-ending-telegram">
-      <a href="https://t.me/danokhlopkov" target="_blank" rel="noopener noreferrer" data-cta-id="${ctaPrefix}_channel">${text.channel}</a>
+      <a href="${TELEGRAM_CHANNEL_URL}" target="_blank" rel="noopener noreferrer" data-cta-id="${ctaPrefix}_channel">${text.channel}</a>
       <a href="${CHAT_JOIN_URL}" target="_blank" rel="noopener noreferrer" data-cta-id="${ctaPrefix}_chat">${text.chat}</a>
     </div>
   </aside>`

@@ -3,22 +3,24 @@
  *
  * For each known route, writes:
  *  - dist/<route>/index.html with route-specific <title>, meta, og, canonical,
- *    optional type-specific schema.org JSON-LD, and a static HTML body fallback
- *    inside #root (replaced by React's createRoot on mount; visible to crawlers
- *    and noJS clients).
+ *    optional type-specific schema.org JSON-LD, and the page inside #root,
+ *    rendered by the app itself (src/entry-server.tsx) and hydrated by it in
+ *    the browser. The Telegram map is the one client-only page.
  *  - dist/<slug>.md — plain Markdown version of the page for LLM crawlers.
  *    Static-hosting equivalent of the
  *    "Markdown for Agents" Accept-negotiation pattern.
  */
 import fs from 'node:fs'
 import path from 'node:path'
-import { articleEndingHtml, articleEndingMarkdown } from '../src/articleEnding.mts'
-import { withSectionLinks } from '../src/articleSections.mts'
-import { articleHeroSource } from '../src/imageMetadata.ts'
+import { pathToFileURL } from 'node:url'
+import { articleEndingMarkdown } from '../src/articleEnding.mts'
+import { englishArticleItems, englishBlogItems, latestUniqueItems, russianArticleItems, russianBlogItems } from '../src/blog.ts'
+import { getAllArticleItems, getPrimaryTopicForItem, getTopicItems, homeTopics, isTopicIndexable, topicDefinitions, topicPath } from '../src/topics.ts'
 import { htmlToMarkdown } from './html-to-markdown.mjs'
 import { chatPages } from './chat/pages.mjs'
 
 const dist = 'dist'
+const { render } = await import(pathToFileURL(path.resolve('dist-ssr', 'entry-server.js')))
 const DEFAULT_SITE_URL = 'https://okhlopkov.com'
 const SITE_URL = (process.env.SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '')
 const indexHtml = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
@@ -31,7 +33,6 @@ const IMPORTED_ARTICLES_CONTENT = path.join('content', 'articles', 'imported-con
 const LOCALIZED_GROUPS_PATH = path.join('content', 'articles', 'localized-groups.json')
 const ARTICLE_SEO_ENHANCEMENTS_PATH = path.join('content', 'articles', 'seo-enhancements.json')
 const LEGACY_REDIRECTS_PATH = path.join('content', 'articles', 'legacy-redirects.json')
-const TOPIC_HUBS_PATH = path.join('content', 'topic-hubs.json')
 const BOT_REVOLUTION_IMAGE = '/assets/drafts/bot-revolution/bot-weather-map.webp'
 const BOT_REVOLUTION_IMAGE_SIZES = '(min-width: 1100px) 500px, (min-width: 760px) 46vw, calc(100vw - 44px)'
 
@@ -50,28 +51,15 @@ function readJsonFile(filePath, fallback) {
 
 const ARTICLE_SEO_ENHANCEMENTS = readJsonFile(ARTICLE_SEO_ENHANCEMENTS_PATH, {})
 const LEGACY_REDIRECTS = readJsonFile(LEGACY_REDIRECTS_PATH, [])
-const TOPIC_HUB_CONFIG = readJsonFile(TOPIC_HUBS_PATH, { minItemsForIndex: 2, hubs: [] })
-const TOPIC_HUBS = TOPIC_HUB_CONFIG.hubs || []
-const MIN_TOPIC_ITEMS_FOR_INDEX = TOPIC_HUB_CONFIG.minItemsForIndex || 2
 
-const NAV_LINKS_BY_SHELL_LANG = {
-  ru: [
-    ['/ru/blog/', 'Блог'],
-    ['/ru/articles/', 'Статьи'],
-    ['/about/', 'Обо мне'],
-    ['/archive/', 'Архив'],
-    ['/privacy/', 'Privacy'],
-    ['/en/', 'English'],
-  ],
-  en: [
-    ['/en/blog/', 'Blog'],
-    ['/en/articles/', 'Articles'],
-    ['/en/about/', 'About'],
-    ['/archive/', 'Archive'],
-    ['/privacy/', 'Privacy'],
-    ['/', 'RU'],
-  ],
-}
+const NAV_LINKS = [
+  ['/ru/blog/', 'Блог'],
+  ['/ru/articles/', 'Статьи'],
+  ['/about/', 'Обо мне'],
+  ['/archive/', 'Архив'],
+  ['/privacy/', 'Privacy'],
+  ['/en/', 'English'],
+]
 
 const TELEGRAM_CHANNEL_URL = 'https://t.me/+klIZiMe4w30zZTgy'
 
@@ -84,12 +72,8 @@ const SOCIAL_LINKS = [
   ['https://github.com/ohld', 'GitHub'],
 ]
 
-function navLinksForLang(lang = 'ru') {
-  return NAV_LINKS_BY_SHELL_LANG[lang === 'ru' ? 'ru' : 'en']
-}
-
-function fallbackNav(lang = 'ru') {
-  return navLinksForLang(lang).map(([href, label]) => `<a href="${href}">${label}</a>`).join(' · ')
+function fallbackNav() {
+  return NAV_LINKS.map(([href, label]) => `<a href="${href}">${label}</a>`).join(' · ')
 }
 
 function fallbackSocials() {
@@ -193,11 +177,6 @@ function importedArticleAlternates(pathname, lang) {
 }
 
 const telegramMapMeta = JSON.parse(fs.readFileSync('content/telegram-map/meta.json', 'utf8'))
-const TELEGRAM_MAP_FALLBACK_ITEM = {
-  path: '/karta-postov-telegram/',
-  title: telegramMapMeta.title,
-  description: telegramMapMeta.description,
-}
 
 // Same six answers as the homepage block in src/pages/Home.tsx (src/generatedChatQuestions.ts).
 const HOME_CHAT_MD = JSON.parse(fs.readFileSync('content/chat/questions.json', 'utf8'))
@@ -206,107 +185,47 @@ const HOME_CHAT_MD = JSON.parse(fs.readFileSync('content/chat/questions.json', '
   .map((q) => `- [${q.h1}](/ru/chat/q/${q.slug}/)`)
   .join('\n')
 
+// The same six cards as React's home page: the lead one with its picture, then plain links.
+function homeLatestMarkdown(blogItems, articleItems) {
+  const [lead, ...rest] = latestUniqueItems([...blogItems, ...articleItems], 6)
+  const image = lead.thumbnail ? `![${lead.title}](${lead.thumbnail})\n\n` : ''
+  return `${image}${[lead, ...rest].map((item) => `- [${item.title}](${item.path})`).join('\n')}`
+}
+
+function homeTopicsMarkdown(label) {
+  return homeTopics.map((topic) => `- [${label(topic)}](${topicPath(topic.slug)})`).join('\n')
+}
+
 const HOME_FALLBACK_MD = `# Даниил Охлопков
 
-> AI-native аналитика, on-chain данные, Telegram и агентские workflow. Здесь свежие тексты про инструменты, эксперименты и рабочие схемы. Бэкграунд, опыт и ссылки — на странице [обо мне](/about/).
+> Пишу про AI-агентов, данные TON и Telegram. Инструменты проверяю на своих проектах. [Обо мне](/about/)
 
 ## Свежие материалы
 
-- [The Bot Revolution](/ru/blog/bot-revolution/)
-
-- [Карта моих постов в Telegram](/karta-postov-telegram/)
-
-![Мой AI-сетап 2026](/assets/blog/my-ai-setup-2026-claude-code-cursor-spokenly-ghostty/phone-agent-meme.webp)
-
-- [Hermes Agent vs OpenClaw: что выбрать для AI-агента](/ru/articles/hermes-agent-vs-openclaw/)
-- [AI-рилзы для SEO: как собрать video pipeline из Telegram-трендов](/ru/articles/ai-reels-seo-pipeline-telegram-claude-code/)
-- [Мой AI-сетап 2026: Claude Code, Cursor, Ghostty, Spokenly и база всех чатов](/ru/blog/my-ai-setup-2026-claude-code-cursor-spokenly-ghostty/)
-- [Telegram Mini App с Claude Code: llms.txt, крестики-нолики и деплой без чтения доков](/ru/blog/vibecoding-telegram-mini-app-claude-code/)
-- [AI-агенты ведут проект, пока я в отпуске: Claude Code, Paperclip и GStack без магии](/ru/blog/business-on-ai-agent-claude-code-paperclip-gstack/)
-- [AI-инструменты для дизайнеров: design engineering, агенты и Figma-to-code](/ru/articles/ai-tools-for-designers-design-engineering-agents/)
-
-[Блог](/ru/blog/) · [Статьи](/ru/articles/)
+${homeLatestMarkdown(russianBlogItems, russianArticleItems)}
 
 ## Вопросы из чата @ohld_chat
-
-Что практики AI-агентов спрашивают в моём Telegram-чате и что отвечают по своему опыту: лимиты, подписки, Claude Code, Codex, MCP.
 
 ${HOME_CHAT_MD}
 
 [Все вопросы](/ru/chat/)
 
-## Что здесь читать
+## Темы
 
-Главная — это карта свежих материалов, а не ещё одна версия резюме. Я оставляю здесь тексты, которые помогают быстро понять, какие инструменты и подходы сейчас проходят проверку практикой: AI-агенты, рабочие процессы вокруг Codex и Claude Code, on-chain аналитика, Telegram-автоматизация и личные системы для памяти проекта.
-
-В блог попадают тексты, которые выросли из моих Telegram-постов: исходная мысль остаётся узнаваемой, а вокруг неё добавляются контекст, ссылки, примеры и заметки из других источников. В статьи уходят отдельные поисковые темы, где нужен плотный гайд, сравнение, таблицы, промпты и выводы. Оба формата нужны: короткие посты дают контекст, длинные статьи помогают разобраться глубже.
-
-Часть заметок короткая и полезна как быстрый ориентир перед решением похожей задачи. Часть материалов длиннее: там я разбираю контекст, ограничения, альтернативы и практический результат. Общая идея простая: сайт должен быть не витриной, а рабочим архивом проверенных находок, к которым можно вернуться через неделю или отправить ссылку человеку с похожим вопросом. Всё это пишется для практики, а не отчётности.
-
-## Основные темы
-
-Если вы впервые на сайте, начните с материалов про мой AI-сетап, практику работы с агентами и разборы инструментов, которые уже прошли через реальные задачи. Я стараюсь оставлять не абстрактные впечатления, а конкретику: что ускорило работу, где пришлось менять процесс, какие настройки можно повторить и какие выводы лучше сохранить для следующего проекта.
-
-Дальше удобно идти по темам: AI-агенты для рабочих задач, AI tools для выбора рабочего стека, Codex и Claude Code для разработки, web scraping для добычи данных, TON-данные для исследований, Telegram-автоматизация для продуктов и каналов, second brain для личной памяти. Хороший материал здесь должен помогать сделать следующий шаг: проверить гипотезу, собрать прототип, настроить workflow или не повторить уже найденную ошибку.
-
-- [AI-агенты](/topics/ai-agents/) — практические сценарии, где агент не просто отвечает в чате, а читает контекст, работает с файлами, проверяет себя и доводит задачу до результата.
-- [AI-инструменты](/topics/ai-tools/) — Claude Code, Codex, OpenClaw, Hermes, GBrain, GStack и другие инструменты, которые стоит сравнивать по реальным задачам, а не по хайпу.
-- [Claude Code](/topics/claude-code/) и [Codex](/topics/codex/) — настройки, skills, MCP, hooks, browser smoke, ревью diff и длинные задачи, которые нужно держать в управляемом цикле.
-- [Web scraping](/topics/web-scraping/) — API/XHR, Playwright, browser agents, HTML parsing и практические границы между one-off extraction и продакшен-парсером.
-- [TON-данные](/topics/ton-data/) — on-chain аналитика, Dune, исследовательские запросы, метрики и способы превратить сырые данные в решение для продукта или команды.
-- [Telegram-автоматизация](/topics/telegram-automation/) — mini apps, боты, контентные пайплайны, каналы и рабочие интерфейсы, где Telegram становится частью операционной системы.
-- [Second brain](/topics/second-brain/) — Obsidian, GBrain, проектная память, raw notes и правила, которые помогают не терять решения после длинных agent-сессий.
-
-## Как пользоваться сайтом
-
-Если вы пришли из поиска на конкретную статью, лучше продолжать на языке этой страницы: русские материалы живут в разделе [Блог](/ru/blog/) и [Статьи](/ru/articles/), английские — в [Blog](/en/blog/) и [Articles](/en/articles/). Переключатель RU/EN в шапке не прячет страницы за автопереездом, поэтому поисковики и люди видят стабильные адреса.
-
-Я стараюсь писать не обзор ради обзора, а рабочие заметки после реального теста: что ускорило задачу, где инструмент сломался, какие настройки стоит повторить и какие выводы лучше сохранить в проектной памяти. Поэтому главная показывает последние материалы с картинками, а полный архив остаётся в разделах.
+${homeTopicsMarkdown((topic) => topic.homeLabel || topic.title)}
 `
 
 const EN_HOME_FALLBACK_MD = `# Daniil Okhlopkov
 
-> AI-native analytics, on-chain data, Telegram and agent workflows. This page is for fresh writing and practical notes from the tools I actually test. Background, work history and links live on [About](/en/about/).
+> I write about AI agents, TON data and Telegram. I test the tools on my own projects. [About me](/en/about/)
 
 ## Latest Writing
 
-![My Claude Code setup](/assets/site/article-fallback.webp)
+${homeLatestMarkdown(englishBlogItems, englishArticleItems)}
 
-- [Claude Code /compact vs New Session: What Compaction Loses](/claude-code-compaction-explained/)
-- [Claude Code Setup 2026: MCP Servers, Hooks, Skills](/claude-code-setup-mcp-hooks-skills-2026/)
-- [Web Scraping AI Agents: What Actually Works in 2026](/web-scraping-ai-agents-2026/)
-- [My AI Dev Tools in 2026: What I Actually Use Daily](/ai-tools-setup-january-2026/)
-- [Show Me Your AI Setup #1: Ghostty, ownyourchat, Descript, Spokenly](/en-show-me-ai-setup-ghostty-ownyourchat-descript/)
+## Topics
 
-[Blog](/en/blog/) · [Articles](/en/articles/)
-
-## What to Read Here
-
-The homepage is a map of recent writing, not another copy of my resume. I keep it focused on tools and workflows that are being tested in actual work: AI agents, Codex and Claude Code operating loops, on-chain analytics, Telegram automation and personal systems for project memory.
-
-Blog posts are pieces that grew out of my Telegram writing: the original idea stays recognizable, then gets enriched with context, links, examples and notes from other sources. Articles are separate search-driven topics that need a denser guide, comparison, tables, prompts and takeaways. Both formats matter: shorter posts provide context, longer articles help unpack the subject in more depth.
-
-Some notes are short and useful as a quick reference before solving a similar task. Other pieces are longer: they unpack context, constraints, alternatives and the practical result. The simple idea is that the site should work as a useful archive of tested findings, not a display case, so a link is worth revisiting a week later or sending to someone with the same question. Everything is written for practice, not reporting.
-
-## Main Topics
-
-If this is your first visit, start with the pieces about my AI setup, agent workflows and tool reviews that already went through real work. I try to write down concrete takeaways rather than abstract impressions: what made the work faster, where the process had to change, which settings are worth copying and which lessons should be kept for the next project.
-
-From there, it is easiest to follow the topic pages: AI agents for practical work, AI tools for stack choices, Codex and Claude Code for development, web scraping for data extraction, TON data for research, Telegram automation for products and channels, second brain systems for personal memory. A useful article here should help with a next step: test a hypothesis, build a prototype, tune a workflow or avoid a mistake that already showed up in practice.
-
-- [AI agents](/topics/ai-agents/) — practical workflows where an agent reads context, works with files, checks its own output and carries a task through to a concrete result.
-- [AI tools](/topics/ai-tools/) — Claude Code, Codex, OpenClaw, Hermes, GBrain, GStack and other tools compared by real work instead of hype.
-- [Claude Code](/topics/claude-code/) and [Codex](/topics/codex/) — skills, MCP, hooks, browser smoke checks, diff review and long tasks that need a controlled operating loop.
-- [Web scraping](/topics/web-scraping/) — API/XHR, Playwright, browser agents, HTML parsing and the line between one-off extraction and production parsers.
-- [TON data](/topics/ton-data/) — on-chain analytics, Dune, research queries, product metrics and ways to turn raw blockchain data into a decision a team can use.
-- [Telegram automation](/topics/telegram-automation/) — mini apps, bots, content pipelines, channels and operational interfaces where Telegram becomes part of the work system.
-- [Second brain](/topics/second-brain/) — Obsidian, GBrain, project memory, raw notes and rules that keep decisions available after long agent sessions.
-
-## How to Use the Site
-
-If you arrive from search on a specific article, the best next step is usually to stay with that page language: Russian material lives in [Blog](/ru/blog/) and [Articles](/ru/articles/), English material lives in [Blog](/en/blog/) and [Articles](/en/articles/). The RU/EN switcher keeps those addresses stable instead of hiding them behind a forced redirect, which is better for readers and search crawlers.
-
-I try to publish notes after real use rather than writing abstract tool roundups: what sped up the task, where the tool broke, which settings are worth copying and which conclusions should be saved in project memory. That is why the homepage highlights the newest pieces with images, while the full archive stays in the section pages.
+${homeTopicsMarkdown((topic) => topic.homeEnLabel || topic.enLabel || topic.label)}
 `
 
 function parseFrontmatter(raw, filename = 'markdown file') {
@@ -646,49 +565,17 @@ function indexableArticleRoutes() {
     .sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''))
 }
 
-function routesByPath() {
-  return new Map(indexableArticleRoutes().map((route) => [routePathname(route), route]))
-}
-
-function configuredTopicRoutes(topic) {
-  const byPath = routesByPath()
-  return (topic.articlePaths || [])
-    .map((pathname) => byPath.get(canonicalPathname(pathname)))
-    .filter(Boolean)
-}
-
-function routeMatchesTopic(route, topic) {
-  const haystack = [
-    route.title,
-    route.description,
-    ...(route.tags || []),
-  ].join(' ').toLowerCase()
-  return (topic.aliases || []).some((alias) => haystack.includes(alias.toLowerCase()))
-}
-
-function topicRoutes(topic) {
-  const configured = configuredTopicRoutes(topic)
-  if (configured.length) return configured
-  return indexableArticleRoutes().filter((route) => routeMatchesTopic(route, topic))
-}
-
-function isTopicIndexable(topic) {
-  return configuredTopicRoutes(topic).length >= MIN_TOPIC_ITEMS_FOR_INDEX
-}
-
 function primaryTopicForRoute(route) {
   const pathname = routePathname(route)
-  const configuredTopic = TOPIC_HUBS.find((topic) =>
-    (topic.articlePaths || []).some((topicPath) => canonicalPathname(topicPath) === pathname),
-  )
-  if (configuredTopic) return configuredTopic
-  return TOPIC_HUBS.find((topic) => routeMatchesTopic(route, topic)) || {
-    slug: 'other',
-    label: 'Other',
-    title: 'Other',
-  }
+  // The list item carries the tags; imported article routes do not.
+  const item = getAllArticleItems().find((candidate) => candidate.path === pathname) || { path: pathname, tags: route.tags || [] }
+  const topic = getPrimaryTopicForItem(item)
+  if (topic) return topic
+  const other = !route.lang || route.lang === 'ru' ? 'Другое' : 'Other'
+  return { slug: 'other', label: other, title: other }
 }
 
+// Takes prerender routes or the shared list items.
 function articleRoutesMarkdown(routes) {
   if (!routes.length) return '- [Полный архив](/archive/)'
   return routes
@@ -699,37 +586,40 @@ function articleRoutesMarkdown(routes) {
     .join('\n')
 }
 
-function collectionMarkdown({ intro, items, archiveLabel = 'Полный архив' }) {
-  return `${intro}
+function topicLinksMarkdown({ lang = 'ru', exceptSlug } = {}) {
+  return topicDefinitions
+    .filter((topic) => topic.slug !== exceptSlug && isTopicIndexable(topic.slug))
+    .map((topic) => `[${(lang === 'en' && topic.enLabel) || topic.label}](/topics/${topic.slug}/)`)
+    .join(' · ')
+}
 
-## Материалы
+function collectionMarkdown({ items, lang = 'ru' }) {
+  const en = lang === 'en'
+  return `## ${en ? 'Articles' : 'Материалы'}
 
 ${articleRoutesMarkdown(items)}
 
-[${archiveLabel}](/archive/)`
+## ${en ? 'Topics' : 'Темы'}
+
+${topicLinksMarkdown({ lang })}
+
+[${en ? 'Full archive' : 'Полный архив'}](/archive/)`
 }
 
 function topicMarkdown(topic) {
-  const items = topicRoutes(topic)
-  const featuredLinks = topic.featuredLinks || []
-  const featuredMarkdown = featuredLinks.length
-    ? `\n\n## Featured links\n\n${featuredLinks.map((link) => `- [${link.label}](${link.href}) — ${link.description}`).join('\n')}`
-    : ''
-  const relatedTopics = TOPIC_HUBS
-    .filter((candidate) => candidate.slug !== topic.slug && isTopicIndexable(candidate))
-    .slice(0, 10)
-    .map((candidate) => `[${candidate.label}](/topics/${candidate.slug}/)`)
-    .join(' · ')
+  const items = getTopicItems(topic.slug)
+  const itemPaths = new Set(items.map(routePathname))
+  const extraLinks = (topic.featuredLinks || []).filter((link) => !itemPaths.has(link.href))
+  const extraMarkdown = extraLinks.map((link) => `- [${link.label}](${link.href})\n`).join('')
 
-  return `${topic.description}${featuredMarkdown}
-
+  return `${extraMarkdown}
 ## Материалы
 
 ${articleRoutesMarkdown(items)}
 
 ## Смежные темы
 
-${relatedTopics || '[Архив](/archive/)' }
+${topicLinksMarkdown({ exceptSlug: topic.slug }) || '[Архив](/archive/)'}
 `
 }
 
@@ -762,8 +652,7 @@ function archiveMarkdown() {
 
     for (const [key, topicItems] of [...byTopic.entries()].sort(([a], [b]) => a.localeCompare(b))) {
       const [topicSlug, topicLabel] = key.split('::')
-      const topic = TOPIC_HUBS.find((candidate) => candidate.slug === topicSlug)
-      const topicHeading = topic && isTopicIndexable(topic)
+      const topicHeading = isTopicIndexable(topicSlug)
         ? `[${topicLabel}](/topics/${topicSlug}/)`
         : topicLabel
       sections.push(`### ${topicHeading}`)
@@ -782,40 +671,17 @@ function archiveMarkdown() {
     }
   }
 
-  return `Полная карта сайта: язык, тема, год. Без промо, просто быстрые входы в тексты.
-
-[Открыть карту моих 1 556 постов в Telegram →](/karta-postov-telegram/)
+  return `[Открыть карту моих 1 556 постов в Telegram](/karta-postov-telegram/)
 
 ${sections.join('\n\n')}`
 }
 
 function assignCollectionFallbackMarkdown() {
-  const allArticles = indexableArticleRoutes()
-  const generatedRuBlog = allArticles.filter((route) => route.kind === 'generated-blog-post' && (route.lang || 'ru') === 'ru')
-  const ruArticles = allArticles.filter((route) => (route.lang || 'ru') === 'ru' && route.kind !== 'generated-blog-post')
-  const enArticles = allArticles.filter((route) => route.lang === 'en' && route.kind !== 'generated-blog-post')
-  const enBlog = allArticles.filter((route) => route.lang === 'en' && route.kind === 'generated-blog-post')
-  const latestEn = allArticles.filter((route) => route.lang === 'en').slice(0, 24)
-
   const fallbacks = new Map([
-    ['ru-blog', collectionMarkdown({
-      intro: 'Рабочие заметки про AI-агентов, инструменты, контекст и рабочие флоу.',
-      items: [TELEGRAM_MAP_FALLBACK_ITEM, ...generatedRuBlog],
-    })],
-    ['ru-articles', collectionMarkdown({
-      intro: 'Гайды, сравнения и старые полезные статьи. Канонические URL сохраняются, даже если материал приехал из старого блога.',
-      items: ruArticles,
-    })],
-    ['en-blog', collectionMarkdown({
-      intro: 'English notes and imported posts about AI agents, Claude Code, data and Telegram.',
-      items: enBlog.length ? enBlog : latestEn,
-      archiveLabel: 'Full archive',
-    })],
-    ['en-articles', collectionMarkdown({
-      intro: 'English tutorials, evergreen explainers and preserved articles.',
-      items: enArticles,
-      archiveLabel: 'Full archive',
-    })],
+    ['ru-blog', collectionMarkdown({ items: russianBlogItems })],
+    ['ru-articles', collectionMarkdown({ items: russianArticleItems })],
+    ['en-blog', collectionMarkdown({ items: englishBlogItems, lang: 'en' })],
+    ['en-articles', collectionMarkdown({ items: englishArticleItems, lang: 'en' })],
   ])
 
   for (const [slug, markdown] of fallbacks) {
@@ -826,20 +692,32 @@ function assignCollectionFallbackMarkdown() {
 
 assignCollectionFallbackMarkdown()
 
-for (const topic of TOPIC_HUBS) {
+// A list page changes when its newest article appears. This date is its lastmod, and IndexNow compares lastmod.
+const newestDate = (items) => items.map((item) => item.publishedAt.slice(0, 10)).sort().at(-1)
+for (const [slug, items] of [
+  ['home', [...russianBlogItems, ...russianArticleItems]],
+  ['en', [...englishBlogItems, ...englishArticleItems]],
+  ['ru-blog', russianBlogItems],
+  ['ru-articles', russianArticleItems],
+  ['en-blog', englishBlogItems],
+  ['en-articles', englishArticleItems],
+]) ROUTES.find((route) => route.slug === slug).updatedAt = newestDate(items)
+
+for (const topic of topicDefinitions) {
   ROUTES.push({
     path: `/topics/${topic.slug}`,
     slug: `topic-${topic.slug}`,
     title: `${topic.title} — Даниил Охлопков`,
     description: topic.description,
     lang: 'ru',
-    robots: isTopicIndexable(topic) ? 'index, follow' : 'noindex, follow',
+    robots: isTopicIndexable(topic.slug) ? 'index, follow' : 'noindex, follow',
     alternates: {
       ru: `${SITE_URL}/topics/${topic.slug}/`,
       'x-default': `${SITE_URL}/topics/${topic.slug}/`,
     },
     kind: 'topic-page',
     topicTitle: topic.title,
+    updatedAt: newestDate(getTopicItems(topic.slug)),
     markdown: topicMarkdown(topic),
   })
 }
@@ -855,6 +733,7 @@ ROUTES.push({
     'x-default': `${SITE_URL}/archive/`,
   },
   kind: 'archive-page',
+  updatedAt: newestDate(getAllArticleItems()),
   markdown: archiveMarkdown(),
 })
 
@@ -940,15 +819,12 @@ function imageMetadataForUrl(url = '') {
   return metadata
 }
 
-function imageHtmlAttributes(url = '', { priority = false, lazy = true } = {}) {
+function imageHtmlAttributes(url = '') {
   const metadata = imageMetadataForUrl(url)
   const attrs = ['decoding="async"']
   if (Number.isFinite(metadata.imageWidth)) attrs.push(`width="${metadata.imageWidth}"`)
   if (Number.isFinite(metadata.imageHeight)) attrs.push(`height="${metadata.imageHeight}"`)
-  const source = priority && articleHeroSource(url)
-  if (source) attrs.push(`srcset="${escape(source.srcSet)}"`, `sizes="${escape(source.sizes)}"`)
-  if (priority) attrs.push('fetchpriority="high"')
-  else if (lazy) attrs.push('loading="lazy"')
+  attrs.push('loading="lazy"')
   return attrs.join(' ')
 }
 
@@ -1189,7 +1065,7 @@ function mdToHtml(md) {
     let t = s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     t = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     t = t.replace(/`([^`]+)`/g, '<code>$1</code>')
-    t = t.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_m, alt, url) => `<img src="${url.replace(/"/g, '&quot;')}" alt="${alt.replace(/"/g, '&quot;')}" ${imageHtmlAttributes(url, { lazy: true })} />`)
+    t = t.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_m, alt, url) => `<img src="${url.replace(/"/g, '&quot;')}" alt="${alt.replace(/"/g, '&quot;')}" ${imageHtmlAttributes(url)} />`)
     t = t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, txt, url) => `<a href="${url.replace(/"/g, '&quot;')}">${txt}</a>`)
     return t
   }
@@ -1240,116 +1116,14 @@ function mdToHtml(md) {
   return out.join('\n')
 }
 
-function buildFallback(title, mdBody, withArticleContentId = false, lang = 'ru') {
-  const article = mdToHtml(mdBody)
-  const nav = fallbackNav(lang)
-  const socials = fallbackSocials()
+// Static text of the client-only page, for crawlers and visitors without JavaScript.
+function buildFallback(title, mdBody, withArticleContentId = false) {
   const articleId = withArticleContentId ? ' id="article-content"' : ''
-  return `<header><h1>${escape(title)}</h1></header><article${articleId}>${article}</article><nav>${nav}</nav><footer>${socials}</footer>`
-}
-
-function buildArticleFallback(route, bodyHtml) {
-  const nav = fallbackNav(route.lang)
-  const socials = fallbackSocials()
-  const imageAlt = route.imageAlt || route.title
-  return `<article id="article-content" data-article-engine="article">
-    <header>
-      <h1>${escape(route.title)}</h1>
-      ${route.description ? `<p>${escape(route.description)}</p>` : ''}
-    </header>
-    ${route.heroImage ? `<figure class="article-hero-image"><img src="${escape(route.heroImage)}" alt="${escape(imageAlt)}" ${imageHtmlAttributes(route.heroImage, { priority: true })} /></figure>` : ''}
-    <section>${withSectionLinks(bodyHtml, route.lang)}</section>
-    ${articleEndingHtml(route.path)}
-  </article><nav>${nav}</nav><footer>${socials}</footer>`
+  return `<header><h1>${escape(title)}</h1></header><article${articleId}>${mdToHtml(mdBody)}</article><nav>${fallbackNav()}</nav><footer>${fallbackSocials()}</footer>`
 }
 
 function isBotRevolutionRoute(route) {
   return route.path === '/ru/blog/bot-revolution' || route.path === '/en/blog/bot-revolution'
-}
-
-function buildBotRevolutionHeader(lang) {
-  const english = lang === 'en'
-  const homePath = english ? '/en/' : '/'
-  const nav = english
-    ? [['/en/blog/', 'Blog'], ['/en/articles/', 'Articles'], ['/en/about/', 'About']]
-    : [['/ru/blog/', 'Блог'], ['/ru/articles/', 'Статьи'], ['/about', 'Обо мне']]
-  const ruPath = '/ru/blog/bot-revolution/'
-  const enPath = '/en/blog/bot-revolution/'
-  return `<header class="site-header">
-    <a class="site-header-brand" href="${homePath}"><span>okhlopkov.com</span></a>
-    <nav class="site-header-nav" aria-label="${english ? 'Primary navigation' : 'Основная навигация'}">
-      ${nav.map(([href, label]) => `<a class="site-header-link" href="${href}">${label}</a>`).join('')}
-    </nav>
-    <div class="site-header-actions">
-      <nav class="language-switcher" aria-label="${english ? 'Language' : 'Выбор языка'}">
-        <a${english ? '' : ' class="language-switcher-active" aria-current="page"'} href="${ruPath}">RU</a>
-        <a${english ? ' class="language-switcher-active" aria-current="page"' : ''} href="${enPath}">EN</a>
-      </nav>
-      <a class="site-header-cta" href="${TELEGRAM_CHANNEL_URL}" target="_blank" rel="noopener noreferrer">@danokhlopkov</a>
-    </div>
-  </header>`
-}
-
-function buildBotRevolutionFallback(route) {
-  const english = route.lang === 'en'
-  const nav = fallbackNav(route.lang)
-  const socials = fallbackSocials()
-  const firstChapter = english
-    ? '## You can’t cram everything into one session'
-    : '## Всё не засунуть в одну сессию'
-  const firstChapterIndex = (route.markdown || '').indexOf(firstChapter)
-  const articleMarkdown = firstChapterIndex >= 0
-    ? route.markdown.slice(firstChapterIndex)
-    : route.markdown || ''
-  const timelineTitle = english ? 'A short timeline of AI revolutions' : 'Короткий таймлайн AI-революций'
-  const timelineHeading = withSectionLinks(`<h2 class="bot-revolution-timeline-title">${timelineTitle}</h2>`, route.lang)
-  const article = withSectionLinks(mdToHtml(articleMarkdown), route.lang)
-  const image640 = BOT_REVOLUTION_IMAGE.replace(/\.webp$/i, '-640.webp')
-  const image768 = BOT_REVOLUTION_IMAGE.replace(/\.webp$/i, '-768.webp')
-  const image1024 = BOT_REVOLUTION_IMAGE.replace(/\.webp$/i, '-1024.webp')
-  const image1280 = BOT_REVOLUTION_IMAGE.replace(/\.webp$/i, '-1280.webp')
-  const imageSrcset = `${image640} 640w, ${image768} 768w, ${image1024} 1024w, ${image1280} 1280w, ${BOT_REVOLUTION_IMAGE} 2048w`
-  const timeline = english
-    ? [
-        ['2023', 'ChatGPT', 'AI searches better'],
-        ['2024', 'Cursor', 'AI helps you code'],
-        ['2025', 'Claude Code', 'AI codes better'],
-        ['2026', 'OpenClaw', 'AI plugs into services'],
-        ['2026.5', 'The Bot Revolution', 'AI becomes a team'],
-      ]
-    : [
-        ['2023', 'ChatGPT', 'AI лучше гуглит'],
-        ['2024', 'Cursor', 'AI помогает прогать'],
-        ['2025', 'Claude Code', 'AI лучше прогает'],
-        ['2026', 'OpenClaw', 'AI интегрируется с сервисами'],
-        ['2026.5', 'The Bot Revolution', 'AI становится командой'],
-      ]
-  const heroAlt = route.imageAlt || (english
-    ? 'The Bot Revolution — a weather map for a distributed team of AI bots'
-    : 'The Bot Revolution — карта с командой AI-ботов')
-
-  return `${buildBotRevolutionHeader(route.lang)}
-  <main class="bot-revolution-page" id="article-content" lang="${english ? 'en' : 'ru'}">
-    <section class="bot-revolution-hero" data-analytics-section="hook" data-analytics-title="The Bot Revolution">
-      <div class="bot-revolution-hero-copy">
-        <p class="bot-revolution-kicker">${english ? 'August 2026' : 'Август 2026'}</p>
-        <h1>The Bot<br /> Revolution</h1>
-        <p class="bot-revolution-lead">
-          <span>${english ? 'The long-awaited next step in AI evolution.' : 'Долгожданный следующий шаг эволюции ИИ.'}</span>
-          <strong>${english ? 'You don’t need one agent.<br />You need a whole team.' : 'Тебе нужен не один агент,<br />а целая команда.'}</strong>
-        </p>
-      </div>
-      <figure class="bot-revolution-art bot-revolution-hero-art">
-        <img src="${image640}" srcset="${imageSrcset}" sizes="${BOT_REVOLUTION_IMAGE_SIZES}" alt="${heroAlt}" width="2048" height="2048" fetchpriority="high" />
-      </figure>
-    </section>
-    <section class="bot-revolution-timeline" id="timeline" aria-label="${english ? 'AI tools timeline' : 'Таймлайн AI-инструментов'}" data-analytics-section="evolution">
-      ${timelineHeading}
-      ${timeline.map(([year, tool, take], index) => `<article${index === timeline.length - 1 ? ' class="is-next"' : ''}><span class="bot-revolution-year">${year}</span><strong>${tool}</strong><p>${take}</p></article>`).join('')}
-    </section>
-    <section class="generated-blog-body bot-revolution-static-fallback-body">${article}</section>
-    ${articleEndingHtml(route.path)}
-  </main><nav>${nav}</nav><footer>${socials}</footer>`
 }
 
 function getRouteMd(route) {
@@ -1531,7 +1305,7 @@ function buildArticleOgMeta(route) {
   return rows.map((row) => `  ${row}`).join('\n')
 }
 
-function rewrite(html, route) {
+function rewrite(html, route, body) {
   const { path: routePath, slug } = route
   const title = route.seoTitle || route.title
   const description = route.seoDescription || route.description
@@ -1550,15 +1324,10 @@ function rewrite(html, route) {
   const escapedTitle = escape(title)
   const escapedDescription = escape(description)
   const escapedImageAlt = escape(imageAlt)
-  const mdBody = getRouteMd(route)
   const botRevolutionRoute = isBotRevolutionRoute(route)
-  const fallback = botRevolutionRoute
-    ? buildBotRevolutionFallback(route)
-    : route.kind === 'article-page'
-    ? buildArticleFallback(route, route.bodyHtml || '')
-    : route.kind === 'generated-blog-post' || route.kind === 'generated-article-post'
-      ? buildArticleFallback(route, mdToHtml(route.markdown || ''))
-      : mdBody ? buildFallback(title, mdBody, articleRoute, lang) : buildFallback(title, '', articleRoute, lang)
+  const root = body === null
+    ? `<div id="root">${buildFallback(title, getRouteMd(route) || '', articleRoute)}</div>`
+    : `<div id="root" data-ssr>${body}</div>`
   let out = applySiteUrl(html)
     .replace(/<html lang="[^"]+">/, `<html lang="${lang}">`)
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escapedTitle}</title>`)
@@ -1590,7 +1359,7 @@ function rewrite(html, route) {
         return `${open}${json}${close}`
       }
     })
-    .replace('<!-- body-fallback -->', () => fallback)
+    .replace('<div id="root"><!-- body-fallback --></div>', () => root)
   if (botRevolutionRoute) {
     const image640 = BOT_REVOLUTION_IMAGE.replace(/\.webp$/i, '-640.webp')
     const image768 = BOT_REVOLUTION_IMAGE.replace(/\.webp$/i, '-768.webp')
@@ -1659,8 +1428,11 @@ function buildHreflang(route, canonicalUrl) {
 
 // ---- HTML prerender ----
 let htmlCount = 0
+// The map draws on a canvas from data it fetches, so the server has nothing of it to render.
+const CLIENT_ONLY_PATHS = new Set(['/karta-postov-telegram'])
 for (const route of ROUTES) {
-  const html = rewrite(indexHtml, route)
+  const body = CLIENT_ONLY_PATHS.has(route.path) ? null : await render(routePathname(route))
+  const html = rewrite(indexHtml, route, body)
   const dir = path.join(dist, route.path)
   fs.mkdirSync(dir, { recursive: true })
   fs.writeFileSync(path.join(dir, 'index.html'), html)
@@ -1789,8 +1561,7 @@ for (const r of REDIRECTS) {
   <title>Redirecting…</title>
   <meta name="description" content="${escape(redirectDescription)}" />
   <link rel="canonical" href="${targetUrl}" />
-${alternateTags ? `${alternateTags}\n` : ''}  <meta name="robots" content="noindex, follow" />
-  <meta http-equiv="refresh" content="0; url=${r.to}" />
+${alternateTags ? `${alternateTags}\n` : ''}  <meta http-equiv="refresh" content="0; url=${r.to}" />
   <script>window.location.replace(${JSON.stringify(r.to)} + window.location.search + window.location.hash)</script>
 </head>
 <body>

@@ -135,7 +135,7 @@ export function enhanceCodeBlocks(root: ParentNode = document) {
 
     const label = document.createElement('span')
     label.className = 'code-block-label'
-    label.textContent = language
+    label.textContent = language === 'text' ? '' : language
 
     const button = document.createElement('button')
     button.className = 'code-block-copy'

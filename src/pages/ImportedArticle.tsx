@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 import { ArticleLayout } from '../components/ArticleLayout'
 import { loadImportedArticleBody } from '../importedArticleContent'
+import { importedBodies } from '../importedBodies'
 import {
   getImportedArticleByPath,
   importedArticleAlternates,
@@ -13,17 +14,18 @@ export function ImportedArticle() {
   const location = useLocation()
   const article = getImportedArticleByPath(location.pathname)
   const legacyRedirect = getLegacyRedirect(location.pathname)
-  const [bodyHtml, setBodyHtml] = useState('')
+  // Only re-renders once a fetched body is in the map.
+  const [, setLoadedPath] = useState('')
   const [loadError, setLoadError] = useState(false)
+  const bodyHtml = (article && importedBodies.get(article.path)) || ''
 
   useEffect(() => {
-    if (!article || legacyRedirect) return
+    if (!article || legacyRedirect || importedBodies.has(article.path)) return
     let active = true
-    setBodyHtml('')
     setLoadError(false)
     loadImportedArticleBody(article)
-      .then((html) => {
-        if (active) setBodyHtml(html)
+      .then(() => {
+        if (active) setLoadedPath(article.path)
       })
       .catch(() => {
         if (active) setLoadError(true)
@@ -31,7 +33,7 @@ export function ImportedArticle() {
     return () => {
       active = false
     }
-  }, [article?.path, article, legacyRedirect])
+  }, [article, legacyRedirect])
 
   if (legacyRedirect) return <Navigate to={legacyRedirect} replace />
   if (!article) return <NotFound />

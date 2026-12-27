@@ -1,5 +1,6 @@
 import importedIndex from '../content/articles/imported-index.json'
 import { applyArticleSeoEnhancement, getEnhancedArticleDescription } from './articleSeoEnhancements'
+import { importedBodies } from './importedBodies'
 
 interface ImportedArticleMeta {
   path: string
@@ -48,6 +49,9 @@ function addMissingImageAlts(html: string, fallbackAlt: string) {
 
 function normalizeImportedArticleHtml(html: string, fallbackAlt: string) {
   const normalized = html
+    // One old post has a heading wrapped around a list item break. Write it as the browser parses it,
+    // otherwise the server markup and the markup React rebuilds from the page differ.
+    .replace(/(<(h[23])\b[^>]*>)(<\/li><li>)([^<]*)<\/\2>/gi, '$1</$2>$3$4')
     .replace(
       /<a\b[^>]*\bhref=(["'])\/cdn-cgi\/l\/email-protection(?:#[^"']*)?\1[^>]*>[\s\S]*?<\/a>/gi,
       'DOKKU_LETSENCRYPT_EMAIL=you@example.com',
@@ -89,7 +93,9 @@ export async function loadImportedArticleBody(article: ImportedArticleMeta) {
       if (payload.path && canonicalPath(payload.path) !== current) {
         throw new Error(`Imported article body path mismatch: ${article.path}`)
       }
-      return normalizeImportedArticleBody(current, payload.bodyHtml || '')
+      const bodyHtml = normalizeImportedArticleBody(current, payload.bodyHtml || '')
+      importedBodies.set(current, bodyHtml)
+      return bodyHtml
     })())
   }
   return importedBodyCache.get(current)!

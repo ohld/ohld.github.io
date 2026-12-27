@@ -794,7 +794,7 @@ async function checkAnalyticsRouting(context, baseUrl) {
 
   await clickHeaderLink(page, '/ru/blog/', '/ru/blog/')
   await clickHeaderLink(page, '/ru/articles/', '/ru/articles/')
-  await clickHeaderLink(page, '/about', '/about')
+  await clickHeaderLink(page, '/about/', '/about')
   await page.waitForTimeout(250)
 
   const calls = await getAnalyticsCalls(page)

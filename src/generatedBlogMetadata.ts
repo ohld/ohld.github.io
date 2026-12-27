@@ -62,6 +62,7 @@ const generatedBlogPostMeta: GeneratedPostMeta[] = [
     tags: ['AI Agents', 'Grok Bot', 'Hermes Bot', 'Telegram'],
     coverImage: '/assets/drafts/bot-revolution/bot-weather-map.webp',
     coverAlt: 'The Bot Revolution — a weather map for a distributed team of AI bots',
+    thumbnailImage: '/assets/drafts/bot-revolution/bot-weather-map-card.webp',
   },
   {
     slug: 'bot-revolution',
@@ -76,6 +77,7 @@ const generatedBlogPostMeta: GeneratedPostMeta[] = [
     tags: ['AI Agents', 'Grok Bot', 'Hermes Bot', 'Telegram'],
     coverImage: '/assets/drafts/bot-revolution/bot-weather-map.webp',
     coverAlt: 'The Bot Revolution — карта с командой AI-ботов',
+    thumbnailImage: '/assets/drafts/bot-revolution/bot-weather-map-card.webp',
   },
   {
     slug: 'business-on-ai-agent-claude-code-paperclip-gstack',
@@ -100,6 +102,7 @@ const generatedBlogPostMeta: GeneratedPostMeta[] = [
     tags: ['Claude Code', 'Codex', 'Cursor', 'AI Coding'],
     coverImage: '/assets/blog/claude-code-vs-codex-perehod/claude-codex-terminal-cover-20260707.webp',
     coverAlt: 'Мем-обложка в стиле terminal loop: Claude Code или Codex — выбирай флоу, не модель',
+    thumbnailImage: '/assets/blog/claude-code-vs-codex-perehod/claude-codex-terminal-cover-20260707-card.webp',
   },
   {
     slug: 'gstack-goal-office-hours-ai-workflow',
@@ -124,6 +127,7 @@ const generatedBlogPostMeta: GeneratedPostMeta[] = [
     tags: ['AI Agents', 'Refactoring', 'Skills'],
     coverImage: '/assets/blog/improve-codebase-architecture-prompt/architecture-prompt-cover.webp',
     coverAlt: 'Мем-обложка про улучшение архитектуры AI-агентом без поломки продакшена',
+    thumbnailImage: '/assets/blog/improve-codebase-architecture-prompt/architecture-prompt-cover-card.webp',
   },
   {
     slug: 'my-ai-setup-2026-claude-code-cursor-spokenly-ghostty',
@@ -189,6 +193,7 @@ const generatedArticlePostMeta: GeneratedPostMeta[] = [
     tags: ['AI Agents', 'Claude Code', 'Codex', 'Skills', 'Дизайн'],
     coverImage: '/assets/articles/dizayn-skilly-claude-code-codex/hero.webp',
     coverAlt: 'Глитч-постер в сине-фиолетовых тонах с надписью «ДИЗАЙН-СКИЛЛЫ»',
+    thumbnailImage: '/assets/articles/dizayn-skilly-claude-code-codex/hero-card.webp',
   },
   {
     slug: 'gde-deshevle-kupit-telegram-stars',
@@ -214,6 +219,7 @@ const generatedArticlePostMeta: GeneratedPostMeta[] = [
     tags: ['Hermes Agent', 'AI agents', 'Telegram', 'VPS'],
     coverImage: '/assets/articles/hermes-agent-vps-telegram-setup/hermes-vps-telegram-cover-20260811.webp',
     coverAlt: 'Meme — install Hermes as you please, but verify every layer',
+    thumbnailImage: '/assets/articles/hermes-agent-vps-telegram-setup/hermes-vps-telegram-cover-20260811-card.webp',
   },
   {
     slug: 'hermes-agent-vps-telegram-ustanovka',
@@ -226,6 +232,7 @@ const generatedArticlePostMeta: GeneratedPostMeta[] = [
     tags: ['Hermes Agent', 'AI-агенты', 'Telegram', 'VPS'],
     coverImage: '/assets/articles/hermes-agent-vps-telegram-ustanovka/hermes-vps-telegram-cover-20260811.webp',
     coverAlt: 'Мем — HERMES ставить ты вправе, но по шагам проверять обязан',
+    thumbnailImage: '/assets/articles/hermes-agent-vps-telegram-ustanovka/hermes-vps-telegram-cover-20260811-card.webp',
   },
   {
     slug: 'hermes-agent-vs-openclaw',
@@ -238,6 +245,7 @@ const generatedArticlePostMeta: GeneratedPostMeta[] = [
     tags: ['AI Agents', 'Hermes Agent', 'OpenClaw', 'Telegram Automation', 'MCP'],
     coverImage: '/assets/articles/hermes-agent-vs-openclaw/hermes-openclaw-cover.webp',
     coverAlt: 'Мем-обложка Hermes vs OpenClaw про day-30 тест AI-агента',
+    thumbnailImage: '/assets/articles/hermes-agent-vs-openclaw/hermes-openclaw-cover-card.webp',
   },
   {
     slug: 'how-to-analyze-ton-users-and-token-flows-on-dune',
@@ -272,7 +280,7 @@ const generatedArticlePostMeta: GeneratedPostMeta[] = [
     seoTitle: 'Orca vs T3 Code vs bb vs Multica: отзывы и что выбрать',
     seoDescription: 'Сравнение оболочек над Claude Code и Codex по отзывам из Telegram-чатов и GitHub issues. Пульт для своих сессий против штата ботов, таблицы и выбор под задачу.',
     publishedAt: '2026-12-02',
-    updatedAt: '2026-12-07',
+    updatedAt: '2026-12-26',
     lang: 'ru',
     readingTime: '6 мин',
     tags: ['AI Agents', 'Claude Code', 'Codex', 'Orca', 'T3 Code'],
@@ -293,6 +301,20 @@ const generatedArticlePostMeta: GeneratedPostMeta[] = [
     coverAlt: 'На розовом фоне персонаж аниме держит синий раскладной телефон. Справа надпись «Память для агентов».',
   },
   {
+    slug: 't3-code-chto-eto-ustanovka',
+    title: 'T3 Code: что это, как скачать и подключить телефон',
+    description: 'Кому T3 Code полезен, а кому хватит родного приложения. Команды установки, русский интерфейс, телефон с уведомлениями и что в нём бесит.',
+    seoTitle: 'T3 Code: что это, скачать, русский язык и телефон',
+    seoDescription: 'T3 Code собирает Claude Code, Codex и OpenCode в одном окне. Когда он нужен, команды установки, русский интерфейс, Android и iOS, отзывы и минусы.',
+    publishedAt: '2026-12-26',
+    updatedAt: '2026-12-26',
+    lang: 'ru',
+    readingTime: '3 мин',
+    tags: ['AI Agents', 'Claude Code', 'Codex', 'T3 Code', 'MCP'],
+    coverImage: '/assets/articles/t3-code-chto-eto-ustanovka/cover.webp',
+    coverAlt: 'Мем: мартышка с телефоном в горячем источнике. «Одобрил агенту прямо из бани. А что одобрил, не прочитал»',
+  },
+  {
     slug: 'telegram-bot-api-vs-mtproto-methods',
     title: 'Telegram Bot API vs MTProto: Methods Available to Bots',
     description: 'Which MTProto methods can Telegram bots call? A production-tested Bot API comparison with bot-token methods, user-only limits, and Telethon examples.',
@@ -305,6 +327,7 @@ const generatedArticlePostMeta: GeneratedPostMeta[] = [
     tags: ['Telegram', 'Telegram Bot API', 'MTProto', 'Telethon', 'Python'],
     coverImage: '/assets/articles/telegram-bot-api-vs-mtproto-methods/telegram-bot-api-mtproto-cover.webp',
     coverAlt: 'Telegram Bot API versus MTProto cover showing that the Bot API is not the limit',
+    thumbnailImage: '/assets/articles/telegram-bot-api-vs-mtproto-methods/telegram-bot-api-mtproto-cover-card.webp',
   },
   {
     slug: 'telegram-bot-trends-august-2026',
@@ -343,6 +366,7 @@ const generatedArticlePostMeta: GeneratedPostMeta[] = [
     tags: ['Telegram', 'Telegram Bots', 'Mini Apps', 'Data Analytics'],
     coverImage: '/assets/articles/telegram-bots-mini-apps-trends-november-2026/cover-en.webp',
     coverAlt: 'A purple skeleton against a green background beside the words “Telegram bots, November 2026”.',
+    thumbnailImage: '/assets/articles/telegram-bots-mini-apps-trends-november-2026/cover-en-card.webp',
   },
   {
     slug: 'telegram-bots-mini-apps-trends-november-2026',
@@ -355,6 +379,7 @@ const generatedArticlePostMeta: GeneratedPostMeta[] = [
     tags: ['Telegram', 'Telegram Bots', 'Mini Apps', 'Data Analytics'],
     coverImage: '/assets/articles/telegram-bots-mini-apps-trends-november-2026/cover-ru.webp',
     coverAlt: 'Фиолетовый скелет на зелёном фоне и надпись «Telegram-боты. Ноябрь 2026».',
+    thumbnailImage: '/assets/articles/telegram-bots-mini-apps-trends-november-2026/cover-ru-card.webp',
   },
   {
     slug: 'ton-on-chain-data-analysis-dune',

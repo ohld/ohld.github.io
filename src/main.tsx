@@ -1,8 +1,9 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App'
+import { adoptImportedArticleBody } from './importedBodies'
 
 // Initialize Telegram WebApp
 declare global {
@@ -90,12 +91,29 @@ window.__openUrl__ = (url: string) => {
   window.open(url, '_blank')
 }
 
-createRoot(document.getElementById('root')!).render(
+// A deploy removes the old page chunks. A tab opened before it reloads once and gets the new page.
+window.addEventListener('vite:preloadError', () => {
+  const last = Number(sessionStorage.getItem('chunk-reload'))
+  if (Date.now() - last < 60_000) return
+  sessionStorage.setItem('chunk-reload', String(Date.now()))
+  window.location.reload()
+})
+
+const container = document.getElementById('root')!
+const app = (
   <StrictMode>
     <BrowserRouter>
       <App />
     </BrowserRouter>
-  </StrictMode>,
+  </StrictMode>
 )
+
+// data-ssr marks the pages scripts/prerender.mjs rendered with this same app.
+if (container.hasAttribute('data-ssr')) {
+  adoptImportedArticleBody(window.location.pathname, container)
+  hydrateRoot(container, app)
+} else {
+  createRoot(container).render(app)
+}
 
 loadTelegramSdkIfNeeded()

@@ -182,5 +182,56 @@
     },
     "confounder": "Google core update running since 2026-12-16; site-wide Google clicks fell from 174 to 86 in 28 days.",
     "review_after_28d": "2027-01-18"
+  },
+  "/how-to-deploy-your-backend-to-production-with-dokku/": {
+    "experiment_id": "seo_links_dokku_hub_2026_12_27",
+    "cluster_id": "dokku_en",
+    "language": "en",
+    "page_type": "article",
+    "variant": "6_links_from_existing_words_no_text_change",
+    "started_at": "2026-12-27",
+    "hypothesis": "Links inside the text of sibling articles lift a page that had none. Judge on 2027-02-21, not at 28 days (Google recrawls these pages every 1-2 months): average position and impressions against pages left alone: /measure-texts-simularity/, /how-to-watch-telegram-stories-from-python/, /how-to-parse-any-website/, /kaggle-tricks-from-grandmaster-hft-quant/, /decentralized-ai-compute-cocoon-bittensor-gonka/, /usdt-popularity-across-different-blockchains/. Count only pages Google crawled after the start.",
+    "baseline_28d": {
+      "window": "2026-11-27..2026-12-24",
+      "clicks": 0,
+      "impressions": 49,
+      "ctr": 0,
+      "position": 23.4
+    },
+    "review_after_56d": "2027-02-21"
+  },
+  "/one-click-deploy-to-production-this-databases-with-dokku/": {
+    "experiment_id": "seo_links_dokku_databases_2026_12_27",
+    "cluster_id": "dokku_en",
+    "language": "en",
+    "page_type": "article",
+    "variant": "3_links_from_existing_words_no_text_change",
+    "started_at": "2026-12-27",
+    "hypothesis": "Links inside the text of sibling articles lift a page that had none. Judge on 2027-02-21, not at 28 days (Google recrawls these pages every 1-2 months): average position and impressions against pages left alone: /measure-texts-simularity/, /how-to-watch-telegram-stories-from-python/, /how-to-parse-any-website/, /kaggle-tricks-from-grandmaster-hft-quant/, /decentralized-ai-compute-cocoon-bittensor-gonka/, /usdt-popularity-across-different-blockchains/. Count only pages Google crawled after the start.",
+    "baseline_28d": {
+      "window": "2026-11-27..2026-12-24",
+      "clicks": 0,
+      "impressions": 162,
+      "ctr": 0,
+      "position": 38.2
+    },
+    "review_after_56d": "2027-02-21"
+  },
+  "/dokku-github-actions-deploy-app-with-push-to-repo/": {
+    "experiment_id": "seo_links_dokku_github_actions_2026_12_27",
+    "cluster_id": "dokku_en",
+    "language": "en",
+    "page_type": "article",
+    "variant": "2_links_from_existing_words_no_text_change",
+    "started_at": "2026-12-27",
+    "hypothesis": "Links inside the text of sibling articles lift a page that had none. Judge on 2027-02-21, not at 28 days (Google recrawls these pages every 1-2 months): average position and impressions against pages left alone: /measure-texts-simularity/, /how-to-watch-telegram-stories-from-python/, /how-to-parse-any-website/, /kaggle-tricks-from-grandmaster-hft-quant/, /decentralized-ai-compute-cocoon-bittensor-gonka/, /usdt-popularity-across-different-blockchains/. Count only pages Google crawled after the start.",
+    "baseline_28d": {
+      "window": "2026-11-27..2026-12-24",
+      "clicks": 0,
+      "impressions": 126,
+      "ctr": 0,
+      "position": 26.0
+    },
+    "review_after_56d": "2027-02-21"
   }
 }

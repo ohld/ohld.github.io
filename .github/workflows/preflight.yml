@@ -1,6 +1,6 @@
 name: Preflight
 
-# Same gate as the deploy workflow, without deploying or notifying IndexNow.
+# The full gate. The deploy workflow on main only builds and runs verify:dist.
 # Review aid only: PRs are merged by Dan. No scheduling or self-merge.
 on:
   pull_request:

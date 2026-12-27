@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { startArticleReadingTracking, trackCodeCopy } from '../analytics'
 import { ArticleEnding } from '../components/ArticleEnding'
+import { sectionHeading } from '../articleSections.mts'
 import { useArticleSectionLinks } from '../useArticleSectionLinks'
 import { absoluteUrl } from '../site'
 import { useDocumentMeta } from '../useDocumentMeta'
@@ -183,7 +184,7 @@ export function EnglishBotRevolutionArticle() {
       </section>
 
       <section className="bot-revolution-timeline" id="timeline" aria-label="AI tools timeline" data-analytics-section="evolution" data-analytics-title="The evolution of AI tools">
-        <h2 className="bot-revolution-timeline-title">A short timeline of AI revolutions</h2>
+        <h2 className="bot-revolution-timeline-title" {...sectionHeading('A short timeline of AI revolutions', 'en')} />
         {timeline.map(([year, tool, take], index) => (
           <article className={index === timeline.length - 1 ? 'is-next' : undefined} key={year}>
             <span className="bot-revolution-year">{year}</span>
@@ -206,7 +207,7 @@ export function EnglishBotRevolutionArticle() {
         </figure>
 
         <div className="bot-revolution-copy">
-          <h2>You can’t cram everything<br />into one session</h2>
+          <h2 {...sectionHeading('You can’t cram everything<br>into one session', 'en')} />
           <p>
             Experienced AI developers already know this:<br />
             you can’t fit data from every project<br className="bot-revolution-mobile-break" /> into one context.<br />
@@ -229,10 +230,7 @@ export function EnglishBotRevolutionArticle() {
       </section>
 
       <section className="bot-revolution-chapter bot-revolution-chapter-reverse bot-revolution-community-chapter" data-analytics-section="team_structure" data-analytics-title="Division of labor between agents">
-        <h2 className="bot-revolution-section-title">
-          <span>Not one super-agent,</span>{' '}
-          <span>but actual division of labor</span>
-        </h2>
+        <h2 className="bot-revolution-section-title" {...sectionHeading('<span>Not one super-agent,</span> <span>but actual division of labor</span>', 'en')} />
 
         <div className="bot-revolution-copy">
           <p>
@@ -285,10 +283,7 @@ export function EnglishBotRevolutionArticle() {
       </section>
 
       <section className="bot-revolution-chapter bot-revolution-final-chapter" data-analytics-section="chief_model" data-analytics-title="One Chief and a team of agents">
-        <h2 className="bot-revolution-section-title">
-          <span>You can organize it</span>{' '}
-          <span>like a small company.</span>
-        </h2>
+        <h2 className="bot-revolution-section-title" {...sectionHeading('<span>You can organize it</span> <span>like a small company.</span>', 'en')} />
 
         <div className="bot-revolution-final-visual">
           <figure className="bot-revolution-art">
@@ -326,7 +321,7 @@ export function EnglishBotRevolutionArticle() {
 
       <section className="bot-revolution-telegram" data-analytics-section="telegram_primitives" data-analytics-title="Telegram primitives for an AI team">
         <div>
-          <h2>Telegram already has almost all the primitives</h2>
+          <h2 {...sectionHeading('Telegram already has almost all the primitives', 'en')} />
         </div>
         <div>
           <div className="bot-revolution-telegram-primitives" aria-label="Telegram primitives for an AI team">
@@ -364,7 +359,7 @@ export function EnglishBotRevolutionArticle() {
           />
         </figure>
         <div className="bot-revolution-cost-copy">
-          <h2>So how much does it cost?</h2>
+          <h2 {...sectionHeading('So how much does it cost?', 'en')} />
           <p>
             I’m probably getting <ExternalLink href="https://x.ai/bot">SuperGrok Heavy for $300</ExternalLink>: <ExternalLink href="https://cursor.com/help/grok-bot/plans">the highest Grok Bot limits come with it</ExternalLink>. That means I can code properly with Grok CLI and automate ops <span className="bot-revolution-keep-together">in a familiar chat UI.</span>
           </p>
@@ -376,7 +371,7 @@ export function EnglishBotRevolutionArticle() {
 
       <section className="bot-revolution-prompt bot-revolution-reflection" data-analytics-section="reflection" data-analytics-title="Do I want a team of AI employees">
         <div className="bot-revolution-prompt-heading">
-          <h2>Do I actually want a team like this?</h2>
+          <h2 {...sectionHeading('Do I actually want a team like this?', 'en')} />
         </div>
         <div className="bot-revolution-copy bot-revolution-reflection-copy">
           <p>
@@ -393,7 +388,7 @@ export function EnglishBotRevolutionArticle() {
 
       <section className="bot-revolution-prompt" data-analytics-section="personal_prompt" data-analytics-title="A prompt for designing your team">
         <div className="bot-revolution-prompt-heading">
-          <h2>Ask the agent that already knows you</h2>
+          <h2 {...sectionHeading('Ask the agent that already knows you', 'en')} />
         </div>
         <div className="bot-revolution-prompt-column">
           <div className="bot-revolution-prompt-box">

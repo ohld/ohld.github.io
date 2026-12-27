@@ -17,9 +17,24 @@ Update an existing page before creating a new one (Dan, 2026-12-01). An indexed 
 - Create a new page only for a topic no page covers. Give it an evergreen slug without a version (`kitayskie-nejroseti`, not `kimi-k3-1`), so the next version updates the same page.
 - Never rename or delete a published slug without a redirect. To merge or rename a page, add `{from: "/ru/chat/q/<old>/", to: "/ru/chat/q/<new>/"}` to `content/articles/legacy-redirects.json` (prerender writes the stub; `build.py` fails if the target is not a live question), then run `npm run migration:map` and fix every link to the old slug.
 
+## Look of the site
+
+Dan, 2026-12-25 and 2026-12-27: no design extras, and pages of one kind look the same. `scripts/design-smoke.mjs` opens every sitemap page at 320 and 390 px in the preflight and stops the merge on:
+
+- a home card that is not a picture, a title and a date; cards of one list that differ; the same card twice;
+- anything wider than the phone screen;
+- all caps, badges, labels above titles; in labels and dates also numbers like 01 and words joined with `·` or `|` (titles and an author's text may have them);
+- a page with no text or no styles;
+- boxes, left accent borders, shadows; the code font outside code;
+- a Russian heading on an English page.
+
+Fix the page, not the check. A new exception needs Dan's word. The rest of his rules need eyes: delete text the reader can act without, say each fact once, one filled button per view.
+
 ## Prepare a RU or EN blog post for review
 
 Use the canonical route `/ru/blog/<slug>/` or `/en/blog/<slug>/`. A React route by itself is not a published page on GitHub Pages: the build must emit `dist/<lang>/blog/<slug>/index.html`, otherwise a direct production visit can fall through to the homepage/404 shell.
+
+Home, blog, article and topic lists, their static HTML and Markdown copies and the sitemap are automatic (`src/blog.ts`, `src/topics.ts`; the build syncs the registries and the deploy sends IndexNow the changed URLs): never list a new article by hand. Give it correct `tags`, because a topic takes an article whose whole tag equals its label or an alias in `content/topic-hubs.json`.
 
 Write the post, then register and check it:
 
@@ -32,7 +47,7 @@ npm run check:editorial -- content/blog-posts/<name>.md
 - `publish:blog` validates the frontmatter (required fields, dates, explicit `lang`, `primaryKeyword`, `coverAlt` and the cover file when `coverImage` is set), refuses a keyword used by another Markdown URL in the same language, and regenerates `src/generatedBlogPosts.ts` (runtime bodies) and `src/generatedBlogMetadata.ts` (cards). Existing keyword conflicts must be resolved by the content owner before registering either conflicting page; backdating cannot claim ownership. Never edit the registries by hand: `npm run check:blog-registry` fails the preflight when they differ from the Markdown. Existing card-only thumbnails are preserved. Title/description length produces warnings. The command writes local registries; it does not build, commit, push or publish.
 - `check:editorial` is the deterministic anti-slop gate; the preflight runs it on posts changed since `origin/main`. Errors include banned phrases from `scripts/editorial-rules.json`, bare URLs, an extra body H1 (the frontmatter title supplies the page H1), missing internal routes, fewer than two distinct internal links, no code block/table/list, and for new posts fewer than 600 words. FAQ below 600 words is an error; H2 counts and undated price/version/limit patterns warn. It does not judge voice, factual accuracy or source quality.
 - `src/App.tsx` — routing. The generic `/ru/blog/:slug` and `/en/blog/:slug` renderers are enough for ordinary Markdown posts. A custom React article needs an exact route before the generic one.
-- `scripts/prerender.mjs` discovers the Markdown files and emits static HTML, canonical metadata, redirects, the `.md` mirror and the sitemap entry.
+- `scripts/prerender.mjs` discovers the Markdown files and emits static HTML, canonical metadata, redirects, the `.md` mirror and the sitemap entry. The HTML body is the app itself rendered by `src/entry-server.tsx` and hydrated in the browser, so a page must render without `window` or `document`; `/karta-postov-telegram/` is the one client-only page.
 - `.github/workflows/preflight.yml` runs the tests and the full preflight on every pull request; `.github/workflows/deploy.yml` is the GitHub Pages release path.
 
 For a former draft or moved page, add one canonical redirect through `content/articles/legacy-redirects.json`, regenerate `migration/url-map.csv` with `npm run migration:map`, and keep the SPA redirect in `src/App.tsx`. Do not publish under `/drafts/`.

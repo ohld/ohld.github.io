@@ -23,7 +23,7 @@ Between October 18 and November 17, 2026, the monthly active user counters on 20
 - Downloaders gained 1.13 million even though only 271 of 624 bots finished higher.
 - The 14 bots offering AI video creation lost 27.5% of their combined MAU. Only two gained.
 
-I share a fresh breakdown every month [on my Telegram channel](https://t.me/danokhlopkov).
+I share a fresh breakdown every month [on my Telegram channel](https://t.me/+klIZiMe4w30zZTgy).
 
 ## Which Telegram bot categories grew?
 

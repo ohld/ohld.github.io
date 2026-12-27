@@ -110,7 +110,8 @@ function readDistPages() {
 function parsePage(file) {
   const html = fs.readFileSync(file, 'utf8')
   const robots = (readMeta(html, 'robots') || '').toLowerCase()
-  if (robots.includes('noindex')) return null
+  // Redirect stubs are not pages of their own.
+  if (robots.includes('noindex') || /<meta http-equiv="refresh"/.test(html)) return null
 
   const canonical = readCanonical(html)
   if (!canonical) return null

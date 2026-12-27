@@ -31,7 +31,7 @@ function fixture(t) {
   fs.mkdirSync(privateDir)
   fs.writeFileSync(path.join(root, articleFile), markdown)
   fs.writeFileSync(path.join(root, 'content/articles/imported-index.json'), '[]')
-  fs.writeFileSync(path.join(root, 'src/generatedBlogPosts.ts'), `import post from '../${articleFile}?raw'\nconst sources = [post]\nconst articleSources = []\n`)
+  fs.writeFileSync(path.join(root, 'src/generatedBlogPosts.ts'), `export const postBodies = {\n  '/ru/blog/${slug}/': () => import('../${articleFile}?raw'),\n}\n`)
   fs.writeFileSync(path.join(root, 'src/generatedBlogMetadata.ts'), `const generatedBlogPostMeta = [{ slug: '${slug}', lang: 'ru', title: 'Передача проекта агенту', description: 'Проверка контекста и тестов.', publishedAt: '2026-01-01', updatedAt: '2026-01-01', readingTime: '3 мин', tags: ['Codex'] }]\nconst generatedArticlePostMeta = []\n`)
   const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
   git('init', '-b', 'codex/test')
@@ -115,7 +115,7 @@ test('missing Update target and existing New target are refused', (t) => {
 test('duplicate runtime registration aborts before updating any file', (t) => {
   const { root, options } = fixture(t)
   const file = path.join(root, 'src/generatedBlogPosts.ts')
-  fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace('[post]', '[post, post]'))
+  fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(/^( .*import\(.*\n)/m, '$1$1'))
   const metadataBefore = fs.readFileSync(path.join(root, 'src/generatedBlogMetadata.ts'), 'utf8')
   assert.throws(() => runDraft({ ...options, apply: true }), /exactly once in the runtime/)
   assert.equal(fs.readFileSync(path.join(root, articleFile), 'utf8'), markdown)
