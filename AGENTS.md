@@ -23,7 +23,8 @@ Dan, 2026-12-25 and 2026-12-27: no design extras, and pages of one kind look the
 
 - a home card that is not a picture, a title and a date; cards of one list that differ; the same card twice;
 - anything wider than the phone screen;
-- all caps, badges, labels above titles, numbers like 01, words joined with `·` or `|`;
+- all caps, badges, labels above titles; in labels and dates also numbers like 01 and words joined with `·` or `|` (titles and an author's text may have them);
+- a page with no text or no styles;
 - boxes, left accent borders, shadows; the code font outside code;
 - a Russian heading on an English page.
 

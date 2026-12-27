@@ -269,7 +269,6 @@ body.atlas-map-active {
   height: 7px;
   border-radius: 50%;
   background: var(--topic-color, #fff);
-  box-shadow: 0 0 9px color-mix(in srgb, var(--topic-color, #fff) 74%, transparent);
   flex: 0 0 auto;
 }
 
@@ -594,12 +593,10 @@ body.atlas-map-active {
   position: absolute;
   display: block;
   max-width: 208px;
-  padding: 4px 8px;
+  padding: 5px 9px;
   transform: translate(-50%, -50%);
-  border: 1px solid color-mix(in srgb, var(--topic-color) 34%, transparent);
   border-radius: 999px;
   background: rgba(7, 8, 11, 0.76);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--topic-color) 13%, transparent);
   color: #f7f7f4;
   font-size: calc(0.61rem + var(--topic-popularity, 0.5) * 0.24rem);
   font-weight: calc(560 + var(--topic-popularity, 0.5) * 160);

@@ -632,6 +632,12 @@ pre {
   white-space: pre;
 }
 
+iframe,
+video {
+  max-width: 100%;
+  border: 0;
+}
+
 .article-task-list,
 .article-inline-list {
   margin: 0 0 18px;
