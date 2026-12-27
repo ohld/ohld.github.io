@@ -4,7 +4,7 @@ lang: ru
 title: Тренды Telegram-ботов и Mini Apps: ноябрь 2026
 description: С 18 октября по 17 ноября ИИ-ассистенты в Telegram прибавили 5,10 млн MAU, а сервисы Stars выросли на 139,9%. Десять ниш и боты с самым большим приростом.
 publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+updatedAt: 2026-12-24
 readingTime: 7 мин
 tags: Telegram, Telegram Bots, Mini Apps, Data Analytics
 coverImage: /assets/articles/telegram-bots-mini-apps-trends-november-2026/cover-ru.webp
@@ -62,7 +62,7 @@ primaryKeyword: тренды Telegram-ботов ноябрь 2026
 | **[@mops](https://t.me/mops?start=danokhlopkov)** · магазин Stars и Premium | 159 803 | 1 842 462 | +1 682 659 |
 | **[@superloaderbot](https://t.me/superloaderbot?start=danokhlopkov)** · загрузка видео и аудио по ссылке | 18 787 | 909 164 | +890 377 |
 | **[@sunoairobot](https://t.me/sunoairobot?start=danokhlopkov)** · ИИ-музыка и другие инструменты NeuralBox | 33 490 | 882 147 | +848 657 |
-| **[@jisou2](https://t.me/jisou2?start=danokhlopkov)** · Поиск Telegram-каналов и групп | 2 014 869 | 2 681 694 | +666 825 |
+| **@jisou2** · Поиск Telegram-каналов и групп | 2 014 869 | 2 681 694 | +666 825 |
 | **[@finesaverbot](https://t.me/finesaverbot?start=danokhlopkov)** · загрузчик медиа из соцсетей | 53 128 | 659 162 | +606 034 |
 | **[@gpt3_unlim_chatbot](https://t.me/gpt3_unlim_chatbot?start=danokhlopkov)** · ИИ-ассистент Unlim | 2 089 305 | 2 649 412 | +560 107 |
 | **[@chatgpt_general_bot](https://t.me/chatgpt_general_bot?start=danokhlopkov)** · несколько ИИ-моделей | 818 348 | 1 368 108 | +549 760 |

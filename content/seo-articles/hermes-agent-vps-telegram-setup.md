@@ -2,7 +2,7 @@
 title: Hermes Agent on a VPS with Telegram: verified setup guide
 description: Install Hermes Agent on a Linux VPS, connect a model and Telegram, run the gateway under systemd, and verify the complete message path.
 publishedAt: 2026-08-11
-updatedAt: 2026-08-11
+updatedAt: 2026-12-24
 readingTime: 13 min
 lang: en
 slug: hermes-agent-vps-telegram-setup
@@ -78,7 +78,7 @@ less /tmp/hermes-install.sh
 bash /tmp/hermes-install.sh
 ```
 
-The installer selects Python 3.11, creates an isolated virtual environment, installs Hermes and its dependencies, and places the CLI launcher in `~/.local/bin`.
+The installer brings its own Python, creates an isolated virtual environment, installs Hermes and its dependencies, and places the CLI launcher in `~/.local/bin`.
 
 Reload your shell and confirm the executable:
 
@@ -125,7 +125,7 @@ The current Quickstart specifies a minimum 64K-token context window. That requir
 Now run a real non-interactive request:
 
 ```bash
-hermes chat -q "Reply with one line: the model works"
+hermes chat --oneshot -q "Reply with one line: the model works"
 ```
 
 The pass condition is a meaningful text response with no authentication error. Then inspect the local configuration:
@@ -184,7 +184,7 @@ Do not enable global access just to get through the first test. Starting with on
 
 ## 5. Test the gateway in the foreground
 
-Run:
+If the installer already set up the background service, stop it first with `hermes gateway stop`. Then run:
 
 ```bash
 hermes gateway run
@@ -260,7 +260,7 @@ hermes --version
 hermes config check
 
 # 3. The model works without Telegram
-hermes chat -q "Reply with one word: ready"
+hermes chat --oneshot -q "Reply with one word: ready"
 
 # 4. The gateway is healthy
 hermes gateway status --deep

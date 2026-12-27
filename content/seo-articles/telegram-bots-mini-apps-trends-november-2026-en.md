@@ -4,7 +4,7 @@ lang: en
 title: Telegram Bot and Mini App Trends: November 2026
 description: AI assistants gained 5.10 million MAU and Stars services grew 139.9% from October 18 to November 17. See the ten categories and the bots behind the gains.
 publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+updatedAt: 2026-12-24
 readingTime: 7 min
 tags: Telegram, Telegram Bots, Mini Apps, Data Analytics
 coverImage: /assets/articles/telegram-bots-mini-apps-trends-november-2026/cover-en.webp
@@ -62,7 +62,7 @@ I combined the October lists with two OHLDBot searches that returned up to 100 g
 | **[@mops](https://t.me/mops?start=danokhlopkov)** · Stars and Premium shop | 159,803 | 1,842,462 | +1,682,659 |
 | **[@superloaderbot](https://t.me/superloaderbot?start=danokhlopkov)** · video and audio downloads | 18,787 | 909,164 | +890,377 |
 | **[@sunoairobot](https://t.me/sunoairobot?start=danokhlopkov)** · AI music and other NeuralBox tools | 33,490 | 882,147 | +848,657 |
-| **[@jisou2](https://t.me/jisou2?start=danokhlopkov)** · Telegram channel and group search | 2,014,869 | 2,681,694 | +666,825 |
+| **@jisou2** · Telegram channel and group search | 2,014,869 | 2,681,694 | +666,825 |
 | **[@finesaverbot](https://t.me/finesaverbot?start=danokhlopkov)** · social media downloads | 53,128 | 659,162 | +606,034 |
 | **[@gpt3_unlim_chatbot](https://t.me/gpt3_unlim_chatbot?start=danokhlopkov)** · Unlim AI assistant | 2,089,305 | 2,649,412 | +560,107 |
 | **[@chatgpt_general_bot](https://t.me/chatgpt_general_bot?start=danokhlopkov)** · multi-model AI assistant | 818,348 | 1,368,108 | +549,760 |

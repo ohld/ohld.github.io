@@ -4,7 +4,7 @@ lang: ru
 title: Hermes Agent vs OpenClaw: что выбрать для AI-агента
 description: Практическое сравнение Hermes Agent и OpenClaw: Telegram, установка, память, skills, MCP, cron, безопасность, токены и сценарии для self-hosted AI-агента.
 publishedAt: 2026-05-28
-updatedAt: 2026-06-06
+updatedAt: 2026-12-24
 readingTime: 15 мин
 tags: AI Agents, Hermes Agent, OpenClaw, Telegram Automation, MCP
 coverImage: /assets/articles/hermes-agent-vs-openclaw/hermes-openclaw-cover.webp
@@ -61,7 +61,7 @@ OpenClaw я бы брал, когда нужен надежный вход из 
 | Память | Markdown workspace, daily notes, memory plugins, search. | MEMORY.md/USER.md, SQLite FTS5 session search, external memory providers. |
 | Skills | AgentSkills folders, ClawHub, workspace/global scopes. | Agent-managed skills, bundles, curator и procedural memory. |
 | Код и sandbox | Gateway, exec approvals, sandbox, nodes. | Docker/SSH/Modal/Daytona/Singularity-style backends. |
-| Профили | Несколько агентов через workspaces/channels/routing. | Изолированные profiles с отдельными config, env, SOUL, memory, skills и gateway. |
+| Профили | Несколько агентов через workspaces/channels/routing. | Изолированные profiles с отдельными config, env, SOUL, memory, skills и ботами. |
 | Кому ближе | Power users, которым нужен multi-channel router. | Тем, кто хочет персонального ops-агента на сервере. |
 
 ## Установка и первый setup
@@ -100,7 +100,7 @@ OpenClaw-подход тоже не надо выкидывать. Из него
 
 ## Профили и несколько агентов
 
-Еще одна важная разница: Hermes profiles - это не просто разные personalities. В официальной модели у профиля могут быть свои `config.yaml`, `.env`, `SOUL.md`, memory, skills, state database, gateway process и даже отдельный Telegram/Discord/Slack token. Это ближе к нескольким изолированным агентам, чем к одному чату с разными масками.
+Еще одна важная разница: Hermes profiles - это не просто разные personalities. В официальной модели у профиля могут быть свои `config.yaml`, `.env`, `SOUL.md`, memory, skills, state database и даже отдельный Telegram/Discord/Slack token (а gateway на машине один на всех). Это ближе к нескольким изолированным агентам, чем к одному чату с разными масками.
 
 На практике я бы не начинал с "команды из 10 агентов". Сначала один профиль для личного ops-агента, потом второй для research/content, и только после этого отдельный coder/designer. Иначе multi-agent быстро превращается в дорогой способ размножить хаос.
 
@@ -138,7 +138,7 @@ OpenClaw-подход тоже не надо выкидывать. Из него
 
 - Нужен личный always-on агент в Telegram, который живет на VPS и работает фоном.
 - Важны profiles, personality/user context, curated memory, session search и self-improving skills.
-- Нужны несколько изолированных профилей: отдельные `config.yaml`, `.env`, `SOUL.md`, memory, skills и Telegram/Discord/Slack gateway.
+- Нужны несколько изолированных профилей: отдельные `config.yaml`, `.env`, `SOUL.md`, memory, skills и боты в Telegram/Discord/Slack.
 - Нужны cron-задачи с доставкой результата обратно в чат.
 - Хочется подключать MCP, GBrain, browser/search и external memory providers.
 - Ок с тем, что агент может думать медленнее, зато держит более тяжелый рабочий цикл.
@@ -179,7 +179,7 @@ OpenClaw-подход тоже не надо выкидывать. Из него
 
 ### Что проще поставить на Windows?
 
-Hermes чаще разумнее ставить через WSL2. OpenClaw ближе к Node/npm setup. Но простая установка не гарантирует безопасную работу 24/7, поэтому Windows я бы использовал для теста. Постоянного агента лучше выносить на сервер.
+У обоих есть нативная установка под Windows: у Hermes приложение или PowerShell-скрипт, у OpenClaw Windows Hub. WSL2 остаётся запасным вариантом. Но простая установка не гарантирует безопасную работу 24/7, поэтому Windows я бы использовал для теста. Постоянного агента лучше выносить на сервер.
 
 ### Можно ли просто перенести skills из OpenClaw в Hermes?
 

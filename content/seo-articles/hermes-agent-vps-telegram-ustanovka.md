@@ -2,7 +2,7 @@
 title: Hermes Agent на VPS с Telegram: установка и проверка по шагам
 description: Как установить Hermes Agent на VPS, подключить модель и Telegram, запустить gateway как сервис и проверить весь путь от сообщения до ответа.
 publishedAt: 2026-08-11
-updatedAt: 2026-08-11
+updatedAt: 2026-12-24
 readingTime: 14 мин
 lang: ru
 slug: hermes-agent-vps-telegram-ustanovka
@@ -78,7 +78,7 @@ less /tmp/hermes-install.sh
 bash /tmp/hermes-install.sh
 ```
 
-Установщик сам подбирает Python 3.11, создаёт отдельное виртуальное окружение, ставит зависимости и добавляет команду `hermes` в `~/.local/bin`.
+Установщик сам ставит нужный Python, создаёт отдельное виртуальное окружение, ставит зависимости и добавляет команду `hermes` в `~/.local/bin`.
 
 Перезагрузите shell и проверьте версию:
 
@@ -125,7 +125,7 @@ hermes model
 После настройки сделайте настоящий запрос:
 
 ```bash
-hermes chat -q "Ответь одной строкой: модель работает"
+hermes chat --oneshot -q "Ответь одной строкой: модель работает"
 ```
 
 Ожидаемый результат — осмысленный текстовый ответ без ошибки авторизации. Дополнительно проверьте конфигурацию:
@@ -184,7 +184,7 @@ TELEGRAM_ALLOWED_USERS=123456789
 
 ## Шаг 5. Проверить gateway в foreground
 
-Сначала запустите gateway прямо в SSH-сессии:
+Если установщик уже включил фоновый сервис, сначала остановите его: `hermes gateway stop`. Потом запустите gateway прямо в SSH-сессии:
 
 ```bash
 hermes gateway run
@@ -260,7 +260,7 @@ hermes --version
 hermes config check
 
 # 3. Модель отвечает без Telegram
-hermes chat -q "Ответь одним словом: ready"
+hermes chat --oneshot -q "Ответь одним словом: ready"
 
 # 4. Gateway запущен
 hermes gateway status --deep
@@ -280,7 +280,7 @@ loginctl show-user "$USER" -p Linger
 | Симптом | Что проверить | Что делать |
 |---|---|---|
 | `hermes: command not found` | Есть ли `~/.local/bin` в `PATH` | `export PATH="$HOME/.local/bin:$PATH"`, затем перезапустить shell |
-| Hermes не отвечает даже в CLI | Провайдер и модель | `hermes model`, потом снова `hermes chat -q ...` |
+| Hermes не отвечает даже в CLI | Провайдер и модель | `hermes model`, потом снова `hermes chat --oneshot -q ...` |
 | CLI отвечает, бот молчит | Gateway, bot token, allowlist | `hermes gateway status --deep`; повторить `hermes gateway setup` |
 | Бот пишет `unauthorized` или игнорирует вас | В allowlist попал username или ID бота | Указать числовой ID вашего человеческого аккаунта |
 | В логах конфликт polling/getUpdates | Один token используют два процесса | Остановить дубликат; один токен — один работающий gateway |
