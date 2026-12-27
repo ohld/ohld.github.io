@@ -37,7 +37,7 @@ export function Home() {
             <ArticlePreviewCard
               article={article}
               imageLoading={index < 3 ? 'eager' : 'lazy'}
-              showDescription={index === 0}
+              showDescription={false}
               key={article.path}
             />
           ))}

@@ -17,6 +17,19 @@ Update an existing page before creating a new one (Dan, 2026-12-01). An indexed 
 - Create a new page only for a topic no page covers. Give it an evergreen slug without a version (`kitayskie-nejroseti`, not `kimi-k3-1`), so the next version updates the same page.
 - Never rename or delete a published slug without a redirect. To merge or rename a page, add `{from: "/ru/chat/q/<old>/", to: "/ru/chat/q/<new>/"}` to `content/articles/legacy-redirects.json` (prerender writes the stub; `build.py` fails if the target is not a live question), then run `npm run migration:map` and fix every link to the old slug.
 
+## Look of the site
+
+Dan, 2026-12-25 and 2026-12-27: no design extras, and pages of one kind look the same. `scripts/design-smoke.mjs` opens every sitemap page at 320 and 390 px in the preflight and stops the merge on:
+
+- a home card that is not a picture, a title and a date; cards of one list that differ; the same card twice;
+- anything wider than the phone screen;
+- all caps, badges, labels above titles; in labels and dates also numbers like 01 and words joined with `·` or `|` (titles and an author's text may have them);
+- a page with no text or no styles;
+- boxes, left accent borders, shadows; the code font outside code;
+- a Russian heading on an English page.
+
+Fix the page, not the check. A new exception needs Dan's word. The rest of his rules need eyes: delete text the reader can act without, say each fact once, one filled button per view.
+
 ## Prepare a RU or EN blog post for review
 
 Use the canonical route `/ru/blog/<slug>/` or `/en/blog/<slug>/`. A React route by itself is not a published page on GitHub Pages: the build must emit `dist/<lang>/blog/<slug>/index.html`, otherwise a direct production visit can fall through to the homepage/404 shell.

@@ -113,10 +113,12 @@ export function getTopicItems(slug: string | undefined) {
     ...configuredItems.map((item) => listItemKey(item.path)),
     ...getImportedArticles().filter((article) => article.lang === 'zh').map((article) => listItemKey(article.path)),
   ])
-  return [
+  const items = [
     ...configuredItems,
     ...getAllArticleItems().filter((item) => !skipped.has(listItemKey(item.path)) && itemMatchesTopic(item, topic)),
   ]
+  // A post that keeps its title in both languages gets one card, the first of the two.
+  return items.filter((item, index) => items.findIndex(({ title }) => title === item.title) === index)
 }
 
 export function getPrimaryTopicForItem(item: BlogListItem) {
