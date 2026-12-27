@@ -106,7 +106,7 @@ function generatedBlogPath(post) {
 const topicPages = (topicHubConfig.hubs || []).map((topic) => ({
   path: `/topics/${topic.slug}/`,
   title: `${topic.title} — Даниил Охлопков`,
-  robots: (topic.articlePaths || []).length >= topicHubMinItemsForIndex ? 'index, follow' : 'noindex, follow',
+  robots: !topic.noindex && (topic.articlePaths || []).length >= topicHubMinItemsForIndex ? 'index, follow' : 'noindex, follow',
 }))
 
 const staticPages = [

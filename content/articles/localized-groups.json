@@ -1,5 +1,5 @@
 [
-  { "ru": "/21-question-ai-agent/", "en": "/21-questions-ai-agent-knowledge-gaps/", "zh": "/cn-21-questions-ai-agent/", "xDefault": "ru" },
+  { "ru": "/21-question-ai-agent/", "en": "/21-questions-ai-agent-knowledge-gaps/", "xDefault": "ru" },
   { "ru": "/ai-agent-na-servere-24-7/", "en": "/always-on-ai-agent-server-setup/", "xDefault": "ru" },
   { "ru": "/ai-tools-march-2026-review/", "en": "/ai-tools-march-2026-honest-review/", "zh": "/cn-ai-tools-march-2026/", "xDefault": "ru" },
   { "ru": "/claude-code-compaction-kak-rabotaet/", "en": "/claude-code-compaction-explained/", "xDefault": "ru" },
