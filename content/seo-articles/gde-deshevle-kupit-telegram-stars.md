@@ -4,7 +4,7 @@ lang: ru
 title: Где дешевле купить Telegram Stars: боты, Split, Fragment и СБП
 description: Сравнил цены Telegram Stars у Split, StarsZakup, STARSEi, BuynStars и ботов: СБП, карты, крипта, рефки и риски. Срез на 3 июня 2026.
 publishedAt: 2026-06-03
-updatedAt: 2026-12-24
+updatedAt: 2026-12-27
 readingTime: 10 мин
 tags: Telegram Stars, Telegram, TON, Fragment, SEO
 coverImage: /assets/articles/gde-deshevle-kupit-telegram-stars/telegram-stars-cover.webp
@@ -58,7 +58,6 @@ Telegram Stars - внутренняя валюта Telegram. Звезды нуж
 | [STARSEi](https://t.me/starseibot?start=r49820636) | 50 Stars = 67 ₽ | 1.340 | СБП, крипта | [рефка](https://t.me/starseibot?start=r49820636) | Рефка 10.5% с покупки |
 | [BuynStars](https://buyns.t.me/?start=ref-hpkxi1gf10t1) | 50 Stars = 69 ₽ | 1.380 | способы оплаты надо перепроверить | [рефка](https://buyns.t.me/?start=ref-hpkxi1gf10t1) | Цена лучше прошлой MiniApp-выборки, надо понять обычная ли это цена |
 | [stars_mint](https://t.me/stars_mint_bot?start=ref_49820636) | 50 Stars = 72.5 ₽ | 1.450 | QR/СБП, крипта, TON | [рефка](https://t.me/stars_mint_bot?start=ref_49820636) | Рефка до 65% от чистой прибыли, условия надо дочитать |
-| [StarLux](https://t.me/StarLuxShop_bot?start=ref-17032) | 75 Stars = 97.5 ₽ | 1.500 | CryptoBot +3%, xRocket +3%, CrystalPay +4%, СБП +9% | [рефка](https://t.me/StarLuxShop_bot?start=ref-17032) | Цена до комиссии пополнения |
 | [Starfall](https://t.me/starss?start=eyJyZWYiOiAxNzQzMTkzfQ) | 100 Stars = 153 ₽ | 1.530 | СБП, крипта, CryptoBot | [рефка](https://t.me/starss?start=eyJyZWYiOiAxNzQzMTkzfQ) | рефка 10% от прибыли навсегда |
 | [BuyStarsOfficial](https://t.me/BuyStarsOfficial_bot?start=49820636) | 50 Stars = 79 ₽ | 1.580 | СБП, крипта через Heleket | [рефка](https://t.me/BuyStarsOfficial_bot?start=49820636) | Рефка 3%, выплаты вручную |
 | [StarsBoost](https://t.me/kupit_zvezdyBot?start=w1WgefBsiTM4R4Pb7GLt9ENs) | 50 Stars = 84 ₽ | 1.680 | СБП, зарубежные карты, CryptoBot, Heleket | [рефка](https://t.me/kupit_zvezdyBot?start=w1WgefBsiTM4R4Pb7GLt9ENs) | Дороже, но много способов оплаты |
@@ -106,7 +105,7 @@ Premium через Fragment можно покупать/дарить за кри
 
 ### Можно ли купить Telegram Stars через СБП?
 
-Да, несколько ботов принимают СБП или QR/СБП. В моем срезе СБП встречался у [StarsZakupBot](https://t.me/StarsZakupBot?start=ref_r_c0eb69b81a), [STARSEi](https://t.me/starseibot?start=r49820636), [stars_mint](https://t.me/stars_mint_bot?start=ref_49820636), [StarLux](https://t.me/StarLuxShop_bot?start=ref-17032), [Starfall](https://t.me/starss?start=eyJyZWYiOiAxNzQzMTkzfQ), [BuyStarsOfficial](https://t.me/BuyStarsOfficial_bot?start=49820636) и [StarsBoost](https://t.me/kupit_zvezdyBot?start=w1WgefBsiTM4R4Pb7GLt9ENs). Но финальную комиссию нужно смотреть на экране перед оплатой.
+Да, несколько ботов принимают СБП или QR/СБП. В моем срезе СБП встречался у [StarsZakupBot](https://t.me/StarsZakupBot?start=ref_r_c0eb69b81a), [STARSEi](https://t.me/starseibot?start=r49820636), [stars_mint](https://t.me/stars_mint_bot?start=ref_49820636), [Starfall](https://t.me/starss?start=eyJyZWYiOiAxNzQzMTkzfQ), [BuyStarsOfficial](https://t.me/BuyStarsOfficial_bot?start=49820636) и [StarsBoost](https://t.me/kupit_zvezdyBot?start=w1WgefBsiTM4R4Pb7GLt9ENs). Но финальную комиссию нужно смотреть на экране перед оплатой.
 
 ### Fragment дешевле Telegram-ботов?
 
