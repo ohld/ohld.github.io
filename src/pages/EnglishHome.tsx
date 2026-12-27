@@ -37,7 +37,7 @@ export function EnglishHome() {
               article={article}
               imageLoading={index < 3 ? 'eager' : 'lazy'}
               lang="en"
-              showDescription={index === 0}
+              showDescription={false}
               key={article.path}
             />
           ))}

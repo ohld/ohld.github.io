@@ -34,6 +34,7 @@ body {
   -webkit-font-smoothing: antialiased;
   line-height: 1.47;
   overflow-x: hidden;
+  overflow-wrap: break-word;
 }
 
 #root {
@@ -82,7 +83,6 @@ button:focus-visible,
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  font-family: 'JetBrains Mono', monospace;
   font-size: 15px;
   font-weight: 500;
   color: var(--accent);
@@ -626,7 +626,7 @@ button:focus-visible,
   border-bottom: 0;
 }
 
-.article-body pre {
+pre {
   max-width: 100%;
   overflow-x: auto;
   white-space: pre;
