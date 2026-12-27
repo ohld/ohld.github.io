@@ -50,7 +50,7 @@ curl -fsSL https://t3.codes/install.sh | sh
 2. Включи русский: **Settings → General → Language**. Перевод местами кривой, в декабре пользователь насчитал в нём [517 замечаний, 36 из них серьёзные](https://github.com/pingdotgg/t3code/issues/50589).
 3. Проверь права. По умолчанию стоит [Full access](https://github.com/pingdotgg/t3code/blob/main/docs/user/permission-modes.md): агент правит файлы и запускает команды без вопросов. Хочешь подтверждать сам, выбери **Supervised** («Под контролем») в **Settings → Threads → New threads → Permissions**. Под полем ввода режим меняется только для одного треда.
 
-![Настройки T3 Code на русском: раздел «Основные», список языков, выбран «Русский»](/assets/articles/t3-code-chto-eto-ustanovka/russian-ui.webp)
+![Настройка «Язык» в T3 Code: список языков, выбран «Русский», интерфейс на русском](/assets/articles/t3-code-chto-eto-ustanovka/russian-ui.webp)
 
 ## Подключить телефон
 
