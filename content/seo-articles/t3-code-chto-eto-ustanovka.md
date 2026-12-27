@@ -22,7 +22,7 @@ coverAlt: Мем: мартышка с телефоном в горячем ис�
 
 - **Один агент, один компьютер.** Не ставь, хватит родного приложения.
 - **Несколько агентов.** Ставь. Все треды лежат в одном списке, и Claude может [сам отдавать задачи Codex](https://t.me/ohld_chat/67834). Старые разговоры Claude и Codex [импортируются](https://github.com/pingdotgg/t3code/blob/main/docs/user/welcome-page.md) при первом запуске.
-- **Хочешь работать с телефона.** Ставь. Участник моего чата держит T3 [на домашнем компьютере, который всегда включён](https://t.me/ohld_chat/66124), а на VPS у него запасная копия. Какой сервер взять, [разбирали тут](/ru/chat/q/agent-na-servere/).
+- **Хочешь работать с телефона.** Ставь. Участник моего чата держит T3 [на домашнем компьютере, который всегда включён](https://t.me/ohld_chat/66124), а на VPS у него запасная копия. Как ещё управлять агентом на сервере, [собрал тут](/ru/chat/q/agent-na-servere/).
 - **Нужен свой бот в Telegram.** Другой участник поставил T3 на VPS и попросил агента поднять рядом бота. Получился [«любимый аналог Hermes»](https://t.me/ohld_chat/66170).
 - **Нужны боты с ролями.** Это к Orca, вот [сравнение с отзывами](/ru/articles/orca-t3-code-bb-multica-sravnenie/).
 
@@ -36,8 +36,13 @@ coverAlt: Мем: мартышка с телефоном в горячем ис�
 | Windows | `winget install T3Tools.T3Code` |
 | Arch Linux | `yay -S t3code-bin` |
 | Debian, Ubuntu | `.deb` с [t3.codes/download](https://t3.codes/download) |
-| Сервер без экрана | `curl -fsSL https://t3.codes/install.sh \| sh` |
 | Просто посмотреть | `npx t3@latest` |
+
+На сервер без экрана, Linux или macOS:
+
+```bash
+curl -fsSL https://t3.codes/install.sh | sh
+```
 
 После запуска:
 
@@ -78,7 +83,7 @@ Theo, автор T3 Code, сам записал часовой ролик [«Eve
 
 ## Docker, баны, Россия, MCP
 
-- **Docker.** Официального образа нет. На сервер ставь командой из таблицы.
+- **Docker.** Официального образа нет. На сервер ставь командой выше.
 - **Баны.** Авторы пишут, что за T3 Code [не банят](https://github.com/pingdotgg/t3code/blob/main/docs/user/faq.md). В моём чате рассказывали про баны за Antigravity, но [в родном приложении Google банят тоже](https://t.me/ohld_chat/66030).
 - **Россия.** У самого T3 запретов по странам в документации нет. Но России нет в списках [Anthropic](https://www.anthropic.com/legal/supported-regions) и [OpenAI](https://developers.openai.com/api/docs/supported-countries), а их правила действуют и внутри T3.
 - **MCP.** Внешний Claude Code или Codex может [создавать треды в T3](https://github.com/pingdotgg/t3code/blob/main/docs/user/outside-agents.md). Адрес покажет `t3 mcp url`.
