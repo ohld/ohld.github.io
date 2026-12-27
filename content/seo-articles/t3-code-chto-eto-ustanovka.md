@@ -1,164 +1,84 @@
 ---
 title: T3 Code: что это, как скачать и подключить телефон
-description: T3 Code для Claude Code, Codex, OpenCode и Antigravity. Установка на компьютер, сервер и телефон, доступ через T3 Connect и что делать при сбоях.
-seoTitle: T3 Code: что это, скачать, Android и удалённый доступ
-seoDescription: Что такое T3 Code и кому он нужен. Команды установки для macOS, Windows и Linux, приложение для Android и APK, T3 Connect, Docker, MCP и сбои.
+description: Кому T3 Code полезен, а кому хватит родного приложения. Команды установки, русский интерфейс, телефон с уведомлениями и что в нём бесит.
+seoTitle: T3 Code: что это, скачать, русский язык и телефон
+seoDescription: T3 Code собирает Claude Code, Codex и OpenCode в одном окне. Когда он нужен, команды установки, русский интерфейс, Android и iOS, отзывы и минусы.
 publishedAt: 2026-12-26
 updatedAt: 2026-12-26
-readingTime: 6 мин
+readingTime: 3 мин
 lang: ru
 slug: t3-code-chto-eto-ustanovka
 tags: AI Agents, Claude Code, Codex, T3 Code, MCP
 primaryKeyword: t3 code
-secondaryKeywords: t3 code что это; t3 code скачать; t3 code android; t3 code apk; t3 code docker; t3 code relay; t3 code в россии; t3 code opencode; t3 code antigravity; t3 code mcp
+secondaryKeywords: t3 code что это; t3 code скачать; t3 code на русском; t3 code android; t3 code apk; t3 code docker; t3 code отзывы; t3 code vs codex app; t3 code opencode; t3 code mcp
 searchIntent: Инструкция
 coverImage: /assets/articles/t3-code-chto-eto-ustanovka/cover.webp
 coverAlt: Мем: мартышка с телефоном в горячем источнике. «Одобрил агенту прямо из бани. А что одобрил, не прочитал»
 ---
 
-[T3 Code](https://t3.codes/) собирает Claude Code, Codex, OpenCode и других агентов в одном окне и даёт пульт к ним с телефона. Это бесплатная программа с открытым кодом для твоего компьютера или сервера. Она нужна тем, у кого уже есть подписка или API-ключ и кто ведёт несколько задач сразу или хочет отвечать агентам вдали от компьютера.
+[T3 Code](https://t3.codes/) собирает Claude Code, Codex, OpenCode и других агентов в одном окне, а задачи им можно кидать с телефона. Он бесплатный, с открытым кодом. Агенты работают на твоём компьютере или сервере и на твоих подписках.
 
-Проверено 26 декабря 2026 года по [репозиторию](https://github.com/pingdotgg/t3code) и документации, стабильная версия 0.1.18. Проект меняется быстро: есть ещё ночные сборки.
+## Когда ставить
 
-## Кому подойдёт
+- **Один агент, один компьютер.** Не ставь, хватит родного приложения.
+- **Несколько агентов.** Ставь. Все треды лежат в одном списке, и Claude может [сам отдавать задачи Codex](https://t.me/ohld_chat/67834). Старые разговоры Claude и Codex [импортируются](https://github.com/pingdotgg/t3code/blob/main/docs/user/welcome-page.md) при первом запуске.
+- **Хочешь работать с телефона.** Ставь. Участник моего чата держит T3 [на домашнем компьютере, который всегда включён](https://t.me/ohld_chat/66124), а на VPS у него запасная копия. Какой сервер взять, [разбирали тут](/ru/chat/q/agent-na-servere/).
+- **Нужен свой бот в Telegram.** Другой участник поставил T3 на VPS и попросил агента поднять рядом бота. Получился [«любимый аналог Hermes»](https://t.me/ohld_chat/66170).
+- **Нужны боты с ролями.** Это к Orca, вот [сравнение с отзывами](/ru/articles/orca-t3-code-bb-multica-sravnenie/).
 
-**Подойдёт,** если ты:
+Я тоже перешёл на T3 Code, и мне [перестало хватать подписки Claude за $100](https://t.me/ohld_chat/67832). Сам T3, [по словам авторов](https://github.com/pingdotgg/t3code/blob/main/docs/user/faq.md), лишнего не тратит. Расход по всем агентам видно в разделе **Usage**.
 
-- пользуешься двумя и более агентами и устал переключаться между окнами;
-- держишь агентов на сервере или домашнем компьютере и отвечаешь им с телефона;
-- хочешь, чтобы задачи шли параллельно, каждая в своём git worktree (отдельной копии репозитория).
+## Скачать и запустить
 
-**Не подойдёт,** если:
-
-- у тебя нет ни подписки, ни API-ключа: своих моделей и токенов у T3 Code нет;
-- нужны локальные модели: их [не поддерживают](https://github.com/pingdotgg/t3code/blob/main/docs/user/faq.md);
-- одного агента и его родного приложения тебе уже хватает.
-
-## Что поддерживает
-
-По [README](https://github.com/pingdotgg/t3code): Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, GitHub Copilot и любой агент с протоколом ACP.
-
-- **OpenCode:** нужна версия [1.14.19 и новее или 2.0.18 и новее](https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-opencode.md), ветка 1.x поддерживается ограниченно.
-- **Antigravity:** T3 Code запускает [официального агента Google](https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-antigravity.md), ставит CLI и открывает вход через Google.
-
-## Как скачать и установить
-
-Сначала поставь T3 Code на ту машину, где будут работать агенты. Готовые установщики лежат на [t3.codes/download](https://t3.codes/download).
-
-| Система | Команда |
+| Куда | Как |
 | --- | --- |
 | macOS | `brew install --cask t3-code` |
 | Windows | `winget install T3Tools.T3Code` |
 | Arch Linux | `yay -S t3code-bin` |
-| Debian, Ubuntu | `.deb` из [релизов](https://github.com/pingdotgg/t3code/releases), затем `sudo apt install ./T3-Code-*.deb` |
+| Debian, Ubuntu | `.deb` с [t3.codes/download](https://t3.codes/download) |
+| Сервер без экрана | `curl -fsSL https://t3.codes/install.sh \| sh` |
+| Просто посмотреть | `npx t3@latest` |
 
-На сервере без экрана поставь консольную версию. На macOS и Linux:
+После запуска:
 
-```bash
-curl -fsSL https://t3.codes/install.sh | sh
-```
+1. На первом экране нажми **Set up** у своего агента. T3 поставит его и откроет вход.
+2. Включи русский: **Settings → General → Language**. Перевод местами кривой, в декабре пользователь насчитал в нём [517 ошибок](https://github.com/pingdotgg/t3code/issues/50589).
+3. Проверь права. По умолчанию стоит [Full access](https://github.com/pingdotgg/t3code/blob/main/docs/user/permission-modes.md): агент правит файлы и запускает команды без вопросов. Хочешь подтверждать сам, выбери под полем ввода **Supervised**, по-русски «Под контролем».
 
-На Windows в PowerShell:
+![Настройки T3 Code на русском: раздел «Основные», список языков, выбран «Русский»](/assets/articles/t3-code-chto-eto-ustanovka/russian-ui.webp)
 
-```powershell
-irm https://t3.codes/install.ps1 | iex
-```
+## Подключить телефон
 
-Попробовать без установки можно через `npx t3@latest` (нужен Node.js). Для Mac на Intel отдельного консольного `t3` нет, бери [приложение](https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md).
+1. Поставь приложение из [Google Play](https://play.google.com/store/apps/details?id=com.t3tools.t3code) или [App Store](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824). APK бери только из [релизов на GitHub](https://github.com/pingdotgg/t3code/releases?q=android-beta-), это бета.
+2. В приложении на компьютере открой **Settings → Sharing & access**, войди и включи **T3 Connect**. На сервере вместо этого выполни `t3 up` и открой ссылку.
+3. На телефоне войди в тот же аккаунт, машина появится сама. Три машины бесплатно.
+4. Включи [уведомления](https://github.com/pingdotgg/t3code/blob/main/docs/user/mobile-notifications.md): **Publish agent activity** на компьютере и **Device Notifications** на телефоне. Агент позовёт, когда закончит или упрётся в вопрос.
 
-**Docker.** Официального образа и инструкции для запуска T3 Code в Docker нет: в репозитории есть только devcontainer для разработки самой программы.
+Если закрыть окно T3 на компьютере, агенты остановятся. На Windows и Linux это лечит **Settings → Labs → Keep running in tray**, на сервере `t3 up` сразу ставит фоновую службу.
 
-## Первый запуск со своей подпиской
+Можно и без аккаунта: `t3 up --lan` и `t3 pair` в домашней сети или Tailscale. Но уведомлений тогда не будет.
 
-1. Запусти приложение или команду `t3`.
-2. На экране приветствия или в **Settings → Providers** нажми **Set up** рядом с Claude или Codex: программа поставит CLI, если его нет, и откроет вход. Вручную это `claude auth login` и `codex login`.
-3. Для OpenCode поставь его сам и выполни `opencode auth login`.
-4. Добавь папку проекта и начни тред.
+## Что бесит
 
-До первой задачи проверь две настройки. Новые треды по умолчанию получают [Full access](https://github.com/pingdotgg/t3code/blob/main/docs/user/permission-modes.md): агент правит файлы и запускает команды без вопросов. Если это не нужно, выбери **Supervised**. И ещё программа отправляет [статистику использования](https://github.com/pingdotgg/t3code/blob/main/docs/user/telemetry.md) без промптов и кода: её отключают в **Settings → General → Privacy & telemetry** или переменной `T3CODE_TELEMETRY_ENABLED=false`.
+Theo, автор T3 Code, сам записал часовой ролик [«Everything I Hate About T3 Code»](https://youtu.be/8m89zd891xo). Главное из него:
 
-Авторы пишут в FAQ, что за T3 Code не банят: программа укладывается в правила Claude Code, Codex и Antigravity. Это их оценка, а решают Anthropic, OpenAI и Google. Автоматического переключения аккаунтов по лимиту там [намеренно нет](https://github.com/pingdotgg/t3code/blob/main/docs/user/faq.md), но рабочий и личный аккаунт можно добавить и переключать руками.
+- [своего облака нет](https://youtu.be/8m89zd891xo?t=2540): агенты живут, пока включена твоя машина;
+- [настройки не переезжают](https://youtu.be/8m89zd891xo?t=1310) между машинами;
+- [группы тредов сырые](https://youtu.be/8m89zd891xo?t=569);
+- [диктовка слабая](https://youtu.be/8m89zd891xo?t=221).
 
-## Телефон: Android, APK и iOS
+С русским диктовка ещё хуже: модель по умолчанию понимает только английский. Русские модели, GigaAM и Whisper, качаются в **Settings → Voice → Advanced → Models**. На iPhone русская речь [может записаться английскими словами](https://github.com/pingdotgg/t3code/issues/66437).
 
-Приложение берут в [Google Play](https://play.google.com/store/apps/details?id=com.t3tools.t3code) или [App Store](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824) (нужна iOS 18 или новее). APK для Android лежат в [релизах android-beta](https://github.com/pingdotgg/t3code/releases?q=android-beta-): это необязательные бета-сборки, в них возможны баги.
+## Если не работает
 
-Телефон работает пультом. Агенты крутятся на компьютере или сервере, и он должен быть включён.
+- **Агента нет в списке.** Войди в него на той машине, где стоит T3, или укажи путь к нему в поле **Command**.
+- **Телефон не видит сервер.** Выполни `t3 connect status`. Нужен исходящий порт 7844, его часто режет рабочий VPN.
+- **OpenCode спрашивает разрешение на всё.** Режим **Auto** у него [работает как Supervised](https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-opencode.md).
+- **После обновления стало хуже.** Откатись: `t3 update <версия> --allow-downgrade`. Не выйдет, если новая версия уже изменила базу.
 
-Как подключить телефон к своему компьютеру:
+## Docker, баны, Россия, MCP
 
-1. На компьютере открой в T3 Code **Settings → Sharing & access**, войди в аккаунт и включи **T3 Connect**.
-2. На телефоне войди в тот же аккаунт. Компьютер появится в списке сам.
-3. Не закрывай окно программы: вместе с ним остановится сервер. На Windows и Linux это меняет **Settings → Labs → Keep running in tray**.
-
-## Сервер и удалённый доступ: T3 Connect, relay, Tailscale
-
-На сервере достаточно одной команды:
-
-```bash
-t3 up
-```
-
-Она настраивает доступ с других устройств. Открой выданную ссылку, войди и на телефоне зайди в тот же аккаунт T3 Connect.
-
-[T3 Connect](https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md) не требует проброса портов на роутере. Трафик идёт через туннель Cloudflare, а relay самого T3 только связывает устройства и [не пропускает через себя твои сессии](https://github.com/pingdotgg/t3code/blob/main/docs/user/faq.md). Бесплатно можно подключить до 3 машин с агентами, телефоны и браузеры не считаются.
-
-Без T3 Connect телефон подключают через `t3 up --lan` и `t3 pair` в локальной сети или Tailscale. С компьютера можно зайти и по SSH из настроек десктопного приложения. Веб-версия [app.t3.codes](https://app.t3.codes) работает только по HTTPS.
-
-Ещё на сервере пригодятся:
-
-- **Фоновый сервис:** его ставит сама `t3 up`, агенты продолжат работать после выхода из SSH. Проверить: `t3 service status`, поставить заново: `t3 service install`.
-- **Задачи по расписанию:** **Settings → Scheduled tasks**, в том числе [запуск по вебхуку](https://github.com/pingdotgg/t3code/blob/main/docs/user/project-settings.md).
-
-Где держать агентов и чем ставить им задачи с телефона, участники моего чата разбирали в [отдельном ответе](/ru/chat/q/agent-na-servere/).
-
-## MCP и субагенты
-
-Агент внутри T3 Code может [поручить часть работы другому агенту](https://github.com/pingdotgg/t3code/blob/main/docs/user/subagents.md): например, Claude отдаёт ревью Codex в отдельном worktree. Напиши в задаче `@` и часть названия модели.
-
-Обратная связка тоже есть: внешний Claude Code или Codex [подключается к T3 Code по MCP](https://github.com/pingdotgg/t3code/blob/main/docs/user/outside-agents.md) и создаёт там треды.
-
-```bash
-claude mcp add --transport http t3 https://<адрес-машины>/mcp
-claude mcp login t3
-```
-
-Полный адрес вместе с `/mcp` покажет `t3 mcp url`. Для входа нужен `https://` или `localhost`.
-
-## Что ломается и как чинить
-
-- **Агент не виден в списке.** Чаще всего CLI не установлен на сервере, не выполнен вход или он не попал в `PATH`. Войди прямо на сервере или укажи путь в поле **Command**.
-- **Телефон не видит сервер.** Проверь, что машина не спит, и выполни `t3 connect status`. Туннелю нужен исходящий порт 7844 по TCP и UDP: его могут резать рабочий VPN или Tailscale exit node. Если порт открыт, перезапусти сервер: `t3 service restart`.
-- **Лимит Claude тает слишком быстро.** Это исправили в версии 0.1.7, обнови T3 Code на машине с агентами.
-- **OpenCode спрашивает разрешение на всё.** Режим Auto для него работает как Supervised, а на игнорирование правил есть [открытый issue](https://github.com/pingdotgg/t3code/issues/11458).
-- **Не работает встроенный браузер на Linux.** Один раз выполни `sudo t3 browser setup`.
-- **Что-то сломалось после обновления.** Зафиксировать версию можно командой `t3 update <версия> --allow-downgrade`. Откат не сработает, если новая версия уже изменила базу данных.
-
-## T3 Code в России
-
-В документации T3 Code ограничений по странам нет. Ограничения есть у моделей: России нет в списках поддерживаемых стран [Anthropic](https://www.anthropic.com/legal/supported-regions) и [OpenAI](https://developers.openai.com/api/docs/supported-countries). T3 Code запускает твои Claude Code и Codex, поэтому правила этих компаний действуют и внутри него.
-
-## T3 Code или Orca
-
-- T3 Code берут за простой интерфейс над несколькими агентами. Один участник чата описал это так: [один UI на всё](https://t.me/ohld_chat/58130).
-- Orca берут за оркестрацию и ботов с ролями. Параллельные worktree и задачи по расписанию есть в обеих.
-
-Отзывы, жалобы и выбор под задачу я собрал в [сравнении Orca, T3 Code и bb](/ru/articles/orca-t3-code-bb-multica-sravnenie/). Про саму Orca есть [ответ из чата](/ru/chat/q/orca-agent-ide/). Если нужен личный ассистент в Telegram, а не пульт для кода, посмотри [установку Hermes Agent на VPS](/ru/articles/hermes-agent-vps-telegram-ustanovka/).
-
-## FAQ
-
-### T3 Code платный?
-
-Нет, программа бесплатная, код под лицензией MIT. Платишь за подписку или API своего агента. Платный T3 Chat поднимает лимит T3 Connect с 3 машин до 10 или 100.
-
-### Где скачать T3 Code?
-
-На [t3.codes/download](https://t3.codes/download), в релизах на GitHub или через пакетный менеджер из таблицы выше.
-
-### Можно без подписки, по API-ключу?
-
-Да. Добавь ещё один провайдер со своими переменными окружения, например [OpenRouter для Claude](https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-claude.md).
-
-### Мой код уходит на серверы T3?
-
-Код и промпты идут с твоей машины напрямую провайдеру модели, так сказано в [FAQ](https://github.com/pingdotgg/t3code/blob/main/docs/user/faq.md).
+- **Docker.** Официального образа нет. На сервер ставь командой из таблицы.
+- **Баны.** Авторы пишут, что за T3 Code [не банят](https://github.com/pingdotgg/t3code/blob/main/docs/user/faq.md). В моём чате рассказывали про баны за Antigravity, но [в родном приложении Google банят тоже](https://t.me/ohld_chat/66030).
+- **Россия.** У самого T3 запретов по странам в документации нет. Но России нет в списках [Anthropic](https://www.anthropic.com/legal/supported-regions) и [OpenAI](https://developers.openai.com/api/docs/supported-countries), а их правила действуют и внутри T3.
+- **MCP.** Внешний Claude Code или Codex может [создавать треды в T3](https://github.com/pingdotgg/t3code/blob/main/docs/user/outside-agents.md). Адрес покажет `t3 mcp url`.
