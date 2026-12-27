@@ -205,7 +205,7 @@
     "cluster_id": "dokku_en",
     "language": "en",
     "page_type": "article",
-    "variant": "4_links_from_existing_words_no_text_change",
+    "variant": "3_links_from_existing_words_no_text_change",
     "started_at": "2026-12-27",
     "hypothesis": "Links inside the text of sibling articles lift a page that had none. Judge on 2027-02-21, not at 28 days (Google recrawls these pages every 1-2 months): average position and impressions against pages left alone: /measure-texts-simularity/, /how-to-watch-telegram-stories-from-python/, /how-to-parse-any-website/, /kaggle-tricks-from-grandmaster-hft-quant/, /decentralized-ai-compute-cocoon-bittensor-gonka/, /usdt-popularity-across-different-blockchains/. Count only pages Google crawled after the start.",
     "baseline_28d": {
