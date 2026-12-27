@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs'
 import { checkArticleTemplates } from './article-template-smoke.mjs'
+import { checkDesign } from './design-smoke.mjs'
 
 const baseUrl = (process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4174').replace(/\/+$/, '')
 const siteUrl = (process.env.SITE_URL || 'https://okhlopkov.com').replace(/\/+$/, '')
@@ -346,9 +347,9 @@ async function main() {
     await page.close()
   }
 
+  let failed = !(await checkDesign(browser, baseUrl))
   await browser.close()
 
-  let failed = false
   for (const result of results) {
     const issues = []
     const expected = result.expectedCanonical || expectedCanonical(result.route)
