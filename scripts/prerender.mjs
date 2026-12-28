@@ -1590,11 +1590,12 @@ function chatPageMarkdown(page) {
   const html = fs.readFileSync(path.join(dist, page.path, 'index.html'), 'utf8')
   const h1 = html.match(/<h1>([\s\S]*?)<\/h1>/)[1].replace(/<br>/g, ' ')
   const description = html.match(/<meta name="description" content="([^"]*)">/)[1]
-  const tabs = Object.fromEntries([...html.matchAll(/<button role="tab" id="([^"]+)"[^>]*>([^<]+)<\/button>/g)].map(([, id, label]) => [id, label]))
+  const tabs = Object.fromEntries([...html.matchAll(/<button role="tab" id="([^"]+)"[^>]*>(?:<svg[\s\S]*?<\/svg>)?([^<]+)<\/button>/g)].map(([, id, label]) => [id, label]))
   const body = html.match(/<(article|main)>([\s\S]*?)<\/\1>/)[2]
     .replace(/<h1>[\s\S]*?<\/h1>/, '')
     .replace(/<textarea\b[^>]*>([\s\S]*?)<\/textarea>/g, '<pre>$1</pre>')
     .replace(/<(button|script)\b[\s\S]*?<\/\1>/g, '')
+    .replace(/<div class="phone">[\s\S]*?<\/div>/, '')
     .replace(/<div class="tp" role="tabpanel"[^>]*aria-labelledby="([^"]+)"[^>]*>/g, (_m, id) => `<h3>${tabs[id]}</h3><div>`)
     .replace(/href="([^"]*)"/g, (_m, href) => `href="${new URL(href, `${SITE_URL}${page.path}`).href}"`) // the twin sits one level up
     .replace(/(\S)<time/g, '$1 <time')
