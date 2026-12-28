@@ -12,10 +12,14 @@
       "data": {
         "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
         "name": "com.okhlopkov/community",
-        "title": "OHLD: AI practitioner community search",
-        "description": "Search Russian-speaking AI Telegram chats: real experience with Claude Code, Codex, Cursor, MCP.",
+        "title": "Telegram AI Search (OHLD)",
+        "description": "Search 100+ Telegram AI channels and chats: what people say about Claude Code, Codex, Cursor, MCP.",
         "version": "2.0.0",
         "websiteUrl": "https://okhlopkov.com/mcp/",
+        "repository": {
+          "url": "https://github.com/ohld/telegram-ai-search-mcp",
+          "source": "github"
+        },
         "remotes": [
           {
             "type": "streamable-http",
