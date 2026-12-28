@@ -65,14 +65,15 @@ function size(){
  cell=Math.max(3,Math.floor(Math.min(W*.6/19,H*.2/5)));wallH=STRIP?Math.round(H*.12):AGENT?Math.round(H*.1):Math.round(cell*5+Math.max(26,H*.1));
  if(AGENT)N=Math.round(W*H/52);if(STRIP)N=Math.max(200,Math.round(W*H/38));layout();draw();placeMark();
 }
-// a bubble must not cover the robot: its speaker sits well to the side or well above
-const clear=q=>Math.abs(q.x-gap.x)*PX>330||(q.y*PX>110&&q.y<gap.y-gap.s*2.6);
+// a bubble must not cover the robot or its own label: the speaker sits well to the side or well above
+const clear=q=>{const tip=(q.y-q.s*.8)*PX-4;return Math.abs(q.x-gap.x)*PX>330||(tip>64&&tip<you.offsetTop-36)};
 let bubbles=[],held=0,qi=0,side=0;
 function drop(b){b.remove();b.p.bob=0;bubbles=bubbles.filter(x=>x!==b)}
 function say(p,hold){
  if(!QS.length)return;if(hold)bubbles.slice().forEach(drop);else if(bubbles.length>1)drop(bubbles[0]);p.bob=Math.max(1,p.s*.18);
  const q=QS[p.q??(p.q=qi++%QS.length)];
- const b=document.createElement('a');b.p=p;bubbles.push(b);b.className='say';b.href=q[1];b.dataset.goal='question_open';b.dataset.slug=q[1].split('/').filter(Boolean).pop();b.innerHTML='<span></span><i aria-hidden="true">↗</i>';b.firstChild.textContent=q[0];
+ const b=document.createElement(q[1]?'a':'div');b.p=p;bubbles.push(b);b.className='say';b.innerHTML='<span></span>';
+ if(q[1]){b.href=q[1];b.dataset.goal='question_open';b.dataset.slug=q[1].split('/').filter(Boolean).pop();b.insertAdjacentHTML('beforeend','<i aria-hidden="true">↗</i>')}b.firstChild.textContent=q[0];
  photo.appendChild(b);
  const bw=b.offsetWidth,bh=b.offsetHeight,hx=p.x*PX,hy=(p.y-p.s*.8)*PX-10;
  b.style.left=Math.min(photo.clientWidth-bw-8,Math.max(8,hx-bw/2))+'px';
@@ -82,7 +83,7 @@ function say(p,hold){
  setTimeout(()=>{if(bubbles.includes(b)){drop(b);if(still)draw()}},hold?7000:4200);if(still)draw();
 }
 photo.addEventListener('pointerdown',e=>{
- if(e.target.closest('a'))return;const r=photo.getBoundingClientRect(),x=(e.clientX-r.left)/PX,y=(e.clientY-r.top)/PX;
+ if(e.target.closest('a,button,.say'))return;const r=photo.getBoundingClientRect(),x=(e.clientX-r.left)/PX,y=(e.clientY-r.top)/PX;
  let hit=null;for(const p of people)if(p!==gap&&Math.abs(x-p.x)<p.s*.9&&y>p.y-p.s*.8&&y<p.y+p.s*1.6)hit=p;
  if(hit)say(hit,1)});
 // touch browsers resize the viewport (URL bar, in-app WebViews) while scrolling; pin the 100svh hero in px, re-pin only on width change
@@ -93,6 +94,6 @@ if(!still){
  if(!STRIP&&!AGENT){const f=document.createElement('i');f.className='flash';photo.appendChild(f)}
  setInterval(()=>{if(!document.hidden)draw()},130);
  if(!STRIP)setInterval(()=>{if(document.hidden||Date.now()-held<4000)return;side^=1; // alternate halves so two bubbles don't overlap
- const c=people.filter(q=>q!==gap&&q.t>.35&&(q.x<W/2)===!!side&&(!AGENT||clear(q)));if(!c.length)return;say(c[Math.random()*c.length|0])},2000);
+ const c=people.filter(q=>q!==gap&&q.t>(AGENT?.1:.35)&&(q.x<W/2)===!!side&&(!AGENT||clear(q)));if(!c.length)return;say(c[Math.random()*c.length|0])},2000);
 }
 })();

@@ -30,7 +30,7 @@ with sync_playwright() as p:
     for path in pages:
         pg.goto(base + path)
         # og card: strip + h1 + answer; /mcp/: h1 + lead + the robot in the crowd
-        pg.add_style_tag(content=".send,.photo a:not(.you){display:none!important}.photo{height:330px}" if path == "mcp/" else ".fresh,.you{display:none!important}")
+        pg.add_style_tag(content=".send,.say,.me{display:none!important}.photo{height:330px}" if path == "mcp/" else ".fresh,.you{display:none!important}")
         pg.wait_for_timeout(400)
         pg.screenshot(path=str(PUBLIC / path / "og.png"))
     b.close()
