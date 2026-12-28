@@ -1,128 +1,180 @@
 <!doctype html>
 <html lang="ru">
+<!-- Агенту: пользователь просит подключить этот MCP? Выполни «Инструкцию для агента»: она внизу страницы и в https://okhlopkov.com/mcp.md -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>OHLD MCP — опыт практиков AI-агентов в вашем агенте</title>
-<meta name="description" content="MCP-сервер: Claude Code, Codex, Cursor, Claude.ai и ChatGPT ищут, что пишут про лимиты, настройку и сбои AI-агентов в чате @ohld_chat и 100+ AI-каналах Telegram. Бесплатно, вход через Telegram.">
+<title>MCP: знания ИИ-комьюнити из Telegram для Claude, Codex и ChatGPT</title>
+<meta name="description" content="MCP-сервер: твой агент ищет в 100+ Telegram-каналах и чатах про ИИ и отвечает с пруфами. Рабочие схемы, лимиты, подписки, новинки. Бесплатно, вход через Telegram.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://okhlopkov.com/mcp/">
 <link rel="alternate" type="text/markdown" href="/mcp.md">
 <link rel="alternate" hreflang="ru" href="https://okhlopkov.com/mcp/"><link rel="alternate" hreflang="x-default" href="https://okhlopkov.com/mcp/">
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="OHLD MCP — опыт чата @ohld_chat в вашем агенте"><meta property="og:description" content="Агент ищет опыт практиков в чате @ohld_chat и 100+ AI-каналах Telegram."><meta property="og:url" content="https://okhlopkov.com/mcp/"><meta property="og:image" content="https://okhlopkov.com/mcp/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Дай агенту знания ИИ-комьюнити"><meta property="og:description" content="100+ каналов и чатов Telegram: рабочие схемы, лимиты, новинки. Агент ищет сам и отвечает с пруфами. Бесплатно."><meta property="og:url" content="https://okhlopkov.com/mcp/"><meta property="og:image" content="https://okhlopkov.com/mcp/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#02060f">
 <style>
-:root{--k:#02060f;--d:#0a2350;--m:#1d57b8;--l:#58a8f5;--w:#d9f1ff;--ink:#e6f3ff;--ice:#9fdcff;--dim:#8ea6bf;--line:rgba(170,215,255,.16);--red:#ff1f2d;--r:14px;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif}
+:root{--k:#02060f;--d:#0a2350;--m:#1d57b8;--w:#d9f1ff;--ink:#e6f3ff;--ice:#9fdcff;--soft:#c8d9ea;--dim:#8ea6bf;--red:#ff1f2d;--r:14px;--fill:#0c1420;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}html{background:var(--k);color-scheme:dark;-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;color:var(--ink);font:17px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--ice);text-underline-offset:4px;text-decoration-color:var(--m)}::selection{background:var(--ice);color:var(--k)}
-:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
-.photo{position:relative;overflow:hidden;height:132px;border-bottom:1px solid var(--d);touch-action:manipulation;cursor:crosshair}
+:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
+.wrap{width:100%;max-width:1040px;margin-inline:auto;padding-inline:24px}
+.hero{display:flex;flex-direction:column;min-height:100svh}
+.nb{white-space:nowrap}
+h1{margin:32px 0 16px;font:700 40px/1.04 var(--sans);letter-spacing:-.035em;color:#f4faff;text-wrap:balance}
+.lead{margin:0;color:var(--soft);font-size:19px;text-wrap:pretty}
+h2{margin:0 0 16px;font:650 26px/1.2 var(--sans);letter-spacing:-.02em}
+section{padding-top:64px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:var(--r);font:600 17px/1.2 var(--sans);color:#03101f;background:var(--w);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#fff}.btn:active{transform:translateY(1px)}
+.ghost{display:flex;align-items:center;justify-content:center;min-height:48px;font-weight:600}
+.phone{display:none}
+.send{margin-top:32px}.send .field pre{font:600 19px/1.4 var(--sans)}.send p{margin:8px 0 0;color:var(--soft)}h3{margin:0 0 8px;font:600 17px/1.4 var(--sans)}
+.vs{display:grid;gap:8px;margin-bottom:8px}.vs .on{background:var(--m);color:#fff}.vs .on a{color:#fff;text-decoration-color:var(--ice)}
+.txt{max-width:760px;margin:0 0 16px;color:var(--soft)}ul.txt{padding-left:20px}ul.txt li+li{margin-top:8px}
+details{max-width:760px}summary{padding-block:8px;color:var(--ice);cursor:pointer}details p,details pre{margin:0 0 16px}details pre{padding:16px;border-radius:var(--r);background:var(--fill);font:15px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:8px}
+[role=tab]{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:0;border-radius:var(--r);background:var(--fill);color:var(--soft);font:600 16px/1 var(--sans);cursor:pointer}
+[role=tab] svg{width:20px;height:20px;flex:none}
+[role=tab]:hover{color:#fff}[role=tab][aria-selected=true]{background:var(--m);color:#fff}
+.tp{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:8px;margin-top:16px;min-height:112px;align-content:start}
+.tp p{margin:0;font-size:16px;color:var(--soft)}
+.field{display:flex;align-items:center;gap:16px;width:100%;padding:8px 8px 8px 16px;border-radius:var(--r);background:var(--fill)}
+.field pre{flex:1;min-width:0;margin:0;font:15px/1.5 var(--mono);color:var(--w);white-space:pre-wrap;overflow-wrap:anywhere}
+.cp{flex:none;width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:var(--ice);cursor:pointer}.cp:hover{color:#fff}
+code{font:.9em var(--mono);color:var(--w);overflow-wrap:anywhere}
+.photo{position:relative;flex:1;min-height:300px;margin-top:24px;overflow:hidden;touch-action:manipulation}
 .photo canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}
-.photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(2,6,15,.26) 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 50% 60%,transparent 55%,rgba(2,6,15,.7))}
-.osd{position:absolute;z-index:2;left:16px;top:calc(12px + env(safe-area-inset-top));font:600 14px/1.2 var(--sans);color:var(--ink);text-decoration:none;text-shadow:1px 0 0 rgba(255,40,120,.55),-1px 0 0 rgba(60,220,255,.55)}
-.you{position:absolute;z-index:3;left:0;top:0;display:block}.you svg{position:absolute;width:10px;height:10px;overflow:visible}
-.ring{fill:none;stroke:var(--red);stroke-linecap:round}.arrow{display:none}
-.say{position:absolute;z-index:4;max-width:min(270px,calc(100% - 16px));background:var(--w);color:var(--k);font:600 14px/1.3 var(--sans);padding:9px 11px 8px;border-radius:10px;text-decoration:none;box-shadow:3px 3px 0 var(--k)}
-.say::after{content:"";position:absolute;left:var(--tx,50%);top:100%;margin-left:-5px;border:6px solid transparent;border-top-color:var(--w);border-bottom:0}
+.you{position:absolute;z-index:3;display:block;padding:0;border:0;background:none;cursor:pointer}.you svg{position:absolute;width:10px;height:10px;overflow:visible}
+.ring{fill:none;stroke:var(--red);stroke-linecap:round}
+.say{position:absolute;z-index:4;max-width:min(300px,calc(100% - 16px));background:var(--w);color:var(--k);font:600 15px/1.3 var(--sans);padding:8px 12px;border-radius:10px;text-decoration:none}
+.say i{margin-left:4px;font-style:normal;color:var(--m)}
+.say::after{content:"";position:absolute;left:var(--tx,50%);top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--w);border-bottom:0}
+.btn.hit{outline:4px solid var(--red);outline-offset:4px}
 .say.dn::after{top:auto;bottom:100%;border-bottom-color:var(--w);border-top:0}
-.flash{position:absolute;inset:0;z-index:5;background:#fff;pointer-events:none;animation:fl .7s ease-out forwards}@keyframes fl{to{opacity:0}}
-main,footer{max-width:700px;margin:0 auto;padding:0 20px}
-h1{margin:30px 0 8px;font:700 34px/1.04 var(--sans);letter-spacing:-.035em;color:#f4faff;text-shadow:-1px 0 rgba(255,60,140,.3),1px 0 rgba(60,220,255,.35)}
-.lead{margin:0;color:#c8d9ea}
-h2{margin:40px 0 12px;font:650 22px/1.2 var(--sans);letter-spacing:-.02em}
-.field{display:flex;align-items:center;gap:4px;padding:2px 2px 2px 14px;border-radius:var(--r);background:rgba(150,200,255,.07)}
-.field code,.field pre{flex:1;min-width:0;margin:0;padding:0;background:none;font:14px/1.5 var(--mono);color:var(--w)}
-.field code{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.field pre{padding:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.cp{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:var(--ice);cursor:pointer}
-.cp:hover{color:var(--w);background:rgba(150,200,255,.1)}
-[role=tablist]{display:flex;flex-wrap:wrap;gap:0 16px}
-[role=tab]{flex:none;min-height:40px;padding:0;border:0;border-bottom:2px solid transparent;background:none;color:var(--dim);font:600 14px/1 var(--sans);cursor:pointer}
-[role=tab][aria-selected=true]{color:var(--w);border-bottom-color:var(--ice)}
-.tp{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}
-.tp p{margin:0;font-size:15px;color:#c8d9ea}
-code{font:.88em var(--mono);background:rgba(150,200,255,.1);padding:1px 5px;border-radius:5px}
-.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;margin-top:14px;padding:16px 26px;border:0;border-radius:var(--r);font:600 16px/1 var(--sans);color:#03101f;background:var(--w);cursor:pointer;text-decoration:none}
-.btn:active{transform:translateY(1px)}.btn.ghost{background:none;color:var(--ice);padding-inline:10px;text-decoration:underline;text-decoration-color:var(--m);text-underline-offset:5px}
-.note{margin:8px 0 0;font-size:14px;color:var(--dim)}
-.chat{display:grid;gap:10px}
-.q,.a{margin:0;padding:12px 14px;border-radius:var(--r);max-width:92%}
-.q{justify-self:end;background:var(--m);color:#fff;border-bottom-right-radius:4px}
-.a{background:rgba(150,200,255,.07);border-bottom-left-radius:4px;color:#dbe9f6}.a span{display:flex;flex-wrap:wrap;gap:0 14px;font-size:13px;color:var(--dim)}.a a{font:13px/1.9 var(--mono)}
-.tools{margin:14px 0 0;padding:0;list-style:none;font-size:15px;color:#c8d9ea}.tools li{padding:4px 0}
-.ctas{display:grid;gap:10px;margin-top:40px}.ctas .btn{margin:0}
-footer{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:56px;padding-bottom:40px;font-size:14px}
-[hidden]{display:none!important}.sr{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;border:0;padding:0}
-@media(min-width:760px){.field code{font-size:15px}.photo{height:168px}h1{font-size:50px;margin-top:44px}.lead{font-size:19px}.btn{width:auto}.ctas{grid-template-columns:auto auto;justify-content:start}}
-@media(prefers-reduced-motion:reduce){.flash{display:none}}
+.a{padding:16px;border-radius:var(--r);background:var(--fill)}.a p{margin:0}
+.tools{margin:0;padding:0;list-style:none}.tools a{display:block;padding-block:8px}
+.note{flex-basis:100%;margin:8px 0 0;font-size:15px;color:var(--dim)}
+footer{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:48px;padding-bottom:32px}footer a{display:flex;align-items:center;min-height:44px}
+[hidden]{display:none!important}
+.sr{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;border:0;padding:0}
+@media(min-width:760px){h1{font-size:68px;margin-top:48px}.lead{font-size:21px;max-width:760px}h2{font-size:32px}.vs{grid-template-columns:1fr 1fr}.tools{columns:2;column-gap:32px}.tools li{break-inside:avoid}}
+@media(max-width:759px){.wrap{padding-inline:20px}.field{flex-direction:column;align-items:stretch;padding:16px}.field:has(.cp){flex-direction:row;align-items:center;padding:8px 8px 8px 16px}.tp .btn{width:100%}[role=tablist]{display:grid;grid-template-columns:1fr 1fr}.hero{min-height:0}.photo{flex:none;height:320px}}
+@media(max-width:759px) and (pointer:coarse){.phone{display:flex;margin-top:8px}.photo{height:max(280px,calc(100svh - 520px))}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://okhlopkov.com/mcp/#app","name":"OHLD MCP","alternateName":"MCP-сервер чата @ohld_chat","url":"https://okhlopkov.com/mcp/","description":"Удалённый MCP-сервер: ИИ-агент ищет опыт практиков AI-агентов в Telegram-чате @ohld_chat и 100+ AI-каналах.","applicationCategory":"DeveloperApplication","applicationSubCategory":"MCP server","operatingSystem":"Any","browserRequirements":"MCP-клиент с поддержкой Streamable HTTP и OAuth","inLanguage":"ru","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["community_search — поиск опыта практиков со ссылками на сообщения","community_whats_new — что нового по вашим инструментам"],"author":{"@type":"Person","name":"Даниил Охлопков","alternateName":"Дэн Охлопков","url":"https://okhlopkov.com/about/","sameAs":["https://t.me/danokhlopkov"]}},{"@type":"WebPage","@id":"https://okhlopkov.com/mcp/","url":"https://okhlopkov.com/mcp/","name":"OHLD MCP — опыт чата @ohld_chat для вашего AI-агента","inLanguage":"ru","mainEntity":{"@id":"https://okhlopkov.com/mcp/#app"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://okhlopkov.com/mcp/#app","name":"OHLD MCP","alternateName":"MCP-сервер ИИ-комьюнити","url":"https://okhlopkov.com/mcp/","description":"Удалённый MCP-сервер: ИИ-агент ищет опыт практиков в 100+ Telegram-каналах и чатах про ИИ.","applicationCategory":"DeveloperApplication","applicationSubCategory":"MCP server","operatingSystem":"Any","browserRequirements":"MCP-клиент с поддержкой Streamable HTTP и OAuth","inLanguage":"ru","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["community_search — поиск опыта практиков со ссылками на сообщения","community_whats_new — что нового по твоим инструментам"],"author":{"@type":"Person","name":"Даниил Охлопков","alternateName":"Дэн Охлопков","url":"https://okhlopkov.com/about/","sameAs":["https://t.me/danokhlopkov"]}},{"@type":"WebPage","@id":"https://okhlopkov.com/mcp/","url":"https://okhlopkov.com/mcp/","name":"MCP: знания ИИ-комьюнити из Telegram для Claude, Codex и ChatGPT","inLanguage":"ru","mainEntity":{"@id":"https://okhlopkov.com/mcp/#app"}}]}</script>
 <!--analytics-->
 </head>
 <body data-slug="mcp">
-<header class="photo strip">
- <canvas role="img" aria-label="Фрагмент пиксельного общего фото чата @ohld_chat"></canvas>
- <a class="osd" href="/ru/chat/">OHLD чат</a>
- <a class="you" href="https://t.me/+31ks9Iv9HbpkNDQy" data-goal="chat_join" data-label="photo" aria-label="Пустое место — вступить в чат"><svg aria-hidden="true"><path class="ring"/><path class="arrow"/></svg></a>
-</header>
 <main>
- <h1>MCP чата @ohld_chat</h1>
- <p class="lead">Ваш агент ищет, что пишут про Claude Code, Codex, Cursor и MCP в чате @ohld_chat и 100+ AI-каналах Telegram. Бесплатно, вход через Telegram.</p>
- <p class="note">Обновлено <time class="upd" datetime="2026-12-08"></time></p>
-
- <div class="field" style="margin-top:28px"><code id="url">https://mcp.okhlopkov.com/mcp</code><button class="cp" type="button" data-copy="url" data-goal="mcp_command_copy" data-label="url" aria-label="Скопировать адрес"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div>
-
- <h2>Подключить</h2>
- <div role="tablist" aria-label="Клиент"><button role="tab" id="b-cc" aria-controls="p-cc" aria-selected="true" tabindex="0" type="button">Claude Code</button><button role="tab" id="b-cx" aria-controls="p-cx" aria-selected="false" tabindex="-1" type="button">Codex</button><button role="tab" id="b-cu" aria-controls="p-cu" aria-selected="false" tabindex="-1" type="button">Cursor</button><button role="tab" id="b-ca" aria-controls="p-ca" aria-selected="false" tabindex="-1" type="button">Claude</button><button role="tab" id="b-gp" aria-controls="p-gp" aria-selected="false" tabindex="-1" type="button">ChatGPT</button></div>
- <div class="tp" role="tabpanel" id="p-cc" aria-labelledby="b-cc"><div class="field"><pre id="t-cc">claude mcp add --transport http --scope user ohld https://mcp.okhlopkov.com/mcp</pre><button class="cp" type="button" data-copy="t-cc" data-goal="mcp_command_copy" data-label="claude-code" aria-label="Скопировать команду"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div><p>Потом <code>/mcp</code> → <code>ohld</code> → войти через Telegram.</p></div>
- <div class="tp" role="tabpanel" id="p-cx" aria-labelledby="b-cx" hidden><div class="field"><pre id="t-cx">codex mcp add ohld --url https://mcp.okhlopkov.com/mcp</pre><button class="cp" type="button" data-copy="t-cx" data-goal="mcp_command_copy" data-label="codex" aria-label="Скопировать команду"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div><p>Если браузер не открылся: <code>codex mcp login ohld</code>.</p></div>
- <div class="tp" role="tabpanel" id="p-cu" aria-labelledby="b-cu" hidden><div class="field"><pre id="t-cu">"ohld": { "url": "https://mcp.okhlopkov.com/mcp" }</pre><button class="cp" type="button" data-copy="t-cu" data-goal="mcp_command_copy" data-label="cursor" aria-label="Скопировать команду"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div><p>Добавь в <code>mcpServers</code> файла <code>~/.cursor/mcp.json</code>, затем войди в настройках MCP.</p></div>
- <div class="tp" role="tabpanel" id="p-ca" aria-labelledby="b-ca" hidden><p>Сайт и приложение: Customize → Connectors → Add custom connector. Имя <code>OHLD</code>, адрес выше. Add → войти. В чате: + → Connectors → OHLD.</p></div>
- <div class="tp" role="tabpanel" id="p-gp" aria-labelledby="b-gp" hidden><p><a href="https://chatgpt.com/plugins">Plugins</a> → + → Add custom MCP server. Имя <code>OHLD</code>, адрес выше, OAuth → Create as a plugin. В чате: <code>@OHLD</code>.</p></div>
- <button class="btn" type="button" data-copy="prompt" data-goal="mcp_prompt_copy">Скопировать промпт для агента</button>
- <p class="note">Вставь агенту — он подключит сервер сам.</p>
- <textarea id="prompt" class="sr" readonly tabindex="-1" aria-hidden="true">Подключи MCP-сервер ohld: поиск по опыту практиков AI-агентов в русскоязычном Telegram — чат @ohld_chat и 100+ AI-каналов. Адрес: https://mcp.okhlopkov.com/mcp
-Claude Code: claude mcp add --transport http --scope user ohld https://mcp.okhlopkov.com/mcp
-Codex: codex mcp add ohld --url https://mcp.okhlopkov.com/mcp
-Cursor: добавь в раздел mcpServers файла ~/.cursor/mcp.json запись "ohld": {"url": "https://mcp.okhlopkov.com/mcp"}, остальные записи не трогай.
-Claude.ai или ChatGPT: подскажи, как добавить этот адрес как свой коннектор.
-После подключения проверь его одним поиском, например «как растянуть лимиты Codex».</textarea>
-
- <h2>Пример</h2>
- <div class="chat">
-  <p class="q">Как растянуть недельный лимит Codex?</p>
-  <p class="a">С 26 ноября GPT-6.2 тратит лимит быстрее: Astra на 40%, Sol на 25% — OpenAI исправила ошибку биллинга. В чате советуют связку: Claude планирует, Sol с нужным effort исполняет. <span><a href="https://t.me/ohld_chat/65304">t.me/ohld_chat/65304</a> <time datetime="2026-11-26">26.11.2026</time></span> <span><a href="https://t.me/ohld_chat/65680">t.me/ohld_chat/65680</a> <time datetime="2026-11-29">29.11.2026</time></span></p>
+<div class="hero">
+ <div class="wrap">
+  <h1>Дай агенту знания <span class="nb">ИИ-комьюнити</span></h1>
+  <p class="lead">100+ каналов и чатов Telegram: рабочие схемы, лимиты, новинки. Агент ищет сам и отвечает с&nbsp;пруфами. Бесплатно.</p>
+  <div class="send">
+   <div class="field"><pre id="t-pr">Подключи мне MCP по инструкции okhlopkov.com/mcp</pre><button class="btn" type="button" data-copy="t-pr" data-goal="mcp_prompt_copy" data-label="prompt">Скопировать</button></div>
+   <p>Отправь это любому своему агенту (Claude Code, Codex, Antigravity и&nbsp;т.&nbsp;п.). Он всё настроит, тебе останется войти через Telegram. <a href="#connect">Подключить вручную</a></p>
+  </div>
+  <a class="ghost phone" href="https://t.me/share/url?url=https%3A%2F%2Fokhlopkov.com%2Fmcp%2F%3Futm_source%3Dphone&amp;text=%D0%9F%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B8%20%D0%BC%D0%BD%D0%B5%20MCP%20%D0%BF%D0%BE%20%D1%8D%D1%82%D0%BE%D0%B9%20%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B8" data-goal="mcp_phone_share">Отправить себе в Telegram</a>
  </div>
- <ul class="tools">
-  <li><code>community_search</code> — опыт практиков со ссылками</li>
-  <li><code>community_whats_new</code> — что нового по вашим инструментам</li>
-  <li><code>community_feedback</code> — агент сообщает, помог ли ответ; <a href="/privacy/">что сохраняется</a></li>
- </ul>
-
- <h2>Что уже спрашивали в чате</h2>
- <!--questions-->
-
- <div class="ctas"><a class="btn" href="https://t.me/+31ks9Iv9HbpkNDQy" data-goal="chat_join">Вступить в чат →</a><a class="btn ghost" href="https://t.me/+klIZiMe4w30zZTgy" data-goal="channel_subscribe">Подписаться на канал</a></div>
+ <div class="photo agent">
+  <canvas role="img" aria-label="Пиксельная толпа, среди людей сидит робот"></canvas>
+  <button class="you" type="button" data-goal="mcp_robot_click" aria-label="Подключить MCP"><svg aria-hidden="true"><path class="ring"/></svg></button>
+ </div>
+</div>
+<div class="wrap">
+ <section>
+  <h2>«Почему у Codex сбросились лимиты?»</h2>
+  <div class="vs">
+   <div class="a"><h3>Обычный поиск</h3><p>Причину не нашёл. Предположил исправление сбоя, ошибку учёта или запуск новой функции. Последний сброс, о котором он знает, был 2 декабря.</p></div>
+   <div class="a on"><h3>Знания ИИ-комьюнити</h3><p>OpenAI сбрасывает лимиты в честь праздников: <a href="https://t.me/ohld_chat/68691" target="_blank" rel="noopener" data-goal="proof_open">27&nbsp;декабря пообещали ещё один сброс на следующий день</a>. А 26&nbsp;декабря <a href="https://t.me/ohld_chat/68646" target="_blank" rel="noopener" data-goal="proof_open">писали</a>, что их может быть несколько дней подряд.</p></div>
+  </div>
+  <p class="note">Один вопрос, 28 декабря 2026.</p>
+ </section>
+ <section>
+  <h2>Чего нет в поиске</h2>
+  <p class="txt">Обычный поиск почти не видит сообщения чатов, а в выдаче много блогов, которые продают своё. В чатах люди пишут, что сработало у них:</p>
+  <ul class="txt">
+   <li>Claude ставит задачи, Codex выполняет, так лимит Claude тратится медленнее.</li>
+   <li>AGENTS.md сжали с 5193 до 157 байт.</li>
+   <li>Одному участнику подписки Claude за $200 хватило на 6 млрд токенов при удвоенных лимитах.</li>
+  </ul>
+ </section>
+ <section id="connect">
+  <h2>Подключить вручную</h2>
+  <div role="tablist" aria-label="Куда подключить"><button role="tab" id="b-cc" aria-controls="p-cc" aria-selected="true" tabindex="0" type="button"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path clip-rule="evenodd" d="M20.998 10.949H24v3.102h-3v3.028h-1.487V20H18v-2.921h-1.487V20H15v-2.921H9V20H7.488v-2.921H6V20H4.487v-2.921H3V14.05H0V10.95h3V5h17.998v5.949zM6 10.949h1.488V8.102H6v2.847zm10.51 0H18V8.102h-1.49v2.847z"></path></svg>Claude Code</button><button role="tab" id="b-cx" aria-controls="p-cx" aria-selected="false" tabindex="-1" type="button"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path clip-rule="evenodd" d="M8.086.457a6.105 6.105 0 013.046-.415c1.333.153 2.521.72 3.564 1.7a.117.117 0 00.107.029c1.408-.346 2.762-.224 4.061.366l.063.03.154.076c1.357.703 2.33 1.77 2.918 3.198.278.679.418 1.388.421 2.126a5.655 5.655 0 01-.18 1.631.167.167 0 00.04.155 5.982 5.982 0 011.578 2.891c.385 1.901-.01 3.615-1.183 5.14l-.182.22a6.063 6.063 0 01-2.934 1.851.162.162 0 00-.108.102c-.255.736-.511 1.364-.987 1.992-1.199 1.582-2.962 2.462-4.948 2.451-1.583-.008-2.986-.587-4.21-1.736a.145.145 0 00-.14-.032c-.518.167-1.04.191-1.604.185a5.924 5.924 0 01-2.595-.622 6.058 6.058 0 01-2.146-1.781c-.203-.269-.404-.522-.551-.821a7.74 7.74 0 01-.495-1.283 6.11 6.11 0 01-.017-3.064.166.166 0 00.008-.074.115.115 0 00-.037-.064 5.958 5.958 0 01-1.38-2.202 5.196 5.196 0 01-.333-1.589 6.915 6.915 0 01.188-2.132c.45-1.484 1.309-2.648 2.577-3.493.282-.188.55-.334.802-.438.286-.12.573-.22.861-.304a.129.129 0 00.087-.087A6.016 6.016 0 015.635 2.31C6.315 1.464 7.132.846 8.086.457zm-.804 7.85a.848.848 0 00-1.473.842l1.694 2.965-1.688 2.848a.849.849 0 001.46.864l1.94-3.272a.849.849 0 00.007-.854l-1.94-3.393zm5.446 6.24a.849.849 0 000 1.695h4.848a.849.849 0 000-1.696h-4.848z"></path></svg>Codex</button><button role="tab" id="b-ca" aria-controls="p-ca" aria-selected="false" tabindex="-1" type="button"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z"></path></svg>Claude</button><button role="tab" id="b-gp" aria-controls="p-gp" aria-selected="false" tabindex="-1" type="button"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg>ChatGPT</button><button role="tab" id="b-cu" aria-controls="p-cu" aria-selected="false" tabindex="-1" type="button"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M22.106 5.68L12.5.135a.998.998 0 00-.998 0L1.893 5.68a.84.84 0 00-.419.726v11.186c0 .3.16.577.42.727l9.607 5.547a.999.999 0 00.998 0l9.608-5.547a.84.84 0 00.42-.727V6.407a.84.84 0 00-.42-.726zm-.603 1.176L12.228 22.92c-.063.108-.228.064-.228-.061V12.34a.59.59 0 00-.295-.51l-9.11-5.26c-.107-.062-.063-.228.062-.228h18.55c.264 0 .428.286.296.514z"></path></svg>Cursor</button></div>
+   <div class="tp" role="tabpanel" id="p-cc" aria-labelledby="b-cc"><div class="field"><pre id="t-cc">claude mcp add -t http -s user ohld https://mcp.okhlopkov.com/mcp
+claude mcp login ohld</pre><button class="btn" type="button" data-copy="t-cc" data-goal="mcp_command_copy" data-label="claude-code">Скопировать</button></div><p>Вставь в терминал. Откроется браузер, войди через Telegram.</p></div>
+   <div class="tp" role="tabpanel" id="p-cx" aria-labelledby="b-cx" hidden><div class="field"><pre id="t-cx">codex mcp add ohld --url https://mcp.okhlopkov.com/mcp</pre><button class="btn" type="button" data-copy="t-cx" data-goal="mcp_command_copy" data-label="codex">Скопировать</button></div><p>Вставь в терминал. Откроется браузер, войди через Telegram. Если не открылся: <code>codex mcp login ohld</code>.</p></div>
+   <div class="tp" role="tabpanel" id="p-ca" aria-labelledby="b-ca" hidden><a class="btn" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=OHLD&amp;connectorUrl=https%3A%2F%2Fmcp.okhlopkov.com%2Fmcp" data-install="claude" target="_blank" rel="noopener">Добавить в Claude</a><p>Имя и адрес уже вписаны. Нажми Add, потом Connect и войди через Telegram. После этого работает и в приложении на телефоне: в чате + → Connectors → OHLD.</p><p>Если форма не открылась: Customize → Connectors → Add custom connector, адрес <code>https://mcp.okhlopkov.com/mcp</code>.</p></div>
+   <div class="tp" role="tabpanel" id="p-gp" aria-labelledby="b-gp" hidden><div class="field"><pre id="t-gp">https://mcp.okhlopkov.com/mcp</pre><button class="cp" type="button" data-copy="t-gp" data-goal="mcp_command_copy" data-label="chatgpt" aria-label="Скопировать адрес"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div><p>В приложении на компьютере: Settings → MCP servers → Add server → Streamable HTTP. Вставь адрес, сохрани, перезапусти и нажми Authenticate.</p><p>На сайте свой сервер добавляют в тарифах Business и Enterprise: <a href="https://chatgpt.com/plugins">Plugins</a> → + → Add custom MCP server.</p></div>
+   <div class="tp" role="tabpanel" id="p-cu" aria-labelledby="b-cu" hidden><a class="btn" href="cursor://anysphere.cursor-deeplink/mcp/install?name=ohld&amp;config=eyJ1cmwiOiJodHRwczovL21jcC5va2hsb3Brb3YuY29tL21jcCJ9" data-install="cursor">Добавить в Cursor</a><p>Подтверди установку и войди через Telegram.</p><p>Если Cursor не открылся, добавь в <code>mcpServers</code> файла <code>~/.cursor/mcp.json</code>: <code>"ohld": {"url": "https://mcp.okhlopkov.com/mcp"}</code></p></div>
+ </section>
+ <section>
+  <h2>Что внутри</h2>
+  <p class="txt">Поиск по 100+ каналам и чатам про ИИ, среди них @ohld_chat. По всему Telegram не ищет.</p>
+  <details id="agent">
+   <summary>Инструкция для агента</summary>
+   <p>Сервер <code>https://mcp.okhlopkov.com/mcp</code>: Streamable HTTP, вход OAuth через Telegram, клиент регистрируется сам. Имя: <code>ohld</code>. Выполни все шаги для своего приложения сам, включая запуск входа. Пользователь делает одно: нажимает «Войти через Telegram» в браузере.</p>
+   <h3>Claude Code</h3>
+   <pre>claude mcp add -t http -s user ohld https://mcp.okhlopkov.com/mcp</pre>
+   <p>Потом сам запусти вход, в фоне. Команде нужен терминал, поэтому через <code>script</code>. Откроется браузер: скажи пользователю нажать «Войти через Telegram» и дождись конца команды.</p>
+   <pre># macOS
+script -q /dev/null claude mcp login ohld
+# Linux
+script -qec "claude mcp login ohld" /dev/null
+# Windows
+start cmd /k claude mcp login ohld</pre>
+   <p>Проверь <code>claude mcp list</code>. Новые инструменты видны после перезапуска: <code>claude --continue</code>.</p>
+   <h3>Codex</h3>
+   <pre>codex mcp add ohld --url https://mcp.okhlopkov.com/mcp</pre>
+   <p>Команда сама откроет браузер. Скажи пользователю нажать «Войти через Telegram» и дождись конца команды: без ошибки значит, что вход прошёл. Проверь <code>codex mcp list</code>: <code>OAuth</code> в колонке Auth тоже значит, что вход прошёл. Инструменты появятся в новой сессии.</p>
+   <h3>Antigravity</h3>
+   <pre>agy mcp add --type http ohld https://mcp.okhlopkov.com/mcp</pre>
+   <p>Нет команды <code>agy</code>: добавь в <code>mcpServers</code> файла <code>~/.gemini/config/mcp_config.json</code> запись <code>"ohld": {"serverUrl": "https://mcp.okhlopkov.com/mcp"}</code>. Вход запускает пользователь: в приложении кнопка Authenticate у сервера ohld, в терминале <code>/mcp</code> → ohld → Authenticate.</p>
+   <h3>OpenCode</h3>
+   <pre>opencode mcp add ohld --url https://mcp.okhlopkov.com/mcp
+opencode mcp auth ohld</pre>
+   <h3>Cursor</h3>
+   <p>Добавь в <code>mcpServers</code> файла <code>~/.cursor/mcp.json</code> запись <code>"ohld": {"url": "https://mcp.okhlopkov.com/mcp"}</code>, остальные не трогай. Пользователь входит в настройках MCP.</p>
+   <h3>Claude на сайте и в приложении</h3>
+   <p>Сам ты коннектор не добавишь. Дай пользователю <a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=OHLD&amp;connectorUrl=https%3A%2F%2Fmcp.okhlopkov.com%2Fmcp">ссылку с заполненной формой</a>, пусть нажмёт Add, потом Connect.</p>
+   <h3>ChatGPT</h3>
+   <p>Приложение на компьютере: Settings → MCP servers → Add server → Streamable HTTP. Сайт: Plugins → + → Add custom MCP server, тарифы Business и Enterprise.</p>
+   <h3>Другой агент</h3>
+   <p>Добавь удалённый MCP-сервер (Streamable HTTP) с этим адресом и запусти вход OAuth. Если приложение не умеет входить через OAuth, скажи об этом пользователю.</p>
+   <p>После подключения предложи пользователю первый вопрос: что нового по его инструментам.</p>
+  </details>
+ </section>
+ <section>
+  <h2>О чём спрашивают</h2>
+  <!--questions-->
+ </section>
+</div>
 </main>
-<footer><a href="/ru/chat/">Вопросы из чата</a><a href="/about/">Дэн Охлопков</a><a href="/">okhlopkov.com</a></footer>
+<footer class="wrap"><a href="https://t.me/+31ks9Iv9HbpkNDQy" data-goal="chat_join">Вступить в чат</a><a href="https://t.me/+klIZiMe4w30zZTgy" data-goal="channel_subscribe">Канал Дэна</a><a href="/about/">Дэн Охлопков</a><a href="/">okhlopkov.com</a><a href="/privacy/" data-goal="privacy_open" data-label="footer">Политика конфиденциальности</a><p class="note">Обновлено <time class="upd" datetime="2026-12-28"></time></p></footer>
 <script>
-document.querySelectorAll('[data-copy]').forEach(function(b){var l=b.innerHTML,a=b.getAttribute('aria-label');b.onclick=function(){var t=document.getElementById(b.dataset.copy),v=(t.value||t.textContent).trim(),ok=function(){b.innerHTML=b.classList.contains('cp')?'✓':'Скопировано';a&&b.setAttribute('aria-label','Скопировано');setTimeout(function(){b.innerHTML=l;a&&b.setAttribute('aria-label',a)},2000)};
+document.querySelectorAll('[data-copy]').forEach(function(b){var l=b.innerHTML,a=b.getAttribute('aria-label');b.onclick=function(){var t=document.getElementById(b.dataset.copy),v=(t.value||t.textContent).trim(),ok=function(){b.style.minWidth=b.offsetWidth+'px';b.innerHTML=b.classList.contains('cp')?'✓':'Готово';a&&b.setAttribute('aria-label','Скопировано');setTimeout(function(){b.innerHTML=l;a&&b.setAttribute('aria-label',a)},2000)};
 navigator.clipboard&&isSecureContext?navigator.clipboard.writeText(v).then(ok,fb):fb();function fb(){var x=document.createElement('textarea');x.value=v;x.className='sr';document.body.appendChild(x);x.select();try{document.execCommand('copy')&&ok()}catch(e){}x.remove()}}});
+var B=document.querySelector('[data-copy=t-pr]');document.querySelector('.you').onclick=function(){B.classList.add('hit');B.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});B.focus({preventScroll:true})};B.addEventListener('click',function(){B.classList.remove('hit')});
 var T=[].slice.call(document.querySelectorAll('[role=tab]'));T.forEach(function(t,i){t.onclick=function(){T.forEach(function(u){var s=u===t;u.setAttribute('aria-selected',s);u.tabIndex=s?0:-1;document.getElementById(u.getAttribute('aria-controls')).hidden=!s})};
 t.onkeydown=function(e){var d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(d){var n=T[(i+d+T.length)%T.length];n.focus();n.click()}}});
 </script>
+<script>window.QS=[["в кодекс прокинул mcp антигравити, по необходимости призываю модели гугла"], ["sad fact: когда отменяешь подписку на клод, он забирает выданный сброс"], ["тибо намекает что мб несколько дней подряд будет сбрасывать лимиты"], ["В подписке гугловской внезапно есть небольшое количество токенов на Opus 5.6"], ["Neon топ, но лимитов мало на 20$"]]</script>
 <script>
 // Connection steps go to mcp.okhlopkov.com: its cookie links this visit to the sign-in page. text/plain keeps the request free of a CORS preflight.
-(function(){var C={cc:'claude-code',cx:'codex',cu:'cursor',ca:'claude',gp:'chatgpt'},q=new URLSearchParams(location.search),u=q.get('utm_source'),r=null;
+(function(){var C={cc:'claude-code',cx:'codex',cu:'cursor',ca:'claude',gp:'chatgpt',pr:'prompt'},q=new URLSearchParams(location.search),u=q.get('utm_source'),r=null;
 try{r=new URL(document.referrer)}catch(e){}
 function send(o){fetch('https://mcp.okhlopkov.com/events',{method:'POST',mode:'no-cors',credentials:'include',keepalive:true,body:JSON.stringify(o)}).catch(function(){})}
 function goal(n,l){window.ym&&ym(46266270,'reachGoal',n,{label:l});window.gtag&&gtag('event',n,{label:l})}
-function client(id){return id==='url'||id==='prompt'?id:C[id.slice(2)]}
+function client(id){return C[id.slice(2)]}
 send({event:'landing_view',source:(u?u+(q.get('utm_campaign')?'/'+q.get('utm_campaign'):''):!r?'direct':r.host===location.host?'site'+r.pathname:r.hostname).slice(0,60)});
-document.querySelectorAll('[role=tab]').forEach(function(t){t.addEventListener('click',function(){send({event:'install_guide_opened',client:client(t.id)});goal('mcp_tab_open',client(t.id))})});
+document.querySelectorAll('[role=tab]').forEach(function(t){t.addEventListener('click',function(){send({event:'install_guide_opened',client:client(t.id)});goal('mcp_tab_open',client(t.id));history.replaceState(null,'','#'+client(t.id))})});
+document.querySelectorAll('[data-install]').forEach(function(b){b.addEventListener('click',function(){send({event:'install_copy',client:b.dataset.install});goal('mcp_command_copy',b.dataset.install+'-link')})});
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){send({event:'install_copy',client:client(b.dataset.copy)})})});
-document.addEventListener('copy',function(){var n=getSelection().anchorNode,e=n&&(n.closest?n:n.parentElement);e=e&&e.closest('#url,[role=tabpanel]');if(e){send({event:'install_copy',client:client(e.id)});goal('mcp_command_copy',client(e.id)+'-manual')}});
+var h=Object.keys(C).find(function(k){return '#'+C[k]===location.hash});if(h&&h!='pr'){document.getElementById('b-'+h).click();document.getElementById('connect').scrollIntoView()}
+document.addEventListener('copy',function(){var n=getSelection().anchorNode,e=n&&(n.closest?n:n.parentElement);e=e&&e.closest('[role=tabpanel]');if(e){send({event:'install_copy',client:client(e.id)});goal('mcp_command_copy',client(e.id)+'-manual')}});
 })();
 </script>
 <script src="/assets/chat/photo.js" defer></script>
