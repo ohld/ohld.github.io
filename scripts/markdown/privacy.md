@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Effective date: December 24, 2026
+Effective date: December 28, 2026
 
 okhlopkov.com is a personal publishing website. The website itself does not offer user accounts or forms, and it does not ask visitors to submit personal information. The OHLD MCP server at mcp.okhlopkov.com has its own Telegram sign-in; the MCP sections below describe what it stores.
 

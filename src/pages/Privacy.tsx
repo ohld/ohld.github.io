@@ -16,7 +16,7 @@ export function Privacy() {
       <div className="subpage-header">
         <BackButton />
         <h1 className="subpage-title">Privacy Policy</h1>
-        <p className="subpage-subtitle">Effective date: December 24, 2026</p>
+        <p className="subpage-subtitle">Effective date: December 28, 2026</p>
       </div>
 
       <div className="info-card">
