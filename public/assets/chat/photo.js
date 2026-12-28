@@ -93,7 +93,7 @@ new ResizeObserver(size).observe(photo);size();
 if(!still){
  if(!STRIP&&!AGENT){const f=document.createElement('i');f.className='flash';photo.appendChild(f)}
  setInterval(()=>{if(!document.hidden)draw()},130);
- if(!STRIP)setInterval(()=>{if(document.hidden||Date.now()-held<4000)return;side^=1; // alternate halves so two bubbles don't overlap
+ if(!STRIP)setInterval(()=>{if(document.hidden||Date.now()-held<4000||(AGENT&&bubbles.length))return;side^=1; // alternate halves so two bubbles don't overlap
  const c=people.filter(q=>q!==gap&&q.t>(AGENT?.1:.35)&&(q.x<W/2)===!!side&&(!AGENT||clear(q)));if(!c.length)return;say(c[Math.random()*c.length|0])},2000);
 }
 })();
