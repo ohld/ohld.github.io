@@ -38,6 +38,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+          include-hidden-files: true # /.well-known/ai-catalog.json
       - name: Save the live sitemap
         run: |
           curl -fsS --retry 2 -o "$RUNNER_TEMP/previous-sitemap.xml" https://okhlopkov.com/sitemap.xml ||

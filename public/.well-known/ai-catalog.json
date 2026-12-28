@@ -1,0 +1,28 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Dan Okhlopkov",
+    "identifier": "okhlopkov.com",
+    "documentationUrl": "https://okhlopkov.com/mcp/"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:okhlopkov.com:mcp:community",
+      "type": "application/mcp-server-card+json",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "com.okhlopkov/community",
+        "title": "OHLD: AI practitioner community search",
+        "description": "Search Russian-speaking AI Telegram chats: real experience with Claude Code, Codex, Cursor, MCP.",
+        "version": "2.0.0",
+        "websiteUrl": "https://okhlopkov.com/mcp/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://mcp.okhlopkov.com/mcp"
+          }
+        ]
+      }
+    }
+  ]
+}
