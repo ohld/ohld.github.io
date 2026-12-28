@@ -47,11 +47,11 @@ code{font:.9em var(--mono);color:var(--w);overflow-wrap:anywhere}
 .photo{position:relative;flex:1;min-height:300px;margin-top:24px;overflow:hidden;touch-action:manipulation}
 .photo canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}
 .you{position:absolute;z-index:3;display:block;padding:0;border:0;background:none;cursor:pointer}.you svg{position:absolute;width:10px;height:10px;overflow:visible}
-.ring{fill:none;stroke:var(--red);stroke-linecap:round}.arrow{fill:var(--red)}
+.ring{fill:none;stroke:var(--red);stroke-linecap:round}
 .say{position:absolute;z-index:4;max-width:min(300px,calc(100% - 16px));background:var(--w);color:var(--k);font:600 15px/1.3 var(--sans);padding:8px 12px;border-radius:10px;text-decoration:none}
 .say i{margin-left:4px;font-style:normal;color:var(--m)}
 .say::after{content:"";position:absolute;left:var(--tx,50%);top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--w);border-bottom:0}
-.me{position:absolute;left:50%;bottom:calc(100% - 4px);width:max-content;max-width:156px;transform:translateX(-50%);padding:8px 12px;border-radius:10px;background:var(--red);outline:3px solid var(--k);color:#fff;font:600 15px/1.3 var(--sans)}
+.btn.hit{outline:4px solid var(--red);outline-offset:4px}
 .say.dn::after{top:auto;bottom:100%;border-bottom-color:var(--w);border-top:0}
 .a{padding:16px;border-radius:var(--r);background:var(--fill)}.a p{margin:0}
 .tools{margin:0;padding:0;list-style:none}.tools a{display:block;padding-block:8px}
@@ -80,7 +80,7 @@ footer{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:48px;padding-bottom:32p
  </div>
  <div class="photo agent">
   <canvas role="img" aria-label="Пиксельная толпа, среди людей сидит робот"></canvas>
-  <button class="you" type="button" data-goal="mcp_robot_click"><svg aria-hidden="true"><path class="ring"/><path class="arrow"/></svg><span class="me" aria-live="polite">Подключи меня</span></button>
+  <button class="you" type="button" data-goal="mcp_robot_click" aria-label="Подключить MCP"><svg aria-hidden="true"><path class="ring"/></svg></button>
  </div>
 </div>
 <div class="wrap">
@@ -157,7 +157,7 @@ opencode mcp auth ohld</pre>
 <script>
 document.querySelectorAll('[data-copy]').forEach(function(b){var l=b.innerHTML,a=b.getAttribute('aria-label');b.onclick=function(){var t=document.getElementById(b.dataset.copy),v=(t.value||t.textContent).trim(),ok=function(){b.style.minWidth=b.offsetWidth+'px';b.innerHTML=b.classList.contains('cp')?'✓':'Готово';a&&b.setAttribute('aria-label','Скопировано');setTimeout(function(){b.innerHTML=l;a&&b.setAttribute('aria-label',a)},2000)};
 navigator.clipboard&&isSecureContext?navigator.clipboard.writeText(v).then(ok,fb):fb();function fb(){var x=document.createElement('textarea');x.value=v;x.className='sr';document.body.appendChild(x);x.select();try{document.execCommand('copy')&&ok()}catch(e){}x.remove()}}});
-var Y=document.querySelector('.you'),M=Y.querySelector('.me');Y.onclick=function(){document.querySelector('[data-copy=t-pr]').click();M.textContent='Фраза скопирована, отправь её агенту';clearTimeout(Y.t);Y.t=setTimeout(function(){M.textContent='Подключи меня'},4000)};
+var B=document.querySelector('[data-copy=t-pr]');document.querySelector('.you').onclick=function(){B.classList.add('hit');B.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});B.focus({preventScroll:true})};B.addEventListener('click',function(){B.classList.remove('hit')});
 var T=[].slice.call(document.querySelectorAll('[role=tab]'));T.forEach(function(t,i){t.onclick=function(){T.forEach(function(u){var s=u===t;u.setAttribute('aria-selected',s);u.tabIndex=s?0:-1;document.getElementById(u.getAttribute('aria-controls')).hidden=!s})};
 t.onkeydown=function(e){var d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(d){var n=T[(i+d+T.length)%T.length];n.focus();n.click()}}});
 </script>

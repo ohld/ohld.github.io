@@ -56,7 +56,7 @@ function placeMark(){
  let dd='';for(let i=0;i<=44;i++){const a=-2.2+i/40*6.283,w=1+.07*Math.sin(a*2+1)+i*.0035;dd+=(i?'L':'M')+(cx+Math.cos(a)*r*w).toFixed(1)+' '+(cy+Math.sin(a)*r*.92*w).toFixed(1)}
  ring.setAttribute('d',dd);ring.setAttribute('stroke-width',Math.max(STRIP?3:4,r*.17));
  const u=r*.42,tx=cx-r*.95,ty=cy-r*.95,pts=[[0,0],[-.3,-2.5],[-1.0,-1.75],[-2.9,-3.7],[-3.9,-2.75],[-1.85,-.95],[-2.6,-.25]];
- arrow.setAttribute('d','M'+pts.map(q=>(tx+q[0]*u).toFixed(1)+' '+(ty+q[1]*u).toFixed(1)).join('L')+'Z');
+ arrow&&arrow.setAttribute('d','M'+pts.map(q=>(tx+q[0]*u).toFixed(1)+' '+(ty+q[1]*u).toFixed(1)).join('L')+'Z');
 }
 function size(){
  const w=photo.clientWidth,h=photo.clientHeight;if(!w||!h)return;
@@ -65,8 +65,8 @@ function size(){
  cell=Math.max(3,Math.floor(Math.min(W*.6/19,H*.2/5)));wallH=STRIP?Math.round(H*.12):AGENT?Math.round(H*.1):Math.round(cell*5+Math.max(26,H*.1));
  if(AGENT)N=Math.round(W*H/52);if(STRIP)N=Math.max(200,Math.round(W*H/38));layout();draw();placeMark();
 }
-// a bubble must not cover the robot or its own label: the speaker sits well to the side or well above
-const clear=q=>{const tip=(q.y-q.s*.8)*PX-4;return Math.abs(q.x-gap.x)*PX>330||(tip>64&&tip<you.offsetTop-36)};
+// a bubble must not cover the robot: the speaker sits well to the side or well above
+const clear=q=>{const tip=(q.y-q.s*.8)*PX-4;return Math.abs(q.x-gap.x)*PX>330||(tip>64&&tip<you.offsetTop)};
 let bubbles=[],held=0,qi=0,side=0;
 function drop(b){b.remove();b.p.bob=0;bubbles=bubbles.filter(x=>x!==b)}
 function say(p,hold){
