@@ -1595,7 +1595,7 @@ function chatPageMarkdown(page) {
     .replace(/<h1>[\s\S]*?<\/h1>/, '')
     .replace(/<textarea\b[^>]*>([\s\S]*?)<\/textarea>/g, '<pre>$1</pre>')
     .replace(/<(button|script)\b[\s\S]*?<\/\1>/g, '')
-    .replace(/<div class="phone">[\s\S]*?<\/div>/, '')
+    .replace(/<a class="ghost phone"[\s\S]*?<\/a>/, '')
     .replace(/<div class="tp" role="tabpanel"[^>]*aria-labelledby="([^"]+)"[^>]*>/g, (_m, id) => `<h3>${tabs[id]}</h3><div>`)
     .replace(/href="([^"]*)"/g, (_m, href) => `href="${new URL(href, `${SITE_URL}${page.path}`).href}"`) // the twin sits one level up
     .replace(/(\S)<time/g, '$1 <time')
