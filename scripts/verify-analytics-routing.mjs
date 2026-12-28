@@ -370,6 +370,7 @@ async function assertAcquisitionClickClassification(context, baseUrl) {
     // The mock Telegram route prevents a real external request.
     await page.goto(`${baseUrl}/web-scraping-ai-agents-2026/`, { waitUntil: 'domcontentloaded', timeout: 15000 })
     await page.locator('.blog-article').first().waitFor()
+    await waitForPageView(page, '/web-scraping-ai-agents-2026/')
     const sourcePopup = page.waitForEvent('popup', { timeout: 1000 }).catch(() => null)
     await page.evaluate(() => {
       const link = document.createElement('a')
@@ -429,6 +430,8 @@ async function assertArticleTelegramSubscribeTracking(context, baseUrl) {
     })
     const cta = page.locator('[data-cta-id="telegram_web_scraping_ai_agents"]').first()
     await cta.waitFor({ timeout: 5000 })
+    // The page view is sent after hydration, when the click listener is already attached.
+    await waitForPageView(page, '/web-scraping-ai-agents-2026/')
     await page.evaluate(() => {
       const link = document.querySelector('[data-cta-id="telegram_web_scraping_ai_agents"]')
       link?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }))
