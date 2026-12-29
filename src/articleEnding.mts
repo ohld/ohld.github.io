@@ -74,6 +74,28 @@ const articleInventory: RelatedArticle[] = [
     .map((post) => ({ ...post, title: getEnhancedArticleTitle(post.path, post.title) })),
 ]
 const authoredRecommendations: Record<string, string[]> = {
+  // Frozen until 2027-01-17: links to and from compaction-explained are being measured,
+  // so a newer article must not push one out of these three lists.
+  '/21-questions-ai-agent-knowledge-gaps/': [
+    '/en/blog/bot-revolution/',
+    '/en/articles/hermes-agent-vps-telegram-setup/',
+    '/claude-code-compaction-explained/',
+  ],
+  '/en-show-me-ai-setup-ghostty-ownyourchat-descript/': [
+    '/ai-tools-march-2026-honest-review/',
+    '/en/articles/hermes-agent-vps-telegram-setup/',
+    '/claude-code-compaction-explained/',
+  ],
+  '/claude-code-compaction-explained/': [
+    '/en/articles/hermes-agent-vps-telegram-setup/',
+    '/claude-code-setup-mcp-hooks-skills-2026/',
+    '/en/blog/bot-revolution/',
+  ],
+  '/en/articles/t3-code-vs-orca-vs-bb/': [
+    '/en/articles/hermes-agent-vps-telegram-setup/',
+    '/always-on-ai-agent-server-setup/',
+    '/en/blog/bot-revolution/',
+  ],
   '/ru/blog/bot-revolution/': [
     '/ru/blog/business-on-ai-agent-claude-code-paperclip-gstack/',
     '/ru/articles/hermes-agent-vs-openclaw/',
@@ -134,7 +156,7 @@ function articleEnding(path: string) {
     related: selectRelatedArticles(article, articleInventory, topicHubs.hubs, authoredRecommendations[key])
       .map(({ path, title }) => ({ path, title: relatedLinkLabels[path] || title })),
     note: CHAT_NOTE_PATHS.has(key) ? chatNote : undefined,
-    ctaPrefix: key in authoredRecommendations ? 'bot_revolution' : 'article_footer',
+    ctaPrefix: key.endsWith('/blog/bot-revolution/') ? 'bot_revolution' : 'article_footer',
   }
 }
 

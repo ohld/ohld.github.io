@@ -233,5 +233,28 @@
       "position": 26.0
     },
     "review_after_56d": "2027-02-21"
+  },
+  "/en/articles/t3-code-vs-orca-vs-bb/": {
+    "experiment_id": "seo_hreflang_t3_code_vs_orca_en_2026_12_28",
+    "cluster_id": "agent_guis",
+    "language": "en",
+    "page_type": "seo_article",
+    "variant": "english_version_hreflang_pair_x_default_en",
+    "started_at": "2026-12-28",
+    "hypothesis": "Comparison queries (orca vs bb, t3 code vs orca) also come from people who do not read Russian. An English twin linked with hreflang, x-default en, gets their impressions without taking clicks from the Russian page. Judge at 28 and 56 days: the English page has impressions for these queries from countries outside CIS, and the Russian page keeps its clicks.",
+    "baseline_28d": {
+      "window": "2026-12-01..2026-12-28",
+      "scope": "/ru/articles/orca-t3-code-bb-multica-sravnenie/, Google web; the English page did not exist",
+      "clicks": 11,
+      "impressions": 118,
+      "ctr": 0.0932,
+      "position": 4.1,
+      "russia_clicks": 4,
+      "russia_impressions": 37,
+      "outside_cis_clicks": 0,
+      "outside_cis_impressions": 4
+    },
+    "review_after_28d": "2027-01-25",
+    "review_after_56d": "2027-02-22"
   }
 }
