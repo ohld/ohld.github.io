@@ -292,5 +292,23 @@
       "position": null
     },
     "review_after_28d": "2027-01-27"
+  },
+  "/ru/articles/kak-kupit-podarok-v-telegram-za-rubli/": {
+    "experiment_id": "seo_new_kak_kupit_podarok_tg_za_rubli_2026_12_30",
+    "cluster_id": "telegram_stars_premium",
+    "language": "ru",
+    "page_type": "seo_article",
+    "variant": "new_page",
+    "started_at": "2026-12-30",
+    "hypothesis": "No page of the site answered купить подарок в тг. Shops and promo posts rank; none gives a dated ruble table of regular and NFT gifts. Should get impressions for купить подарок в тг and купить нфт подарок тг and mentions in ChatGPT.",
+    "baseline_28d": {
+      "window": "2026-12-03..2026-12-30",
+      "scope": "the page did not exist",
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": null
+    },
+    "review_after_28d": "2027-01-27"
   }
 }
