@@ -14,7 +14,7 @@
 - [GPT-6.3 Astra, Sol или Opus 5.5: Codex против Claude Code](https://okhlopkov.com/ru/chat/q/codex-vs-claude-code/)
 - [Китайские нейросети для кода: Kimi, DeepSeek и оплата из России](https://okhlopkov.com/ru/chat/q/kitayskie-nejroseti/)
 - [Gemini 4 Neon и Antigravity: отзывы, лимиты и ошибка доступа](https://okhlopkov.com/ru/chat/q/google-gemini/)
-- [Лимиты Codex: banked reset, сбросы и общий лимит с ChatGPT](https://okhlopkov.com/ru/chat/q/codex-limits/)
+- [Сброс лимитов Codex: когда обновятся и как сбросить](https://okhlopkov.com/ru/chat/q/codex-limits/)
 - [Скиллы Claude Code: какие советуют практики](https://okhlopkov.com/ru/chat/q/claude-code-skills/)
 - [Claude в России: за что банят и что делать, если заблокировали](https://okhlopkov.com/ru/chat/q/claude-ban/)
 - [LangGraph или готовый харнесс: как собрать оркестр AI-агентов](https://okhlopkov.com/ru/chat/q/agent-orchestration/)

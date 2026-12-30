@@ -862,105 +862,41 @@
  },
  {
   "slug": "codex-limits",
-  "question": "После перевода на free в Codex банк лимитов сбрасывают? И лимиты чата уже тратят агентскую квоту?",
-  "question_url": "https://t.me/ohld_chat/63707",
+  "question": "Почему сбросы лимитов Codex приходят не всем и можно ли сбросить лимит самому?",
+  "question_url": "https://t.me/ohld_chat/67975",
   "published": "2026-11-30",
-  "updated": "2026-12-17",
-  "discussed": "2026-12-17",
-  "short_answer": "С декабря у Plus, Pro и Business один общий лимит на ChatGPT и Codex: текстовые чаты на Instant в него не входят, голос и картинки его тратят. С выходом GPT-6.3 Astra 11 декабря лимиты на неё подняли втрое по сравнению с 6.2, а 12 декабря лимиты сбросили. Накопленные banked reset при переходе на free не сгорают, но новые там не начисляются. При апгрейде тарифа списывают полную цену, разницу возвращают за 1–2 дня.",
-  "body_md": "## Общий лимит ChatGPT и Codex\n- **С декабря.** По [справке OpenAI](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits) у тарифов Plus, Pro и Business один общий лимит на ChatGPT и Codex. Он считается в токенах, сложные задачи тратят больше.\n- **Чаты на Instant.** Текстовые чаты на Instant [в лимит не входят](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits): OpenAI называет их безлимитными с защитой от злоупотреблений.\n- **Что тратит лимит.** Голос, генерация картинок, повышенный reasoning и продвинутые модели [расходуют общий лимит](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits).\n- **Окна.** У Plus и Business Standard есть пятичасовой и недельный лимиты. У Pro за $100, $200 и $500 и у Business Premium [только недельный](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits).\n- **Когда лимит кончился.** Новый чат на Instant [открыть можно](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits), а Codex и продвинутые модели ждут сброса.\n\n## Сбросы после выхода Astra\n- Утром 17 декабря участник спросил, [не сбросились ли лимиты ночью](https://t.me/ohld_chat/67820). Другой ответил, что [сброс был в 10–11 вечера](https://t.me/ohld_chat/67821), а у третьего [его не было](https://t.me/ohld_chat/67822).\n- Один участник заметил, что [на одном аккаунте лимит сбросился, на другом нет](https://t.me/ohld_chat/67827).\n- После сброса 12 декабря один участник написал, что Astra [«быстрее жрёт»](https://t.me/ohld_chat/67311). Другой ответил, что это эффект избирательного внимания и [расход не изменился](https://t.me/ohld_chat/67328).\n\n## GPT-6.3 Astra: втрое больше лимита\n- Лимиты Astra на Plus, Pro и Business [увеличили втрое](https://openai.com/index/introducing-gpt-6-3-astra/) по сравнению с 6.2.\n- Один участник за 4 часа в 25 параллельных сессиях на Astra 6.3 max [не выбрал лимит](https://t.me/ohld_chat/67298) тарифа за $200. По его словам, 6.2 съела бы его [за полчаса](https://t.me/ohld_chat/67300).\n- Один участник думает, что втрое [дали временно](https://t.me/ohld_chat/67301). Автор теста отвечает, что это [новый базовый уровень](https://t.me/ohld_chat/67303).\n- Утром 12 декабря по Москве [лимиты сбросились](https://t.me/ohld_chat/67305). Участница [ждала banked reset](https://t.me/ohld_chat/67306), а до обычного сброса у неё оставалось 3 дня.\n\n## Banked reset\n- После перевода на free [накопленное остаётся](https://t.me/ohld_chat/63310), но новые ресеты не дают. После free и повторной покупки тарифа за $200 [кредиты и ресет сохранились](https://t.me/ohld_chat/63461).\n- Ресеты приходят без расписания. 11 ноября их [ждали после долгой паузы](https://t.me/ohld_chat/63011). 24 ноября командам ChatGPT Business [дали banked reset и fast mode](https://t.me/ohld_chat/65197) бесплатно до 31 декабря.\n\n## Глобальные сбросы в декабре\n- OpenAI [анонсировала глобальный сброс](https://t.me/ohld_chat/65839) на 16:00 1 декабря по тихоокеанскому времени (03:00 2 декабря по Москве). Раскатывали его дольше обещанного, но к утру 2 декабря по Москве [сбросили всем](https://t.me/ohld_chat/65963).\n- Тогда же OpenAI [объявила следующий сброс](https://t.me/ohld_chat/65963) до конца дня по тихоокеанскому времени, без точного часа.\n- Анонсы сбросов собирает [канал @codex_resets](https://t.me/ohld_chat/66113).\n\n## Почему лимит уходит быстрее\n- На запуске GPT-6.2 Astra и Sol [ошибочно считались со скидкой](https://t.me/ohld_chat/65304). После исправления та же работа съедает больше лимита. В компенсацию всем на Go, Plus, Pro и Business [добавили один banked reset](https://t.me/ohld_chat/65305).\n- В чате подтверждают: [заметно быстрее улетает](https://t.me/ohld_chat/65378) и на Sol.\n\n## Общий лимит с чатом\n- В конце октября при оформлении подписки в веб-версии ChatGPT появилось предупреждение: с декабря у ChatGPT и Codex будет [единый лимит](https://t.me/ohld_chat/61264) в рамках тарифа. Так и случилось.\n- С 11 ноября в веб-версии ChatGPT появился [такой же счётчик лимита](https://t.me/ohld_chat/63004), как в Codex.\n\n## Апгрейд тарифа\n- При повышении тарифа [списывают полную цену](https://t.me/ohld_chat/66395) нового, а разницу возвращают отдельно.\n- Один участник пишет, что [вернули за 2 дня](https://t.me/ohld_chat/66397), а во второй раз — на следующий день.\n\n## Как растягивают\n- Дорогая модель планирует, дешёвая исполняет: [Claude оркестратором над Sol](https://t.me/ohld_chat/65680) с нужным effort.",
+  "updated": "2026-12-30",
+  "discussed": "2026-12-19",
+  "short_answer": "Сброс лимитов Codex вручную возможен, только если в аккаунте есть сохранённый сброс (banked reset), и он сгорает в указанный там срок. Мгновенный сброс купить сейчас нельзя. Без сброса ждите конца окна: у Plus это 5 часов и неделя, у Pro только неделя. Если лимит кончился, ещё можно купить кредиты или сменить тариф.",
+  "body_md": "## Что делать, если лимит Codex кончился\n- **Дайте задаче доработать.** Уже начатый ход Codex [может закончить](https://help.openai.com/en/articles/11369540) в пределах правил честного использования.\n- **Посмотрите, когда обновится.** Остаток и время сброса есть [в Settings > Usage](https://help.openai.com/en/articles/11369540), в Codex CLI наберите `/status`.\n- **Примените сохранённый сброс,** если он у вас есть.\n- **Купите кредиты.** На Plus и Pro они [оплачивают подходящие запросы сверх лимита](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits), где покупка доступна. В Business тратятся кредиты рабочего пространства в пределах [лимита расходов](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits).\n- **Смените тариф.** В чате пишут, что при апгрейде [списывают полную цену](https://t.me/ohld_chat/66395) нового тарифа, а разницу возвращают отдельно. Одному участнику [вернули за 2 дня](https://t.me/ohld_chat/66397), другой пишет, что [возврат может идти неделями](https://t.me/ohld_chat/66396).\n- **Подождите.** Новый чат на Instant открыть можно, но задачу Codex переход на Instant [не продолжит](https://help.openai.com/en/articles/11369540).\n\nМгновенный сброс за деньги OpenAI [пока не продаёт](https://help.openai.com/en/articles/20001498-how-resets-work-in-codex). Просить поддержку о бесплатном сбросе бесполезно: она [такие сбросы не выдаёт](https://help.openai.com/en/articles/20001498-how-resets-work-in-codex) и их срок не продлевает.\n\n## Когда сбрасываются лимиты Codex\n- **Plus и Business Standard:** [пятичасовое и недельное окно](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits). Работать можно, пока остаток есть в обоих. Новое пятичасовое окно недельный остаток не пополняет.\n- **Pro за $100, $200, $500 и Business Premium:** [только недельный лимит](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits).\n\nС декабря у Plus, Pro и Business [общий лимит на ChatGPT и Codex](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits). На Plus его [ещё раскатывают](https://help.openai.com/en/articles/12642688), поэтому у вас он может пока не действовать. Текстовые чаты на Instant [лимит не тратят](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits), а голос и картинки тратят.\n\n## Как сбросить лимиты Codex сохранённым сбросом\nBanked reset, то есть разовый бесплатный сброс про запас, [применяют вручную](https://help.openai.com/en/articles/20001498-how-resets-work-in-codex):\n\n- в приложении для компьютера: Settings > Usage & billing;\n- в вебе: настройки Usage;\n- в Codex CLI: `/usage`, затем Redeem reset.\n\nСброс можно применить, когда хотя бы в одном лимите [осталось меньше 80%](https://help.openai.com/en/articles/20001498-how-resets-work-in-codex). В последние 48 часов жизни сброса хватит остатка ниже 100%.\n\n- **Что восстановит.** На Plus и Business Standard [оба окна](https://help.openai.com/en/articles/20001498-how-resets-work-in-codex), на Pro и Business Premium неделю, на Go месяц.\n- **Что изменится.** Лимиты ниже 100% восстанавливаются до 100%, и [дата следующего обновления может сдвинуться](https://help.openai.com/en/articles/20001498-how-resets-work-in-codex).\n- **Автотрата.** Если в приложении для компьютера включить Allow your assistant to use resets, Codex [сможет потратить сброс](https://help.openai.com/en/articles/20001498-how-resets-work-in-codex), когда в пятичасовом или недельном лимите останется 10% и меньше.\n\n## Сгорают ли сбросы и кредиты\n- **Сбросы сгорают.** Срок [написан в аккаунте или в условиях акции](https://help.openai.com/en/articles/20001498-how-resets-work-in-codex), общего для всех нет.\n- **Кредиты тоже.** Купленные обычно [сгорают через 12 месяцев](https://help.openai.com/en/articles/12642688). Уже купленные Codex может [тратить сам](https://help.openai.com/en/articles/12642688), когда лимит кончился.\n- **Переход на free.** В чате отвечали, что [накопленное остаётся](https://t.me/ohld_chat/63309), а [новые сбросы не дают](https://t.me/ohld_chat/63310). Участник, которого перевели на free, купил тариф за $200 заново, и [кредиты и сброс сохранились](https://t.me/ohld_chat/63461).\n\n## Общие сбросы от OpenAI\nИногда OpenAI сбрасывает лимиты сама. Расписания нет, и общий сброс [достаётся не всем](https://help.openai.com/en/articles/20001498-how-resets-work-in-codex) аккаунтам и лимитам. С сохранённым он не складывается: выше 100% не будет, а уже потраченный свой сброс не вернут.\n\nВ чате об этом спорили. Участник на Plus написал, что [три сброса прошли мимо](https://t.me/ohld_chat/67975), ещё один [тоже их не получал](https://t.me/ohld_chat/67978). Другой возразил, что у плюсов [всё работает без пропусков](https://t.me/ohld_chat/68015).",
   "sources": [
    {
-    "url": "https://t.me/ohld_chat/67827",
-    "date": "2026-12-17"
+    "url": "https://t.me/ohld_chat/68015",
+    "date": "2026-12-19"
    },
    {
-    "url": "https://t.me/ohld_chat/67822",
-    "date": "2026-12-17"
+    "url": "https://t.me/ohld_chat/67978",
+    "date": "2026-12-19"
    },
    {
-    "url": "https://t.me/ohld_chat/67821",
-    "date": "2026-12-17"
+    "url": "https://t.me/ohld_chat/67977",
+    "date": "2026-12-19"
    },
    {
-    "url": "https://t.me/ohld_chat/67820",
-    "date": "2026-12-17"
-   },
-   {
-    "url": "https://t.me/ohld_chat/67328",
-    "date": "2026-12-12"
-   },
-   {
-    "url": "https://t.me/ohld_chat/67311",
-    "date": "2026-12-12"
-   },
-   {
-    "url": "https://t.me/ohld_chat/67306",
-    "date": "2026-12-12"
-   },
-   {
-    "url": "https://t.me/ohld_chat/67305",
-    "date": "2026-12-12"
-   },
-   {
-    "url": "https://t.me/ohld_chat/67303",
-    "date": "2026-12-12"
-   },
-   {
-    "url": "https://t.me/ohld_chat/67301",
-    "date": "2026-12-12"
-   },
-   {
-    "url": "https://t.me/ohld_chat/67300",
-    "date": "2026-12-12"
-   },
-   {
-    "url": "https://t.me/ohld_chat/67298",
-    "date": "2026-12-12"
-   },
-   {
-    "url": "https://t.me/ohld_chat/67216",
-    "date": "2026-12-11"
+    "url": "https://t.me/ohld_chat/67975",
+    "date": "2026-12-19"
    },
    {
     "url": "https://t.me/ohld_chat/66397",
     "date": "2026-12-05"
    },
    {
-    "url": "https://t.me/ohld_chat/66395",
+    "url": "https://t.me/ohld_chat/66396",
     "date": "2026-12-05"
    },
    {
-    "url": "https://t.me/ohld_chat/66113",
-    "date": "2026-12-03"
-   },
-   {
-    "url": "https://t.me/ohld_chat/65963",
-    "date": "2026-12-02"
-   },
-   {
-    "url": "https://t.me/ohld_chat/65839",
-    "date": "2026-12-01"
-   },
-   {
-    "url": "https://t.me/ohld_chat/65680",
-    "date": "2026-11-29"
-   },
-   {
-    "url": "https://t.me/ohld_chat/65378",
-    "date": "2026-11-26"
-   },
-   {
-    "url": "https://t.me/ohld_chat/65305",
-    "date": "2026-11-26"
-   },
-   {
-    "url": "https://t.me/ohld_chat/65304",
-    "date": "2026-11-26"
-   },
-   {
-    "url": "https://t.me/ohld_chat/65197",
-    "date": "2026-11-24"
+    "url": "https://t.me/ohld_chat/66395",
+    "date": "2026-12-05"
    },
    {
     "url": "https://t.me/ohld_chat/63461",
@@ -971,30 +907,26 @@
     "date": "2026-11-13"
    },
    {
-    "url": "https://t.me/ohld_chat/63011",
-    "date": "2026-11-11"
-   },
-   {
-    "url": "https://t.me/ohld_chat/63004",
-    "date": "2026-11-11"
-   },
-   {
-    "url": "https://t.me/ohld_chat/61264",
-    "date": "2026-10-30"
+    "url": "https://t.me/ohld_chat/63309",
+    "date": "2026-11-13"
    }
   ],
   "official": [
    {
-    "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
-    "label": "Анонс GPT-6.3 Astra"
-   },
-   {
-    "url": "https://chatgpt.com/codex/pricing/",
-    "label": "Тарифы и лимиты Codex"
+    "url": "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex",
+    "label": "Справка OpenAI: как работают сбросы в Codex"
    },
    {
     "url": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits",
     "label": "Справка OpenAI: общий лимит ChatGPT и Codex"
+   },
+   {
+    "url": "https://help.openai.com/en/articles/12642688",
+    "label": "Справка OpenAI: тарификация и кредиты"
+   },
+   {
+    "url": "https://help.openai.com/en/articles/11369540",
+    "label": "Справка OpenAI: Codex в подписке ChatGPT"
    }
   ],
   "related": [
@@ -1003,7 +935,7 @@
    "agent-orchestration",
    "claude-ban"
   ],
-  "h1": "Лимиты Codex: banked reset, сбросы и общий лимит с ChatGPT"
+  "h1": "Сброс лимитов Codex: когда обновятся и как сбросить"
  },
  {
   "slug": "claude-code-skills",
