@@ -15,6 +15,7 @@ export const postBodies: Record<string, () => Promise<{ default: string }>> = {
   '/ru/articles/ai-reels-seo-pipeline-telegram-claude-code/': () => import('../content/seo-articles/ai-reels-seo-pipeline-telegram-claude-code.md?raw'),
   '/ru/articles/dizayn-skilly-claude-code-codex/': () => import('../content/seo-articles/dizayn-skilly-claude-code-codex.md?raw'),
   '/ru/articles/gde-deshevle-kupit-telegram-stars/': () => import('../content/seo-articles/gde-deshevle-kupit-telegram-stars.md?raw'),
+  '/ru/articles/gde-kupit-telegram-premium/': () => import('../content/seo-articles/gde-kupit-telegram-premium.md?raw'),
   '/en/articles/hermes-agent-vps-telegram-setup/': () => import('../content/seo-articles/hermes-agent-vps-telegram-setup.md?raw'),
   '/ru/articles/hermes-agent-vps-telegram-ustanovka/': () => import('../content/seo-articles/hermes-agent-vps-telegram-ustanovka.md?raw'),
   '/ru/articles/hermes-agent-vs-openclaw/': () => import('../content/seo-articles/hermes-agent-vs-openclaw.md?raw'),

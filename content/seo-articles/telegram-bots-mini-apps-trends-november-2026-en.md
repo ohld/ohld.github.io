@@ -89,12 +89,14 @@ The Unlim assistant beat [@chatgpt_general_bot](https://t.me/chatgpt_general_bot
 
 ### Telegram Stars services
 
+The StarsZakup and OneStars links are referral links: I get a percentage of purchases.
+
 | Bot and function | Oct 18 | Nov 17 | Δ MAU |
 | --- | --- | --- | --- |
 | **[@mops](https://t.me/mops?start=danokhlopkov)** · Stars and Premium shop | 159,803 | 1,842,462 | +1,682,659 |
 | **[@banksstarsbot](https://t.me/banksstarsbot?start=danokhlopkov)** · Stars exchange | 19,706 | 83,486 | +63,780 |
 | **[@starszakupbot](https://t.me/StarsZakupBot?start=ref_r_c0eb69b81a)** · Stars, Premium and gift shop | 91,714 | 143,797 | +52,083 |
-| **[@buysstarsbot](https://t.me/buysstarsbot?start=danokhlopkov)** · Stars and Premium shop | 52,408 | 80,479 | +28,071 |
+| **[@buysstarsbot](https://t.me/BuysStarsBot?start=49820636)** · Stars and Premium shop | 52,408 | 80,479 | +28,071 |
 
 The July 25 shop menu at [@starszakupbot](https://t.me/StarsZakupBot?start=ref_r_c0eb69b81a) offered Stars for yourself or a friend, as well as Premium and gifts. The broader October list also includes a prize game. Removing the largest contributor leaves 1.67 million in gains at the remaining profiles. An estimate of how many customers bought Stars would require data on completed purchases.
 

@@ -89,12 +89,14 @@ primaryKeyword: тренды Telegram-ботов ноябрь 2026
 
 ### Сервисы Telegram Stars
 
+Ссылки на StarsZakup и OneStars реферальные: с покупки мне приходит процент.
+
 | Бот и назначение | 18 окт. | 17 нояб. | Δ MAU |
 | --- | --- | --- | --- |
 | **[@mops](https://t.me/mops?start=danokhlopkov)** · магазин Stars и Premium | 159 803 | 1 842 462 | +1 682 659 |
 | **[@banksstarsbot](https://t.me/banksstarsbot?start=danokhlopkov)** · покупка и продажа звёзд | 19 706 | 83 486 | +63 780 |
 | **[@starszakupbot](https://t.me/StarsZakupBot?start=ref_r_c0eb69b81a)** · Stars, Premium и подарки | 91 714 | 143 797 | +52 083 |
-| **[@buysstarsbot](https://t.me/buysstarsbot?start=danokhlopkov)** · продажа Stars и Premium | 52 408 | 80 479 | +28 071 |
+| **[@buysstarsbot](https://t.me/BuysStarsBot?start=49820636)** · продажа Stars и Premium | 52 408 | 80 479 | +28 071 |
 
 В меню [@starszakupbot](https://t.me/StarsZakupBot?start=ref_r_c0eb69b81a) от 25 июля были покупка звёзд себе и другу, Premium и подарки. У лидера октябрьского списка в интерфейсе были и игры с призами. Если убрать его из обеих сумм, у остальных останется прирост в 1,67 млн MAU. Для оценки спроса на покупку звёзд пригодились бы данные об оплаченных заказах.
 
