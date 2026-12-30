@@ -20,6 +20,7 @@ export const postBodies: Record<string, () => Promise<{ default: string }>> = {
   '/ru/articles/hermes-agent-vps-telegram-ustanovka/': () => import('../content/seo-articles/hermes-agent-vps-telegram-ustanovka.md?raw'),
   '/ru/articles/hermes-agent-vs-openclaw/': () => import('../content/seo-articles/hermes-agent-vs-openclaw.md?raw'),
   '/en/articles/how-to-analyze-ton-users-and-token-flows-on-dune/': () => import('../content/seo-articles/how-to-analyze-ton-users-and-token-flows-on-dune.md?raw'),
+  '/ru/articles/kak-kupit-podarok-v-telegram-za-rubli/': () => import('../content/seo-articles/kak-kupit-podarok-v-telegram-za-rubli.md?raw'),
   '/ru/articles/kak-pravilno-pisat-skilly-claude-code-7-oshibok/': () => import('../content/seo-articles/kak-pravilno-pisat-skilly-claude-code-7-oshibok.md?raw'),
   '/ru/articles/orca-t3-code-bb-multica-sravnenie/': () => import('../content/seo-articles/orca-t3-code-bb-multica-sravnenie.md?raw'),
   '/ru/articles/pamyat-hermes-codex/': () => import('../content/seo-articles/pamyat-hermes-codex.md?raw'),

@@ -47,7 +47,7 @@ FunPay Stars с биржей FunPay не связан. Цена BuynStars взя
 2. Укажи username: свой или друга, если это подарок.
 3. Проверь имя получателя и сумму, оплати по СБП.
 
-СБП принимают StarsZakupBot, STARSEi, FunPay Stars, LaLYoU Stars, SafeStars, Split и StafetPay. Криптой можно заплатить в StarsZakupBot, STARSEi, SafeStars и Split.
+СБП принимают StarsZakupBot, STARSEi, FunPay Stars, LaLYoU Stars, SafeStars, Split и StafetPay. Криптой можно заплатить в StarsZakupBot, STARSEi, LaLYoU Stars, SafeStars и Split.
 
 ## Сплит тг: что это
 
@@ -96,4 +96,5 @@ FunPay Stars с биржей FunPay не связан. Цена BuynStars взя
 ## Что дальше
 
 - Растут и падают такие боты быстро. Свежие цифры: [Telegram-боты в ноябре](/ru/articles/telegram-bots-mini-apps-trends-november-2026/).
+- Нужен подарок, а не звёзды: [как купить подарок в тг за рубли](/ru/articles/kak-kupit-podarok-v-telegram-za-rubli/).
 - Нашёл цену ниже или продавец подвёл? Напиши в [@ohld_chat](https://t.me/ohld_chat), обновлю таблицу.

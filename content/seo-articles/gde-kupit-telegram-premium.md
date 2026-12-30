@@ -100,4 +100,5 @@ STARSEi и Egorych Stars продают только на аккаунт без 
 
 - Нужны и звёзды: [цены на 50, 100 и 1000 звёзд у продавцов](/ru/articles/gde-deshevle-kupit-telegram-stars/).
 - Как растут и падают такие боты: [отчёт по Telegram-ботам за ноябрь](/ru/articles/telegram-bots-mini-apps-trends-november-2026/).
+- Обычные и NFT-подарки: [как купить подарок в тг за рубли](/ru/articles/kak-kupit-podarok-v-telegram-za-rubli/).
 - Нашёл дешевле или продавец подвёл: напиши в [@ohld_chat](https://t.me/ohld_chat), обновлю таблицу.
