@@ -1,128 +1,99 @@
 ---
 slug: gde-deshevle-kupit-telegram-stars
 lang: ru
-title: Где дешевле купить Telegram Stars: боты, Split, Fragment и СБП
-description: Сравнил цены Telegram Stars у Split, StarsZakup, STARSEi, BuynStars и ботов: СБП, карты, крипта, рефки и риски. Срез на 3 июня 2026.
+title: Где дешевле купить звёзды тг: цены на 50, 100 и 1000 Stars
+description: Сравнил цены на Telegram Stars в рублях у десяти продавцов и на Fragment. Сколько стоят 50, 100 и 1000 звёзд и как не попасть на двойника.
 publishedAt: 2026-06-03
-updatedAt: 2026-12-27
-readingTime: 10 мин
+updatedAt: 2026-12-30
+readingTime: 4 мин
 tags: Telegram Stars, Telegram, TON, Fragment, SEO
 coverImage: /assets/articles/gde-deshevle-kupit-telegram-stars/telegram-stars-cover.webp
 coverAlt: Мемная обложка к сравнению сервисов, где дешевле купить Telegram Stars через СБП, карты и крипту
 sourceTelegramId: 0
-primaryKeyword: купить звезды телеграм
-secondaryKeywords: где дешевле купить Telegram Stars; купить звезды телеграм через СБП; купить Telegram Stars картой; дешевые звезды в телеграм; Telegram Stars Fragment
+primaryKeyword: купить звезды тг
+secondaryKeywords: купить звезды телеграм; звезды тг в рубли; сколько стоит звезда тг; где дешевле купить Telegram Stars; купить звезды телеграм через СБП; сплит тг; продать звезды тг
 views: 0
 forwards: 0
 comments: 0
 reactions: 0
 ---
 
-Я полез сравнить, где реально дешевле купить Telegram Stars, и быстро понял: статья "топ ботов для звезд" без цен бесполезна. У всех красивые обещания, но важны четыре вещи: финальная цена за одну звезду, способ оплаты, размер аудитории бота и то, можно ли оплатить через СБП без лишней боли.
+Из продавцов, которых я проверил, дешевле всего купить звёзды тг за рубли в [StarsZakupBot](https://t.me/StarsZakupBot?start=ref_r_c0eb69b81a): 100 звёзд за 137 ₽, 1000 за 1370 ₽. Если нужно только 50 звёзд, на пару рублей выгоднее [STARSEi](https://t.me/starseibot?start=r49820636): 69,50 ₽.
 
-Цены в рублях приведены на 3 июня 2026 года. Я проверял экраны перед оплатой, Telegram Mini Apps, описания ботов, страницы с правилами/реферальными программами и ручные скриншоты. Часть ссылок в таблице реферальные: если покупать по ним, мне может что-то капнуть. На цену для вас это не должно влиять, но я помечаю это явно.
+Я открыл каждого продавца 30 декабря 2026 года и выписал цену до оплаты. Ссылки на продавцов реферальные: с твоей покупки мне приходит процент. В таблице только продавцы, у которых такая ссылка есть. Порядок по цене за 1000 звёзд.
 
-## Короткий ответ
+## Сколько стоят 50, 100 и 1000 звёзд в рублях
 
-Если смотреть только на проверенные экраны, самые дешевые варианты в этом срезе: [StarsZakupBot](https://t.me/StarsZakupBot?start=ref_r_c0eb69b81a) на пакете 150 Stars за 191 ₽ (~1.273 ₽/Star), [Split.tg](https://split.tg/?ref=UQCSQzpXbL5WxNzIbZS0l6LPGKm6qcgoP-oo6kPrPCXP7Sk2) на 100 Stars за 129.21 ₽ (~1.292 ₽/Star) и [StarsZakupBot](https://t.me/StarsZakupBot?start=ref_r_c0eb69b81a) на 1000 Stars за 1295 ₽ (~1.295 ₽/Star).
+| Продавец | 50 звёзд | 100 звёзд | 1000 звёзд |
+|---|---:|---:|---:|
+| [StarsZakupBot](https://t.me/StarsZakupBot?start=ref_r_c0eb69b81a) | 72 ₽ | 137 ₽ | 1370 ₽ |
+| [STARSEi](https://t.me/starseibot?start=r49820636) | 69,50 ₽ | 139 ₽ | 1390 ₽ |
+| [FunPay Stars](https://t.me/starsfp_bot?start=ref_Z6GR8FP9) | 71,40 ₽ | 142,80 ₽ | 1428 ₽ |
+| [LaLYoU Stars](https://t.me/LaLYoUStarsbot?start=49820636) | 73 ₽ | 146 ₽ | 1460 ₽ |
+| [SafeStars](https://t.me/tg_buy_stars_bot?start=49820636) | 78 ₽ | 151 ₽ | 1489 ₽ |
+| [Split](https://split.tg/?ref=UQCSQzpXbL5WxNzIbZS0l6LPGKm6qcgoP-oo6kPrPCXP7Sk2) | 78 ₽ | 155 ₽ | 1554 ₽ |
+| [Egorych Stars](https://t.me/EgorychStars_Bot?start=r_62276702) | 79 ₽ | 157 ₽ | 1560 ₽ |
+| [StarFall](https://t.me/starss?start=eyJyZWYiOiAxNzQzMTkzfQ) | 79 ₽ | 158 ₽ | 1580 ₽ |
+| [StafetPay](https://t.me/StafetPay_bot?start=r49820636) | 83 ₽ | 165 ₽ | 1650 ₽ |
+| [BuynStars](https://buyns.t.me/?start=ref-hpkxi1gf10t1) | 84 ₽ | 167 ₽ | 1667 ₽ |
 
-Но я бы не дрочил третью цифру после запятой. Если разница в цене за одну звезду на уровне копеек, важнее выбрать живой бот, которым пользуются хотя бы 10k+ человек, где есть СБП и понятный экран до оплаты.
+Одна звезда выходит от 1,37 до 1,68 ₽. На 100 звёздах разница между первым и последним продавцом 30 ₽, на 1000 почти 300 ₽.
 
-## Что такое Telegram Stars
+FunPay Stars с биржей FunPay не связан. Цена BuynStars взята с их сайта, в боте обещают скидку.
 
-Telegram Stars - внутренняя валюта Telegram. Звезды нужны, чтобы покупать что-то в других Telegram-ботах и Mini Apps, донатить каналам за посты, тратить на Telegram Gifts, реакции, подписки и другие штуки внутри Telegram.
+## Как купить звёзды тг через СБП
 
-Сорсы: [Telegram Stars API](https://core.telegram.org/api/stars), [Bot Payments API for Stars](https://core.telegram.org/bots/payments-stars), [Telegram Stars Terms](https://telegram.org/tos/stars).
+1. Открой бота продавца и выбери количество. Обычно продают от 50 звёзд.
+2. Укажи username: свой или друга, если это подарок.
+3. Проверь имя получателя и сумму, оплати по СБП.
 
-## Почему вообще есть реселлеры
+СБП принимают StarsZakupBot, STARSEi, FunPay Stars, LaLYoU Stars, SafeStars, Split и StafetPay. Криптой можно заплатить в StarsZakupBot, STARSEi, SafeStars и Split.
 
-Логика простая. Внутри Telegram все должно сходиться к Stars. Но нам из СНГ Fragment часто неудобен: он берет только крипту (Gram, USDT или USDC), поэтому нужен кошелек, а крипту надо сначала купить на бирже или получить через кросс-чейн мост типа Symbiosis.
+## Сплит тг: что это
 
-Реселлеры закрывают этот UX. Они принимают удобные деньги: СБП, российские карты, зарубежные карты, CryptoBot, Heleket, TON, USDT, другую крипту. За это появляется наценка. Иногда маленькая, иногда прям неприятная.
+[Split](https://split.tg/?ref=UQCSQzpXbL5WxNzIbZS0l6LPGKm6qcgoP-oo6kPrPCXP7Sk2) продаёт звёзды и Premium на сайте и в Mini App. Платить можно по СБП, в USDT или Gram, кошелёк для покупки за рубли не нужен. Цена плавает вместе с курсом, поэтому сумма перед оплатой может отличаться от таблицы на пару рублей.
 
-Если не считать покупку внутри самого Telegram, Fragment - официальный внешний способ купить Telegram Stars. Но из-за большого барьера появляются реселлеры, которые за скромную наценку позволяют купить Telegram Stars или Premium через СБП, карту или привычную крипту.
+## Fragment: официальная цена без наценки
 
-Платить на Fragment надо криптой: Gram, а также USDT или USDC в нескольких сетях. Поэтому Fragment полезно держать в голове как официальный ориентир по цене, но для РФ/СНГ он не всегда самый удобный.
+[Fragment](https://fragment.com/stars/buy) продаёт 1000 звёзд за $15, это 1231 ₽ по курсу ЦБ на 30 декабря. Сто звёзд стоят $1,50, или 123 ₽.
 
-Сорс: [Fragment: покупка Stars](https://fragment.com/stars/buy).
+Рубли там не принимают: нужен криптокошелёк с Gram, USDT или USDC. За USDT в сети TRON Fragment добавляет $2,48, на 100 звёздах это съедает всю выгоду. В других сетях такой надбавки нет, комиссию возьмёт только кошелёк.
 
-## Где дешевле купить Telegram Stars: таблица
+Часть ботов закупает звёзды там же и берёт наценку за оплату рублями. В App Store и Google Play дороже: там комиссия магазина.
 
-Формула: `финальная цена в рублях / количество Stars = ₽ за 1 Star`. Для сравнения я также смотрю цену за 1000 Stars.
+## Как не попасть на двойника
 
-| Сервис | Проверенный пакет | ₽/Star | Оплата | Рефка / ссылка | Комментарий |
-|---|---:|---:|---|---|---|
-| [StarsZakupBot](https://t.me/StarsZakupBot?start=ref_r_c0eb69b81a) | 150 Stars = 191 ₽ | 1.273 | СБП, РФ-карты | [рефка](https://t.me/StarsZakupBot?start=ref_r_c0eb69b81a) | Самый дешевый пакет в моем срезе |
-| [Split.tg](https://split.tg/?ref=UQCSQzpXbL5WxNzIbZS0l6LPGKm6qcgoP-oo6kPrPCXP7Sk2) | 100 Stars = 129.21 ₽ | 1.292 | MiniApp; кошелек не нужен для покупки | [рефка](https://split.tg/?ref=UQCSQzpXbL5WxNzIbZS0l6LPGKm6qcgoP-oo6kPrPCXP7Sk2) | Кошелек нужен был только для генерации рефки |
-| [StarsZakupBot](https://t.me/StarsZakupBot?start=ref_r_c0eb69b81a) | 1000 Stars = 1295 ₽ | 1.295 | СБП, РФ-карты | [рефка](https://t.me/StarsZakupBot?start=ref_r_c0eb69b81a) | Хороший ориентир для цены за 1000 Stars |
-| [STARSEi](https://t.me/starseibot?start=r49820636) | 50 Stars = 67 ₽ | 1.340 | СБП, крипта | [рефка](https://t.me/starseibot?start=r49820636) | Рефка 10.5% с покупки |
-| [BuynStars](https://buyns.t.me/?start=ref-hpkxi1gf10t1) | 50 Stars = 69 ₽ | 1.380 | способы оплаты надо перепроверить | [рефка](https://buyns.t.me/?start=ref-hpkxi1gf10t1) | Цена лучше прошлой MiniApp-выборки, надо понять обычная ли это цена |
-| [stars_mint](https://t.me/stars_mint_bot?start=ref_49820636) | 50 Stars = 72.5 ₽ | 1.450 | QR/СБП, крипта, TON | [рефка](https://t.me/stars_mint_bot?start=ref_49820636) | Рефка до 65% от чистой прибыли, условия надо дочитать |
-| [Starfall](https://t.me/starss?start=eyJyZWYiOiAxNzQzMTkzfQ) | 100 Stars = 153 ₽ | 1.530 | СБП, крипта, CryptoBot | [рефка](https://t.me/starss?start=eyJyZWYiOiAxNzQzMTkzfQ) | рефка 10% от прибыли навсегда |
-| [BuyStarsOfficial](https://t.me/BuyStarsOfficial_bot?start=49820636) | 50 Stars = 79 ₽ | 1.580 | СБП, крипта через Heleket | [рефка](https://t.me/BuyStarsOfficial_bot?start=49820636) | Рефка 3%, выплаты вручную |
-| [StarsBoost](https://t.me/kupit_zvezdyBot?start=w1WgefBsiTM4R4Pb7GLt9ENs) | 50 Stars = 84 ₽ | 1.680 | СБП, зарубежные карты, CryptoBot, Heleket | [рефка](https://t.me/kupit_zvezdyBot?start=w1WgefBsiTM4R4Pb7GLt9ENs) | Дороже, но много способов оплаты |
-| [Starsobot](https://t.me/starsobot_bot?start=49820636) | 100 Stars = 1,95 $ | — | СБП, карта, криптовалюта (включая TON) | [рефка](https://t.me/starsobot_bot?start=49820636) | Цена в меню на 23 декабря 2026 года. Сумму в рублях уточняйте перед оплатой |
+Поиск в Telegram показывает ботов с чужими названиями. В моей базе Telegram-ботов больше 30 таких двойников у StarFall, StarsovBot и GroguPay.
 
-## Полная сетка StarsZakup
+- Открывай бота по ссылке с сайта продавца, а не через поиск.
+- Продавцу нужен только username. Просит номер телефона, код из Telegram или облачный пароль: закрывай чат.
+- Сначала купи 50 звёзд. Пришли за пару минут: бери остальное.
+- Проверь username до оплаты: [по правилам Telegram](https://telegram.org/tos/stars) звёзды не возвращают.
 
-[StarsZakupBot](https://t.me/StarsZakupBot?start=ref_r_c0eb69b81a) оказался интереснее, чем я ожидал: у него не просто "50 Stars за 66 ₽", а целая сетка пакетов. По скриншоту: 50=66 ₽, 100=130 ₽, 150=191 ₽, 200=259 ₽, 250=320 ₽, 500=648 ₽, 750=968 ₽, 900=1166 ₽, 1000=1295 ₽, 2000=2611 ₽, 3000=3906 ₽, 5000=6495 ₽.
+## Другие боты со звёздами
 
-Самый дешевый пакет на экране - 150 Stars за 191 ₽. Но для честного сравнения я бы все равно показывал цену за 1000 Stars: 1295 ₽ за 1000 Stars, то есть 1.295 ₽/Star.
+- [Starsobot](https://t.me/starsobot_bot?start=49820636): 100 звёзд за $1,95. При покупке от 500 добавляет бонусные звёзды.
+- [StarsBoost](https://t.me/kupit_zvezdyBot?start=w1WgefBsiTM4R4Pb7GLt9ENs) и [Stars Mint](https://t.me/stars_mint_bot?start=ref_49820636): цену покажут в меню.
 
-## Почему в приложении может быть дороже
+## Сколько людей пользуется этими ботами
 
-Telegram в документации пишет, что пользователь может купить Stars через стандартные покупки внутри Apple/Google или через @PremiumBot. У App Store и Google Play есть свои правила и комиссии; из-за этой экономики цены внутри приложения часто отличаются от вариантов через Fragment, TON Blockchain и ботов.
+В декабре у StarFall 165 тысяч пользователей в месяц, у StarsZakupBot 142 тысячи, у LaLYoU Stars 116 тысяч, у Egorych Stars 58 тысяч, у Split 15 тысяч. Размер ничего не гарантирует: StarFall 1 октября показывал 798 тысяч и потерял почти 80%.
 
-Для РФ/СНГ есть еще бытовая проблема: "оплатить в приложении" не всегда значит "удобно оплатить". Поэтому боты с СБП, российскими картами и CryptoBot живут не только из-за цены, но и из-за доступности оплаты.
+## Telegram Premium у тех же продавцов
 
-Если человек гуглит "купить звезды телеграм картой", ему обычно не нужен философский спор про crypto purity. Ему нужен экран: сколько Stars, сколько рублей, какая комиссия, когда придет.
+В StarsZakupBot Premium стоит 1063 ₽ за 3 месяца, 1428 ₽ за 6 и 2593 ₽ за 12. Но до конца декабря год себе дешевле взять у самого Telegram: 1990 ₽ с российского номера и карты. Все цены и способы оплаты: [где купить Telegram Premium](/ru/articles/gde-kupit-telegram-premium/).
 
-Сорсы: [Telegram Bot Payments](https://core.telegram.org/bots/payments-stars), [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/), [App Store Small Business Program](https://developer.apple.com/app-store/small-business-program/).
+## Частые вопросы
 
-## Как я бы выбирал бота
+### Сколько стоит одна звезда в рублях?
 
-Я бы не выбирал по принципу "у кого на 0.003 ₽ дешевле звезда". Это копейки. Для нормального пользователя важнее три вещи:
+От 1,37 ₽ у продавцов с СБП и 1,23 ₽ на Fragment. Цены на 30 декабря 2026 года.
 
-- ботом пользуются хотя бы 10k+ человек, если Telegram показывает активных пользователей;
-- цена за одну звезду не улетает сильно выше рынка;
-- есть СБП или другой способ оплаты, который вам реально удобен.
+### Как продать звёзды тг за рубли?
 
-Поэтому мой короткий список сейчас такой: [StarsZakupBot](https://t.me/StarsZakupBot?start=ref_r_c0eb69b81a), [Split.tg](https://split.tg/?ref=UQCSQzpXbL5WxNzIbZS0l6LPGKm6qcgoP-oo6kPrPCXP7Sk2), [STARSEi](https://t.me/starseibot?start=r49820636), [BuynStars](https://buyns.t.me/?start=ref-hpkxi1gf10t1). [Starfall](https://t.me/starss?start=eyJyZWYiOiAxNzQzMTkzfQ) дороже, но у него самый сильный сигнал по активным пользователям из найденных ботов.
+[Правила Telegram](https://telegram.org/tos/stars) запрещают продавать звёзды с личного баланса, за нарушение их могут списать. Магазины всё равно выкупают: STARSEi даёт 0,85 ₽ за звезду, которую сам продаёт за 1,39 ₽.
 
-А вот идти в рандомный бот без понятного экрана оплаты я бы не стал, даже если цена выглядит вкусно. В этой теме лучше переплатить пару рублей, чем потом искать поддержку.
+## Что дальше
 
-## Telegram Premium и подарки
-
-Некоторые продавцы Stars параллельно продают Telegram Premium и gifts: [StarsZakupBot](https://t.me/StarsZakupBot?start=ref_r_c0eb69b81a), [STARSEi](https://t.me/starseibot?start=r49820636), [BuynStars](https://buyns.t.me/?start=ref-hpkxi1gf10t1), [Split.tg](https://split.tg/?ref=UQCSQzpXbL5WxNzIbZS0l6LPGKm6qcgoP-oo6kPrPCXP7Sk2), [StarsBoost](https://t.me/kupit_zvezdyBot?start=w1WgefBsiTM4R4Pb7GLt9ENs). Это можно вынести в отдельную таблицу, потому что часть людей ищет не только "купить звезды телеграм", но и "как подарить тг премиум", "телеграм премиум за звезды", "подарки телеграм".
-
-Premium через Fragment можно покупать/дарить за крипту, а внутри Telegram его можно подарить за Stars. Star-пакеты для Premium gifts: 3 месяца - 1000 Stars, 6 месяцев - 1500 Stars, 12 месяцев - 2500 Stars.
-
-## FAQ
-
-### Где дешевле купить Telegram Stars?
-
-В моем срезе на 3 июня 2026 самый дешевый пакет - [StarsZakupBot](https://t.me/StarsZakupBot?start=ref_r_c0eb69b81a): 150 Stars за 191 ₽ (~1.273 ₽/Star). Если сравнивать пакет на 100 Stars, близко идет [Split.tg](https://split.tg/?ref=UQCSQzpXbL5WxNzIbZS0l6LPGKm6qcgoP-oo6kPrPCXP7Sk2): 100 Stars за 129.21 ₽ (~1.292 ₽/Star).
-
-### Можно ли купить Telegram Stars через СБП?
-
-Да, несколько ботов принимают СБП или QR/СБП. В моем срезе СБП встречался у [StarsZakupBot](https://t.me/StarsZakupBot?start=ref_r_c0eb69b81a), [STARSEi](https://t.me/starseibot?start=r49820636), [stars_mint](https://t.me/stars_mint_bot?start=ref_49820636), [Starfall](https://t.me/starss?start=eyJyZWYiOiAxNzQzMTkzfQ), [BuyStarsOfficial](https://t.me/BuyStarsOfficial_bot?start=49820636) и [StarsBoost](https://t.me/kupit_zvezdyBot?start=w1WgefBsiTM4R4Pb7GLt9ENs). Но финальную комиссию нужно смотреть на экране перед оплатой.
-
-### Fragment дешевле Telegram-ботов?
-
-Fragment - официальный внешний способ купить Telegram Stars, но для него нужны крипта и кошелек: рубли и СБП он не принимает. В этой статье я сравниваю не только "самую низкую теоретическую цену", а удобство оплаты: СБП, карты, CryptoBot, Heleket, TON и крипту.
-
-### Безопасно ли покупать Stars через бота?
-
-Гарантий нет. Проверяйте username, финальную цену до оплаты, отзывы, канал, поддержку, правила сервиса и условия доставки. Если бот сломан, требует странные действия или не показывает сумму до оплаты - я бы пропускал.
-
-### Можно ли купить Telegram Premium за Stars?
-
-Да, Premium связан со Stars и TON. На самом Fragment написано, что Premium можно покупать/дарить через Fragment, а некоторые реселлеры Stars также продают Premium и Telegram Gifts.
-
-## Мой вывод
-
-Если нужна самая низкая цена из проверенного среза, я бы сначала смотрел [StarsZakupBot](https://t.me/StarsZakupBot?start=ref_r_c0eb69b81a) и [Split.tg](https://split.tg/?ref=UQCSQzpXbL5WxNzIbZS0l6LPGKm6qcgoP-oo6kPrPCXP7Sk2). Если нужна оплата СБП/картой без крипто-головной боли - [StarsZakupBot](https://t.me/StarsZakupBot?start=ref_r_c0eb69b81a), [STARSEi](https://t.me/starseibot?start=r49820636) и [BuynStars](https://buyns.t.me/?start=ref-hpkxi1gf10t1) выглядят полезнее. Если нужны зарубежные карты или больше способов оплаты - [StarsBoost](https://t.me/kupit_zvezdyBot?start=w1WgefBsiTM4R4Pb7GLt9ENs) дороже, но закрывает больше вариантов.
-
-Главное: сравнивайте не "бот дешевле Fragment", а финальную цену за 1000 Stars после комиссии оплаты. И сохраняйте скрин до оплаты: цены у таких сервисов живут, а статья без даты проверки быстро превращается в слоп.
-
-См. также на okhlopkov.com: [Telegram automation](https://okhlopkov.com/topics/telegram-automation/), [TON data](https://okhlopkov.com/topics/ton-data/), [AI reels SEO pipeline](https://okhlopkov.com/ru/articles/ai-reels-seo-pipeline-telegram-claude-code/).
+- Растут и падают такие боты быстро. Свежие цифры: [Telegram-боты в ноябре](/ru/articles/telegram-bots-mini-apps-trends-november-2026/).
+- Нашёл цену ниже или продавец подвёл? Напиши в [@ohld_chat](https://t.me/ohld_chat), обновлю таблицу.

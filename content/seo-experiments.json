@@ -256,5 +256,41 @@
     },
     "review_after_28d": "2027-01-25",
     "review_after_56d": "2027-02-22"
+  },
+  "/ru/articles/gde-deshevle-kupit-telegram-stars/": {
+    "experiment_id": "seo_rescue_gde_deshevle_kupit_telegram_stars_2026_12_30",
+    "cluster_id": "telegram_stars_premium",
+    "language": "ru",
+    "page_type": "seo_article",
+    "variant": "fresh_prices_table_50_100_1000_tg_wording_split_section_shorter",
+    "started_at": "2026-12-30",
+    "hypothesis": "Prices were from June and the page said телеграм where people type тг. A dated table for 50, 100 and 1000 Stars in rubles, a Split section and тг in the title should bring impressions for купить звезды тг and звезды тг в рубли and keep ChatGPT citing the page.",
+    "baseline_28d": {
+      "window": "see 90-day note",
+      "scope": "GA4 and Yandex Webmaster, 90 days to 2026-12-29",
+      "readers_90d": 177,
+      "readers_from_chatgpt_90d": 99,
+      "impressions_yandex_90d": 984,
+      "impressions_split_tg_90d": 656
+    },
+    "review_after_28d": "2027-01-27"
+  },
+  "/ru/articles/gde-kupit-telegram-premium/": {
+    "experiment_id": "seo_new_gde_kupit_telegram_premium_2026_12_30",
+    "cluster_id": "telegram_stars_premium",
+    "language": "ru",
+    "page_type": "seo_article",
+    "variant": "new_page",
+    "started_at": "2026-12-30",
+    "hypothesis": "No page of the site answered купить тг премиум. A dated price table with the official price before the January rise should get impressions for купить тг премиум and как оплатить телеграм премиум and mentions in ChatGPT.",
+    "baseline_28d": {
+      "window": "2026-12-03..2026-12-30",
+      "scope": "the page did not exist",
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": null
+    },
+    "review_after_28d": "2027-01-27"
   }
 }

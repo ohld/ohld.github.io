@@ -314,7 +314,7 @@ const generatedSeoArticleChecks = generatedSeoArticles.map((article) => ({
     : article.slug === 'kak-pravilno-pisat-skilly-claude-code-7-oshibok'
     ? ['Короткий ответ', '7 ошибок', 'Skill pack', 'FAQ']
     : article.slug === 'gde-deshevle-kupit-telegram-stars'
-    ? ['Короткий ответ', 'Где дешевле купить Telegram Stars', 'StarsZakupBot', 'FAQ']
+    ? ['Сколько стоят 50, 100 и 1000 звёзд в рублях', 'Сплит тг', 'StarsZakupBot', 'Частые вопросы']
     : article.slug === 'ai-agent-v-telegram-rabochiy-interfeis'
     ? ['Бот против рабочего интерфейса', 'Архитектура нормального Telegram-агента', 'Day-30 тест', 'Минимальный чеклист запуска']
     : article.slug === 'telegram-bot-api-vs-mtproto-methods'
